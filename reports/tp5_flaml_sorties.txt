@@ -1,0 +1,23 @@
+
+PS> python src/reference.py
+reference F1 = 0.7407
+PS> python src/automl.py 10
+budget 10 s | modele lgbm | F1 0.7984
+config : {'n_estimators': 9, 'num_leaves': 4, 'min_child_samples': 9, 'learning_rate': np.float64(0.7260594590615893), 'log_max_bin': 9, 'colsample_bytree': np.float64(0.9285002286474459), 'reg_alpha': np.float64(0.0036840681931986645), 'reg_lambda': np.float64(0.7532480505730402)}
+🏃 View run flaml-10s at: http://127.0.0.1:5000/#/experiments/4/runs/ea30b3424bb34850978132132de70127
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS> python src/automl.py 60
+budget 60 s | modele xgboost | F1 0.8359
+config : {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+🏃 View run flaml-60s at: http://127.0.0.1:5000/#/experiments/4/runs/753cb6380be94c9682a40d4e336b40bd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS> python src/automl.py 120
+budget 120 s | modele lgbm | F1 0.8514
+config : {'n_estimators': 25, 'num_leaves': 4, 'min_child_samples': 7, 'learning_rate': np.float64(0.40106881032023267), 'log_max_bin': 10, 'colsample_bytree': np.float64(0.8591464191448509), 'reg_alpha': 0.0009765625, 'reg_lambda': np.float64(0.1458645420529982)}
+🏃 View run flaml-120s at: http://127.0.0.1:5000/#/experiments/4/runs/c11aeb553b6f4178b9ed49fd0250d1b0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS> python src/automl_journal.py
+modeles essayes : ['lgbm', 'rf', 'xgboost', 'extra_tree', 'xgb_limitdepth', 'sgd', 'lrl1']
+meilleure config : {'n_estimators': 25, 'num_leaves': 4, 'min_child_samples': 7, 'learning_rate': np.float64(0.40106881032023267), 'log_max_bin': 10, 'colsample_bytree': np.float64(0.8591464191448509), 'reg_alpha': 0.0009765625, 'reg_lambda': np.float64(0.1458645420529982)}
+temps du meilleur essai : 0.4 s
+lignes de reports/flaml.log : 5

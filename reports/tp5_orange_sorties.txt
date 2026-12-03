@@ -1,0 +1,18 @@
+Etape 5 - avant amelioration
+  Model | AUC | CA | F1 | Prec | Recall | MCC
+  Logistic Regression | 0.979 | 0.952 | 0.781 | 0.811 | 0.754 | 0.755
+  kNN | 0.825 | 0.904 | 0.478 | 0.625 | 0.387 | 0.444
+  Tree | 0.845 | 0.950 | 0.756 | 0.857 | 0.676 | 0.735
+  Random Forest | 0.977 | 0.958 | 0.813 | 0.831 | 0.796 | 0.790
+  Gradient Boosting | 0.989 | 0.965 | 0.837 | 0.883 | 0.796 | 0.819
+Etape 6 - apres amelioration
+  Model | AUC | CA | F1 | Prec | Recall | MCC
+  Logistic Regression | 0.979 | 0.952 | 0.781 | 0.811 | 0.754 | 0.755
+  kNN | 0.964 | 0.951 | 0.780 | 0.800 | 0.761 | 0.753
+  Tree | 0.845 | 0.950 | 0.756 | 0.857 | 0.676 | 0.735
+  Random Forest | 0.984 | 0.963 | 0.833 | 0.858 | 0.810 | 0.813
+  Gradient Boosting | 0.989 | 0.965 | 0.837 | 0.883 | 0.796 | 0.819
+  reel 0 : [1093, 15]
+  reel 1 : [29, 113]
+modele   : 321858 octets
+workflow : 14 widgets, 16 liens

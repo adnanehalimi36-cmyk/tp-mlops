@@ -48,28 +48,19 @@ Un candidat passe en production seulement si son F1 en validation croisée dépa
 | 2 | forêt | 0,7940 | 0,8636 |
 | 3 (production) | boosting | 0,8061 | 0,8390 |
 
-## TP 4 : données et pipeline avec DVC
+## TP 4 : versionner les données avec DVC
 
-`dvc repro`
+`dvc repro` relance seulement les étapes touchées par un changement. Versions des données : tags `v1` et `v2`. Réponses et résultats dans `compte_rendu_tp4.pdf`, sorties du terminal dans `reports/tp4_sorties.txt`.
 
-| Changement | Étapes relancées | F1 test |
-|---|---|---|
-| Première exécution | les trois | 0,8636 |
-| Aucun | aucune | 0,8636 |
-| Profondeur 12 → 6 | entraînement et évaluation | 0,8306 |
-| Retour à 12 | aucune, résultats repris du cache | 0,8636 |
+## TP 4 bis : prendre en main Git
 
-Une version du jeu réduite à 3 000 lignes a été enregistrée, puis la version de 5 000 lignes a été restaurée à l'identique avec `dvc checkout`.
+Tout est dans le dossier `tp4bis` : compte rendu, historique et `atelier.bundle` (à ouvrir avec `git clone atelier.bundle`).
 
-## TP 5 : AutoML avec Optuna
+## TP 5 : AutoML et low-code
 
-`python src/tp5_automl.py 40`
+```powershell
+python src/reference.py
+python src/automl.py 60        # budget en secondes
+```
 
-Optuna choisit le type de modèle et ses réglages en 40 essais (155 s). Le détail est dans `reports/tp5_essais.csv`.
-
-| Modèle | F1 validation croisée | F1 test |
-|---|---|---|
-| Référence (logistique) | non mesuré | 0,7407 |
-| Meilleur essai (boosting) | 0,8279 | 0,8390 |
-
-Optuna bat nettement la référence, mais la forêt du TP 2 fait mieux sur le test (0,8636). Le test ne contient que 134 fraudes : quelques transactions suffisent à changer le classement. Choisir la forêt pour cette raison reviendrait à sélectionner le modèle sur le jeu de test.
+Le workflow Orange est `workflows/fraude-tp5.ows`. Réponses et résultats dans `compte_rendu_tp5.pdf`, tableau dans `reports/comparatif.md`. La partie KNIME reste à faire.

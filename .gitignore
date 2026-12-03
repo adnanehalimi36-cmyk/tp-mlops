@@ -6,4 +6,5 @@ mlruns/
 # suivis par DVC, pas par Git
 /data/transactions.csv
 /data/prepare/
-/models/
+/models/*
+!/models/*.dvc
