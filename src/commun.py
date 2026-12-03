@@ -19,9 +19,9 @@ def lire_params():
 
 def decouper(df):
     """Meme decoupage que le TP 1, pour que les F1 restent comparables."""
-    p = lire_params()['donnees']
+    p = lire_params()['preparation']
     return train_test_split(df[ENTREES], df[CIBLE],
-                            test_size=p['part_test'], random_state=p['graine'])
+                            test_size=p['test_size'], random_state=p['random_state'])
 
 
 def mesurer(modele, X, y):

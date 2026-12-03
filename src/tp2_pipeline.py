@@ -42,13 +42,13 @@ def main():
     params = commun.lire_params()
     a = argparse.ArgumentParser()
     a.add_argument('--donnees', default=commun.DONNEES)
-    a.add_argument('--f1-min', type=float, default=params['regle']['f1_min'])
+    a.add_argument('--f1-min', type=float, default=params['validation']['seuil_f1'])
     args = a.parse_args()
 
     mlflow.set_tracking_uri(commun.SERVEUR)
     mlflow.set_experiment('tp2-pipeline')
     with mlflow.start_run(run_name='pipeline'):
-        mlflow.log_params({**params['foret'], 'f1_min': args.f1_min})
+        mlflow.log_params({**params['entrainement'], 'f1_min': args.f1_min})
         mlflow.set_tag('md5_donnees', commun.empreinte(args.donnees))
         df = chronometrer('chargement', commun.charger, args.donnees)
 
@@ -59,9 +59,9 @@ def main():
             return 1
 
         Xtr, Xte, ytr, yte = commun.decouper(df)
-        foret = RandomForestClassifier(n_estimators=params['foret']['arbres'],
-                                       max_depth=params['foret']['profondeur'],
-                                       random_state=params['donnees']['graine'])
+        foret = RandomForestClassifier(n_estimators=params['entrainement']['n_estimators'],
+                                       max_depth=params['entrainement']['max_depth'],
+                                       random_state=params['preparation']['random_state'])
         chronometrer('entrainement', foret.fit, Xtr, ytr)
         scores = chronometrer('evaluation', commun.mesurer, foret, Xte, yte)
         mlflow.log_metrics(scores)

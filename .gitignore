@@ -5,5 +5,5 @@ mlartifacts/
 mlruns/
 # suivis par DVC, pas par Git
 /data/transactions.csv
-/data/decoupe/
+/data/prepare/
 /models/

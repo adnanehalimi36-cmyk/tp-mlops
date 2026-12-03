@@ -1,8 +1,8 @@
-donnees:
-  part_test: 0.25
-  graine: 42
-foret:
-  arbres: 300
-  profondeur: 12
-regle:
-  f1_min: 0.80        # sous ce F1, le pipeline refuse le modele
+preparation:
+  test_size: 0.25
+  random_state: 42
+entrainement:
+  n_estimators: 300
+  max_depth: 12
+validation:
+  seuil_f1: 0.80        # sous ce F1, le pipeline refuse le modele
