@@ -7,7 +7,9 @@ Adnane Halimi
 Dans PowerShell, depuis ce dossier :
 
 ```powershell
-..\.venv\Scripts\Activate.ps1
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts
 ```
 
