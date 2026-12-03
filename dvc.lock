@@ -38,13 +38,13 @@ stages:
       size: 465
     params:
       params.yaml:
-        entrainement.max_depth: 6
+        entrainement.max_depth: 12
         entrainement.n_estimators: 300
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: df11f0c1e361ea4f452a9e2a22877ab2
-      size: 2532761
+      md5: 4ad7cf0a89fa70e8ec6f1f683403806b
+      size: 8145241
   evaluer:
     cmd: python src/evaluer.py
     deps:
@@ -55,8 +55,8 @@ stages:
       nfiles: 2
     - path: models/model.pkl
       hash: md5
-      md5: df11f0c1e361ea4f452a9e2a22877ab2
-      size: 2532761
+      md5: 4ad7cf0a89fa70e8ec6f1f683403806b
+      size: 8145241
     - path: src/evaluer.py
       hash: md5
       md5: 465b5b919e6e4770f0d4f6f144aab911
@@ -64,5 +64,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 7d031e0eab329d229b933aeccfb3ede6
+      md5: 7368c77854ee4e6d5cb0636f767502cc
       size: 65
