@@ -1,0 +1,208 @@
+##### Installation
+PS> dvc remote add -d local C:\dvcstore
+Setting 'local' as a default remote.
+PS> git commit -qam 'chore: stockage distant DVC'
+##### Etape 1 (dans une copie du depot, pour ne pas alourdir le vrai)
+taille de .git avant : 0,4 Mo
+data/gros.csv : 32,8 Mo
+taille de .git apres commit : 13,7 Mo
+gros.csv encore present : False
+taille de .git apres suppression : 13,7 Mo
+##### Etape 2
+PS> dvc add -q data/transactions.csv
+PS> Get-Content data/transactions.csv.dvc
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+PS> (Get-Item data/transactions.csv.dvc).Length
+102
+PS> git tag v1
+PS> dvc push
+1 file pushed
+##### Etape 3
+PS> dvc status
+data\transactions.csv.dvc:
+	changed outs:
+		modified:           data\transactions.csv
+PS> dvc add -q data/transactions.csv
+PS> git commit -q -m 'data: jeu de donnees v2'
+PS> git tag v2
+PS> dvc push
+1 file pushed
+##### Etape 4
+PS> git checkout -q v1; dvc checkout
+M       data\transactions.csv
+PS> Get-Content data/transactions.csv -TotalCount 2
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+PS> git checkout -q main; dvc checkout
+M       data\transactions.csv
+PS> Get-Content data/transactions.csv -TotalCount 2
+montant,anciennete,freq_24h,nuit,fraude
+641.45,4,3,0,0
+##### Etape 5
+PS> dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Running stage 'preparer':
+> python src/preparer.py
+preparation : 3750 lignes train, 1250 lignes test
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : {'n_estimators': 300, 'max_depth': 12}
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'rappel': 0.8507}
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+PS> dvc dag
+    +---------------------------+
+    | data\transactions.csv.dvc |
+    +---------------------------+
+                  *
+                  *
+                  *
+            +----------+
+            | preparer |
+            +----------+
+           ***         ***
+          *               *
+        **                 ***
++-----------+                 *
+| entrainer |              ***
++-----------+             *
+           ***         ***
+              *       *
+               **   **
+             +---------+
+             | evaluer |
+             +---------+
+##### Etape 6
+PS> dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+PS> # params.yaml : max_depth 12 -> 6
+PS> dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : {'n_estimators': 300, 'max_depth': 6}
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8306, 'precision': 0.9035, 'rappel': 0.7687}
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+PS> dvc metrics show
+Path                  f1      precision    rappel
+reports\metrics.json  0.8306  0.9035       0.7687
+##### Etape 7
+PS> dvc exp run -S entrainement.max_depth=8
+Reproducing experiment 'sharp-dops'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : {'n_estimators': 300, 'max_depth': 8}
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8594, 'precision': 0.9016, 'rappel': 0.8209}
+Updating lock file 'dvc.lock'
+Ran experiment(s): sharp-dops
+Experiment results have been applied to your workspace.
+PS> dvc exp run -S entrainement.max_depth=16
+Reproducing experiment 'losel-flip'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : {'n_estimators': 300, 'max_depth': 16}
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8626, 'precision': 0.8828, 'rappel': 0.8433}
+Updating lock file 'dvc.lock'
+Ran experiment(s): losel-flip
+Experiment results have been applied to your workspace.
+PS> dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+Reproducing experiment 'ocher-jaws'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : {'n_estimators': 600, 'max_depth': 20}
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8593, 'precision': 0.876, 'rappel': 0.8433}
+Updating lock file 'dvc.lock'
+Ran experiment(s): ocher-jaws
+Experiment results have been applied to your workspace.
+PS> dvc exp show --only-changed --drop Created --md
+| Experiment               | f1     | precision   | rappel   | entrainement.n_estimators   | entrainement.max_depth   | models\model.pkl                 |
+|--------------------------|--------|-------------|----------|-----------------------------|--------------------------|----------------------------------|
+| workspace                | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 7a918c34f06618ec345d3123cc718c36 |
+| main                     | 0.8306 | 0.9035      | 0.7687   | 300                         | 6                        | df11f0c1e361ea4f452a9e2a22877ab2 |
+| ├── d291e78 [ocher-jaws] | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 7a918c34f06618ec345d3123cc718c36 |
+| ├── e39db72 [losel-flip] | 0.8626 | 0.8828      | 0.8433   | 300                         | 16                       | 662bd22259b041fab24c8096815f7f21 |
+| └── 5f95c09 [sharp-dops] | 0.8594 | 0.9016      | 0.8209   | 300                         | 8                        | 552c854f5d01fb9c6de4a33db2fd3cf1 |
+PS> dvc metrics diff HEAD
+Path                  Metric     HEAD    workspace    Change
+reports\metrics.json  f1         0.8306  0.8593       0.0287
+reports\metrics.json  precision  0.9035  0.876        -0.0275
+reports\metrics.json  rappel     0.7687  0.8433       0.0746
+PS> git log --oneline -4
+71396f3 TP4 : pipeline DVC (max_depth 6)
+6c89012 data: jeu de donnees v2
+c7f4a15 chore: stockage distant DVC
+16d3ce2 TP4 : scripts preparer, entrainer, evaluer
+PS> git status --short
+ M dvc.lock
+ M params.yaml
+ M reports/metrics.json
+##### Etape 8 (max_depth remis a 12)
+PS> dvc repro -q
+PS> dvc metrics show
+Path                  f1      precision    rappel
+reports\metrics.json  0.8636  0.8769       0.8507
+PS> dvc push
+4 files pushed
+PS> git commit -q -m 'pipeline DVC complet'
+PS> git tag v3
+PS> git clone -q 'C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane' collegue-tp4
+PS> (Get-ChildItem data).Name
+transactions.csv.dvc
+PS> dvc pull
+A       data\prepare\
+A       data\transactions.csv
+A       models\model.pkl
+5 files fetched and 4 files added
+PS> (Get-FileHash data/transactions.csv -Algorithm MD5).Hash
+21E203794A21E494F757CE4D886C6265
+PS> (Get-FileHash data/transactions.csv -Algorithm MD5).Hash
+21E203794A21E494F757CE4D886C6265
+##### Retour aux donnees v1 pour le TP 5
+PS> git checkout v1 -- data/transactions.csv.dvc
+PS> dvc checkout data/transactions.csv.dvc
+M       data\transactions.csv
+PS> dvc repro -q
+preparation : 3750 lignes train, 1250 lignes test
+entrainement : {'n_estimators': 300, 'max_depth': 12}
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'rappel': 0.8507}
