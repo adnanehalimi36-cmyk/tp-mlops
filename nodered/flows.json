@@ -1,0 +1,310 @@
+[
+    {
+        "type": "tab",
+        "label": "RÃ©entraÃ®ner d'un clic",
+        "id": "cb514690ba5d677a"
+    },
+    {
+        "id": "f1a",
+        "type": "inject",
+        "name": "Lancer le rÃ©entraÃ®nement",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "f1b"
+            ]
+        ],
+        "z": "cb514690ba5d677a"
+    },
+    {
+        "id": "f1b",
+        "type": "http request",
+        "name": "Prefect : crÃ©er une exÃ©cution",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:4200/api/deployments/712ee40d-8b37-4a36-aac4-b2bb1278b3b5/create_flow_run",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 400,
+        "y": 100,
+        "wires": [
+            [
+                "f1c"
+            ]
+        ],
+        "z": "cb514690ba5d677a"
+    },
+    {
+        "id": "f1c",
+        "type": "change",
+        "name": "RÃ©sumÃ©",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'ExÃ©cution ' & payload.name & ' crÃ©Ã©e, Ã©tat : ' & payload.state.name",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "f1d"
+            ]
+        ],
+        "z": "cb514690ba5d677a"
+    },
+    {
+        "id": "f1d",
+        "type": "debug",
+        "name": "RÃ©ponse de Prefect",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 800,
+        "y": 100,
+        "wires": [],
+        "z": "cb514690ba5d677a"
+    },
+    {
+        "type": "tab",
+        "label": "Surveiller le modÃ¨le",
+        "id": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2a",
+        "type": "inject",
+        "name": "Toutes les 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "f2b"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2b",
+        "type": "http request",
+        "name": "ModÃ¨le : /invocations",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8101/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "f2c"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2c",
+        "type": "switch",
+        "name": "Fraude prÃ©dite ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 570,
+        "y": 100,
+        "wires": [
+            [
+                "f2d"
+            ],
+            [
+                "f2f"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2d",
+        "type": "change",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Transaction suspecte : 8500 MAD la nuit'",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 780,
+        "y": 60,
+        "wires": [
+            [
+                "f2e"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2e",
+        "type": "debug",
+        "name": "Alerte fraude",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 980,
+        "y": 60,
+        "wires": [],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2f",
+        "type": "debug",
+        "name": "Transaction normale",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 800,
+        "y": 140,
+        "wires": [],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2g",
+        "type": "catch",
+        "name": "Erreur d'appel",
+        "scope": [
+            "f2b"
+        ],
+        "uncaught": false,
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "f2h"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2h",
+        "type": "change",
+        "name": "Horodater l'incident",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 370,
+        "y": 240,
+        "wires": [
+            [
+                "f2i",
+                "f2j"
+            ]
+        ],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2i",
+        "type": "debug",
+        "name": "Alerte service",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 600,
+        "y": 220,
+        "wires": [],
+        "z": "7c6f4ff61275bb59"
+    },
+    {
+        "id": "f2j",
+        "type": "file",
+        "name": "reports/alertes.log",
+        "filename": "C:\\Users\\adnan\\OneDrive\\Bureau\\tp-mlops\\mlops-adnane\\reports\\alertes.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 610,
+        "y": 270,
+        "wires": [],
+        "z": "7c6f4ff61275bb59"
+    }
+]

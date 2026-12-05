@@ -1,0 +1,82 @@
+##### Etape 1
+PS> prefect version
+Version:              3.9.6
+PS> node --version
+v20.19.3
+PS> prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api
+Set 'PREFECT_API_URL' to 'http://127.0.0.1:4200/api'.
+Updated profile 'ephemeral'.
+##### Etape 2
+PS> Select-String -Path params.yaml -Pattern 'n_estimators|max_depth'
+  n_estimators: 300          # nombre d'arbres
+  max_depth: 12              # profondeur maximale
+PS> python flow_mlops.py
+15:02:05.748 | INFO    | Flow run 'idealistic-lobster' - Beginning flow run 'idealistic-lobster' for flow 'reentrainement-fraude'
+15:02:05.765 | INFO    | Flow run 'idealistic-lobster' - View at http://127.0.0.1:4200/runs/flow-run/44157814-7636-4d88-bc25-8c24a879edf2
+15:02:12.491 | INFO    | Task run 'rejouer_pipeline-305' - Finished in state Completed()
+15:02:12.527 | INFO    | Task run 'lire_metriques-87d' - Finished in state Completed()
+15:02:12.543 | INFO    | Task run 'valider-b66' - F1 0.8636 >= 0.82 : modele accepte
+15:02:12.550 | INFO    | Task run 'valider-b66' - Finished in state Completed()
+15:02:12.561 | INFO    | Task run 'notifier-81f' - NOTIFICATION equipe : nouveau modele F1=0.8636
+15:02:12.569 | INFO    | Task run 'notifier-81f' - Finished in state Completed()
+15:02:12.640 | INFO    | Flow run 'idealistic-lobster' - Finished in state Completed()
+##### Etape 3 : max_depth 2
+PS> python flow_mlops.py   # doit echouer
+15:02:19.587 | INFO    | Flow run 'petite-guillemot' - Beginning flow run 'petite-guillemot' for flow 'reentrainement-fraude'
+15:02:19.605 | INFO    | Flow run 'petite-guillemot' - View at http://127.0.0.1:4200/runs/flow-run/b82cf344-0613-4116-9800-0af42b427743
+15:02:47.605 | INFO    | Task run 'rejouer_pipeline-fd4' - Finished in state Completed()
+15:02:47.622 | INFO    | Task run 'lire_metriques-6f6' - Finished in state Completed()
+15:02:47.638 | ERROR   | Task run 'valider-818' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+15:02:47.657 | ERROR   | Task run 'valider-818' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+15:02:47.662 | ERROR   | Flow run 'petite-guillemot' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+15:02:47.854 | INFO    | Flow run 'petite-guillemot' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+PS> python flow_mlops.py   # max_depth remis a 12
+15:02:55.616 | INFO    | Flow run 'magic-inchworm' - Beginning flow run 'magic-inchworm' for flow 'reentrainement-fraude'
+15:02:55.630 | INFO    | Flow run 'magic-inchworm' - View at http://127.0.0.1:4200/runs/flow-run/d1857665-a581-4feb-bd0f-bd0cf81806d3
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Stage 'evaluer' is cached - skipping run, checking out outputs
+15:03:01.011 | INFO    | Task run 'rejouer_pipeline-a1f' - Finished in state Completed()
+15:03:01.036 | INFO    | Task run 'lire_metriques-b74' - Finished in state Completed()
+15:03:01.057 | INFO    | Task run 'valider-386' - F1 0.8636 >= 0.82 : modele accepte
+15:03:01.063 | INFO    | Task run 'valider-386' - Finished in state Completed()
+15:03:01.075 | INFO    | Task run 'notifier-38c' - NOTIFICATION equipe : nouveau modele F1=0.8636
+15:03:01.082 | INFO    | Task run 'notifier-38c' - Finished in state Completed()
+15:03:01.173 | INFO    | Flow run 'magic-inchworm' - Finished in state Completed()
+##### Etape 4
+PS> prefect work-pool create --type process pool-tp
+Created work pool 'pool-tp'!
+To start a worker for this work pool, run:
+PS> prefect --no-prompt deploy flow_mlops.py:reentrainement --name hebdomadaire --pool pool-tp --cron '0 6 * * 1'
+Unable to read the specified config file. Reason: [Errno 2] No such file or 
+directory: 'prefect.yaml'. Skipping.
+Your Prefect workers will attempt to load your flow from: 
+C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\flow_mlops.py. To see more
+options for managing your flow's code, run:
+        $ prefect init
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Deployment 'reentrainement-fraude/hebdomadaire' successfully created with   │
+│ id '712ee40d-8b37-4a36-aac4-b2bb1278b3b5'.                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+View Deployment in UI: http://127.0.0.1:4200/deployments/deployment/712ee40d-8b37-4a36-aac4-b2bb1278b3b5
+To execute flow runs from these deployments, start a worker in a separate 
+terminal that pulls work from the 'pool-tp' work pool:
+        $ prefect worker start --pool 'pool-tp'
+To schedule a run for this deployment, use the following command:
+        $ prefect deployment run 'reentrainement-fraude/hebdomadaire'
+##### Etape 5 et 7 : execution creee par le bouton Node-RED (flux 1)
+Execution gleaming-toucan creee par l'API de Prefect (POST /api/deployments/.../create_flow_run)
+worker (terminal 3) :
+Task run 'valider-349' - F1 0.8636 >= 0.82 : modele accepte
+Task run 'notifier-df6' - NOTIFICATION equipe : nouveau modele F1=0.8636
+Flow run 'gleaming-toucan' - Finished in state Completed()
+##### Etape 8 : flux 2, panne du service 8101 (reports/alertes.log)
+2026-12-05T15:07:57.435Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:07.433Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:17.440Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+... 14 alertes en tout, une toutes les 10 s, puis plus aucune apres le retour du service

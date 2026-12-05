@@ -79,11 +79,11 @@ footer p{margin:0}
 @media(max-width:600px){nav a{padding:13px 9px}nav a:first-child{margin-left:-9px}.stack .n+:not(.n){padding-left:0}.r{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:8px}.r .t,.ax div{grid-column:1/-1;grid-row:2}.t{height:46px}.t i.m{height:38px}.t i{height:28px}
 table{font-size:14px}.stack tr:first-child{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;text-align:left;white-space:normal}.stack td::before{content:attr(data-l);color:var(--soft)}.stack td:empty{display:none}}
 </style></head><body>
-<header class="band"><div class="in"><div class="top"><div><h1>Travaux pratiques MLOps, Adnane Halimi</h1><p>TP 1 à TP 5 : détecter les fraudes parmi 5 000 transactions, du premier modèle à l'AutoML.</p></div>
+<header class="band"><div class="in"><div class="top"><div><h1>Travaux pratiques MLOps, Adnane Halimi</h1><p>TP 1 à TP 7 : détecter les fraudes parmi 5 000 transactions, du premier modèle au service surveillé.</p></div>
 <p id="lu" aria-live="polite"><b>0,8669</b><span>Meilleur F1 : forêt de 500 arbres, profondeur 16 (TP 1 et TP 3)</span></p></div>
-<div class="r"><a href="#tp1">TP 1, Boîte à outils</a><div class="t"><i style="left:5.36%" data-v="0,6634" data-n="TP 1, forêt 100 arbres, profondeur 4"></i><i style="left:81.96%" data-v="0,8549" data-n="TP 1, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 300, profondeur 12"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 600, profondeur 24"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 1, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp2">TP 2, Pipeline MLOps</a><div class="t"><i style="left:83.72%" data-v="0,8593" data-n="TP 2, régression logistique, log10(montant)"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 2, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp3">TP 3, Registre de modèles</a><div class="t"><i style="left:81.96%" data-v="0,8549" data-n="TP 3, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 3, forêt 300, profondeur 12"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 3, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp4">TP 4, Données avec DVC</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4, forêt 300, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4, forêt 600, profondeur 20"></i><i style="left:83.76%" data-v="0,8594" data-n="TP 4, forêt 300, profondeur 8"></i><i style="left:85.04%" data-v="0,8626" data-n="TP 4, forêt 300, profondeur 16"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 4, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp4bis">TP 4 bis, Git</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4 bis, forêt, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4 bis, forêt, profondeur 14"></i><i class=m style="left:85.04%" data-v="0,8626" data-n="TP 4 bis, forêt, profondeur 10"></i></div><b>0,8626</b></div><div class="r"><a href="#tp5">TP 5, AutoML et low-code</a><div class="t"><i style="left:36.28%" data-v="0,7407" data-n="TP 5, régression logistique de référence"></i><i style="left:42.40%" data-v="0,756" data-n="TP 5, Orange, arbre"></i><i style="left:44.80%" data-v="0,762" data-n="TP 5, KNIME, régression logistique"></i><i style="left:52.00%" data-v="0,780" data-n="TP 5, Orange, kNN normalisé"></i><i style="left:52.40%" data-v="0,781" data-n="TP 5, Orange, régression logistique"></i><i style="left:59.36%" data-v="0,7984" data-n="TP 5, FLAML, 10 s"></i><i style="left:73.20%" data-v="0,833" data-n="TP 5, Orange, forêt"></i><i style="left:74.36%" data-v="0,8359" data-n="TP 5, FLAML, 60 s"></i><i style="left:74.80%" data-v="0,837" data-n="TP 5, Orange, Gradient Boosting"></i><i style="left:77.60%" data-v="0,844" data-n="TP 5, KNIME, Gradient Boosted Trees"></i><i style="left:80.56%" data-v="0,8514" data-n="TP 5, FLAML, 120 s"></i><i class=m style="left:82.80%" data-v="0,857" data-n="TP 5, KNIME, forêt"></i></div><b>0,857</b></div><div class="r ax"><span>Score F1</span><div><span style="left:0%">0,65</span><span style="left:20%">0,70</span><span style="left:40%">0,75</span><span style="left:60%">0,80</span><span style="left:80%">0,85</span><span style="left:100%">0,90</span></div></div>
-<p class="note">Un trait par modèle, le meilleur de chaque TP en orange. Touchez une règle pour lire un modèle. Orange et KNIME utilisent un autre partage des données, donc leurs scores ne sont pas exactement comparables. Le modèle refusé du TP 2 (0,2013) est hors échelle.</p></div></header>
-<nav aria-label="Les TP"><div class="in"><a href="#tp1">TP 1</a><a href="#tp2">TP 2</a><a href="#tp3">TP 3</a><a href="#tp4">TP 4</a><a href="#tp4bis">TP 4 bis</a><a href="#tp5">TP 5</a></div></nav>
+<div class="r"><a href="#tp1">TP 1, Boîte à outils</a><div class="t"><i style="left:5.36%" data-v="0,6634" data-n="TP 1, forêt 100 arbres, profondeur 4"></i><i style="left:81.96%" data-v="0,8549" data-n="TP 1, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 300, profondeur 12"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 600, profondeur 24"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 1, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp2">TP 2, Pipeline MLOps</a><div class="t"><i style="left:83.72%" data-v="0,8593" data-n="TP 2, régression logistique, log10(montant)"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 2, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp3">TP 3, Registre de modèles</a><div class="t"><i style="left:81.96%" data-v="0,8549" data-n="TP 3, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 3, forêt 300, profondeur 12"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 3, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp4">TP 4, Données avec DVC</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4, forêt 300, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4, forêt 600, profondeur 20"></i><i style="left:83.76%" data-v="0,8594" data-n="TP 4, forêt 300, profondeur 8"></i><i style="left:85.04%" data-v="0,8626" data-n="TP 4, forêt 300, profondeur 16"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 4, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp4bis">TP 4 bis, Git</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4 bis, forêt, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4 bis, forêt, profondeur 14"></i><i class=m style="left:85.04%" data-v="0,8626" data-n="TP 4 bis, forêt, profondeur 10"></i></div><b>0,8626</b></div><div class="r"><a href="#tp5">TP 5, AutoML et low-code</a><div class="t"><i style="left:36.28%" data-v="0,7407" data-n="TP 5, régression logistique de référence"></i><i style="left:42.40%" data-v="0,756" data-n="TP 5, Orange, arbre"></i><i style="left:44.80%" data-v="0,762" data-n="TP 5, KNIME, régression logistique"></i><i style="left:52.00%" data-v="0,780" data-n="TP 5, Orange, kNN normalisé"></i><i style="left:52.40%" data-v="0,781" data-n="TP 5, Orange, régression logistique"></i><i style="left:59.36%" data-v="0,7984" data-n="TP 5, FLAML, 10 s"></i><i style="left:73.20%" data-v="0,833" data-n="TP 5, Orange, forêt"></i><i style="left:74.36%" data-v="0,8359" data-n="TP 5, FLAML, 60 s"></i><i style="left:74.80%" data-v="0,837" data-n="TP 5, Orange, Gradient Boosting"></i><i style="left:77.60%" data-v="0,844" data-n="TP 5, KNIME, Gradient Boosted Trees"></i><i style="left:80.56%" data-v="0,8514" data-n="TP 5, FLAML, 120 s"></i><i class=m style="left:82.80%" data-v="0,857" data-n="TP 5, KNIME, forêt"></i></div><b>0,857</b></div><div class="r"><a href="#tp6">TP 6, Déployer un modèle AutoML</a><div class="t"><i style="left:74.36%" data-v="0,8359" data-n="TP 6, FLAML, LightGBM"></i><i class=m style="left:84.52%" data-v="0,8613" data-n="TP 6, H2O, Stacked Ensemble"></i></div><b>0,8613</b></div><div class="r"><a href="#tp7">TP 7, Automatiser les workflows</a><div class="t"><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 7, forêt réentraînée par le workflow Prefect"></i></div><b>0,8636</b></div><div class="r ax"><span>Score F1</span><div><span style="left:0%">0,65</span><span style="left:20%">0,70</span><span style="left:40%">0,75</span><span style="left:60%">0,80</span><span style="left:80%">0,85</span><span style="left:100%">0,90</span></div></div>
+<p class="note">Un trait par modèle, le meilleur de chaque TP en orange. Touchez une règle pour lire un modèle. Orange et KNIME utilisent un autre partage des données, donc leurs scores ne sont pas exactement comparables. Les modèles refusés des TP 2 et 7 (0,2013) sont hors échelle.</p></div></header>
+<nav aria-label="Les TP"><div class="in"><a href="#tp1">TP 1</a><a href="#tp2">TP 2</a><a href="#tp3">TP 3</a><a href="#tp4">TP 4</a><a href="#tp4bis">TP 4 bis</a><a href="#tp5">TP 5</a><a href="#tp6">TP 6</a><a href="#tp7">TP 7</a></div></nav>
 <main><section class="band" id="tp1"><div class="in g"><aside><h2>TP 1<br>Boîte à outils</h2><p>Entraîner, comparer et enregistrer un premier modèle avec MLflow et DVC.</p></aside><div><h3>Résultats</h3><div class="scroll"><table><tr><th class="n">Arbres</th><th class="n">Profondeur</th><th class="n">F1 sur le test</th></tr><tr><td class="n" data-l="Arbres">100</td><td class="n" data-l="Profondeur">4</td><td class="n" data-l="F1 sur le test">0,6634</td></tr><tr><td class="n" data-l="Arbres">200</td><td class="n" data-l="Profondeur">8</td><td class="n" data-l="F1 sur le test">0,8549</td></tr><tr><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">12</td><td class="n" data-l="F1 sur le test">0,8636</td></tr><tr><td class="n" data-l="Arbres">500</td><td class="n" data-l="Profondeur">16</td><td class="n" data-l="F1 sur le test">0,8669</td></tr><tr><td class="n" data-l="Arbres">600</td><td class="n" data-l="Profondeur">24</td><td class="n" data-l="F1 sur le test">0,8636</td></tr></table></div><p>Le gain devient négligeable après 300 arbres. L&#x27;exécution rf-500-16 a le meilleur F1 : elle est enregistrée sous fraude-tp1, version 1, avec l&#x27;alias production.</p><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Différence entre un paramètre et une métrique ?</h4><p>Un paramètre est un réglage fixé avant l&#x27;entraînement, par exemple n_estimators = 500. Une métrique est un résultat mesuré après l&#x27;entraînement, par exemple f1_test = 0,8669.</p></div><div><h4>2. Deux F1 très proches, des durées très différentes : laquelle promouvoir ?</h4><p>La plus rapide. Entre 300 et 500 arbres, l&#x27;écart de F1 est de 0,003 sur 1 250 transactions de test, trop peu pour prouver une vraie supériorité. Le modèle plus léger coûte moins cher à réentraîner et répond plus vite. Dans ce TP, j&#x27;ai enregistré le meilleur F1 parce que la consigne le demandait.</p></div><div><h4>3. À quoi sert l&#x27;alias production plutôt que le numéro de version ?</h4><p>Le service charge models:/fraude-tp1@production sans connaître la version. Pour déployer un nouveau modèle ou revenir en arrière, on déplace l&#x27;alias dans le registre, sans modifier le code du service.</p></div><div><h4>4. Que contient le fichier .dvc, et pourquoi Git ne doit-il pas suivre le CSV ?</h4><p>Il contient l&#x27;empreinte MD5 du fichier, sa taille, le type d&#x27;empreinte et son chemin, soit environ 100 octets pour un CSV de 86 Ko. Git conserve chaque version dans l&#x27;historique : des données volumineuses alourdiraient le dépôt définitivement. Git suit donc le pointeur, et DVC stocke les données.</p></div><div><h4>5. Deux informations à journaliser en plus pour une exécution reproductible ?</h4><p>Le commit Git du code exécuté et l&#x27;empreinte DVC du jeu de données. La graine du découpage train/test serait aussi utile, car elle est écrite dans le script et non enregistrée comme paramètre.</p></div></div><h3>Code</h3><details><summary>donnees.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import numpy as np, pandas as pd
 rng = np.random.default_rng(7)                      # graine fixe : meme jeu pour toute la promo
 n = 5000                                            # nombre de transactions
@@ -1351,6 +1351,680 @@ Etape 6 - apres amelioration
   reel 1 : [29, 113]
 modele   : 321858 octets
 workflow : 14 widgets, 16 liens</code></pre></div></details></div></div></section>
+<section class="band" id="tp6"><div class="in g"><aside><h2>TP 6<br>Déployer un modèle AutoML</h2><p>H2O et FLAML enregistrés dans MLflow, servis en HTTP, mesurés et comparés.</p></aside><div><p>H2O-3 3.46.0.12 (version gratuite), Java 17, MLflow 3.18, FLAML 2.8. Sous Windows, H2O n&#x27;a pas XGBoost (« XGBoost is not available; skipping it ») : la recherche a utilisé des GBM à la place. Les scores diffèrent donc un peu de ceux du sujet.</p><h3>Recherche AutoML et registre</h3><div class="scroll"><table class=stack><tr><th>Outil</th><th>Modèle retenu</th><th class="n">F1 test</th><th>Version MLflow</th><th>Alias</th></tr><tr><td data-l="Outil">H2O AutoML (10 modèles, graine 42)</td><td data-l="Modèle retenu">Stacked Ensemble (tous les modèles)</td><td class="n" data-l="F1 test">0,8613</td><td data-l="Version MLflow">fraude-h2o v1</td><td data-l="Alias">production</td></tr><tr><td data-l="Outil">FLAML (25 essais, graine 42)</td><td data-l="Modèle retenu">LightGBM</td><td class="n" data-l="F1 test">0,8359</td><td data-l="Version MLflow">fraude-flaml v1</td><td data-l="Alias">production</td></tr></table></div><p>H2O relancé une deuxième fois après la panne : les mêmes 12 modèles, la même AUC (0,986956) et le même F1 (0,8613). La recherche est reproductible. Ce second lancement a créé fraude-h2o v2 ; la version en production reste la v1.</p><pre tabindex="0"><code>projet AutoML : AutoML_1_20261205_144819
+   StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261205_144819 0.986729 0.093171
+                         GBM_1_AutoML_1_20261205_144819 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261205_144819_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261205_144819_model_2 0.984455 0.104019
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 | F1 test = 0.8613</code></pre><h3>Lecture dans H2O Flow</h3><p>Classement de 12 modèles (10 modèles de base + 2 ensembles). Journal : « 5-fold cross-validation will be used » et « Build control seed: 42 ». Le meilleur modèle simple est GBM_1 (AUC 0,9856).</p><div class="scroll"><table class=stack><tr><th>GBM_1</th><th>Fraudes reconnues</th><th class="n">Fraudes manquées</th><th>Fausses alertes</th></tr><tr><td data-l="GBM_1">Matrice TRAINING</td><td data-l="Fraudes reconnues">410 sur 434</td><td class="n" data-l="Fraudes manquées">24</td><td data-l="Fausses alertes">50 sur 3 316</td></tr><tr><td data-l="GBM_1">Matrice CROSS VALIDATION</td><td data-l="Fraudes reconnues">357 sur 434</td><td class="n" data-l="Fraudes manquées">77</td><td data-l="Fausses alertes">78 sur 3 316</td></tr></table></div><p>Ordre des variables : montant (1,000), freq_24h (0,399), anciennete (0,340), nuit (0,279). La matrice TRAINING est la plus optimiste, car le modèle est jugé sur des lignes qu&#x27;il a apprises. La validation croisée le juge sur des lignes qu&#x27;il n&#x27;a pas vues.</p><h3>Points de terminaison et latence</h3><div class="scroll"><table class=stack><tr><th>Modèle servi</th><th class="n">Port</th><th>Réponse</th><th>Médiane (3 séries)</th><th>p95</th></tr><tr><td data-l="Modèle servi">H2O, Stacked Ensemble</td><td class="n" data-l="Port">8100</td><td data-l="Réponse">{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6,5e-06, &#x27;p1&#x27;: 0,99999}</td><td data-l="Médiane (3 séries)">125 à 381 ms</td><td data-l="p95">350 à 712 ms</td></tr><tr><td data-l="Modèle servi">FLAML, LightGBM</td><td class="n" data-l="Port">8101</td><td data-l="Réponse">[1]</td><td data-l="Médiane (3 séries)">16 à 23 ms</td><td data-l="p95">31 à 40 ms</td></tr><tr><td data-l="Modèle servi">Forêt du TP 3 (fraude@production)</td><td class="n" data-l="Port">8102</td><td data-l="Réponse">[1]</td><td data-l="Médiane (3 séries)">77 à 100 ms</td><td data-l="p95">121 à 237 ms</td></tr></table></div><h3>Panne contrôlée</h3><pre tabindex="0"><code># H2O arrete puis relance, service 8100 pas relance
+reponse : 400
+h2o.exceptions.H2OResponseError: Server error water.exceptions.H2OKeyNotFoundArgumentException:
+  Error: Object &#x27;StackedEnsemble_AllModels_1_AutoML_1_20261205_144819&#x27; not found in function: predict for argument: model
+# service 8100 relance : le modele est recharge dans le nouveau H2O
+reponse : 200 {&#x27;predictions&#x27;: [{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6.51e-06, &#x27;p1&#x27;: 0.99999}]}
+# H2O arrete : le service FLAML (8101) repond toujours
+reponse : 200 {&#x27;predictions&#x27;: [1]}</code></pre><h3>Comparaison</h3><div class="scroll"><table class=stack><tr><th>Critère</th><th>Manuel (TP 3)</th><th>H2O AutoML</th><th>FLAML</th></tr><tr><td data-l="Critère">F1 sur le jeu de test</td><td data-l="Manuel (TP 3)">0,8669</td><td data-l="H2O AutoML">0,8613</td><td data-l="FLAML">0,8359</td></tr><tr><td data-l="Critère">Modèle retenu</td><td data-l="Manuel (TP 3)">forêt 500 arbres</td><td data-l="H2O AutoML">Stacked Ensemble</td><td data-l="FLAML">LightGBM</td></tr><tr><td data-l="Critère">Latence médiane</td><td data-l="Manuel (TP 3)">77 à 100 ms</td><td data-l="H2O AutoML">125 à 381 ms</td><td data-l="FLAML">16 à 23 ms</td></tr><tr><td data-l="Critère">Taille du modèle</td><td data-l="Manuel (TP 3)">22,2 Mo</td><td data-l="H2O AutoML">5,2 Mo</td><td data-l="FLAML">43 Ko</td></tr><tr><td data-l="Critère">Dépendances en production</td><td data-l="Manuel (TP 3)">Python</td><td data-l="H2O AutoML">Python, Java 17, serveur H2O</td><td data-l="FLAML">Python</td></tr><tr><td data-l="Critère">Explicabilité</td><td data-l="Manuel (TP 3)">bonne</td><td data-l="H2O AutoML">faible</td><td data-l="FLAML">bonne</td></tr></table></div><p>Le sujet indique 7,8 Mo pour le modèle manuel : c&#x27;est la forêt de 300 arbres. Le modèle du TP 3 en production (500 arbres) pèse 22,2 Mo.</p><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Qu&#x27;est-ce qu&#x27;un Stacked Ensemble, et que change-t-il pour expliquer une carte bloquée ?</h4><p>Il fait prédire les 10 modèles, puis un méta-modèle combine leurs réponses. On ne peut plus montrer une seule règle au client : il faudrait remonter le méta-modèle puis chacun des 10 modèles. L&#x27;importance des variables donne seulement une idée générale (le montant compte le plus). Pour justifier un blocage, un modèle simple ou un outil d&#x27;explication par décision est plus honnête.</p></div><div><h4>2. Pourquoi max_models, seed et sans Deep Learning ? Et avec max_runtime_secs=60 ?</h4><p>Ces trois réglages rendent la recherche identique d&#x27;un lancement à l&#x27;autre : je l&#x27;ai relancée et j&#x27;ai obtenu les mêmes 12 modèles et le même F1 (0,8613). Avec 60 secondes, le nombre de modèles dépend de la vitesse et de la charge du PC. Sur mon PC chargé, il y en aurait eu moins, et chaque lancement aurait donné un autre classement.</p></div><div><h4>3. D&#x27;où vient l&#x27;écart de latence, et quel modèle pour un paiement en temps réel ?</h4><p>Pour le modèle H2O, chaque appel passe par MLflow, qui convertit la ligne en tableau H2O, l&#x27;envoie au serveur Java, fait prédire 10 modèles puis le méta-modèle, et rapatrie la réponse. FLAML fait prédire un seul LightGBM dans le même processus. Sur mon PC, l&#x27;écart va de 7 à 21 fois (le sujet annonce 50 fois). Pour autoriser un paiement en temps réel, je choisirais FLAML.</p></div><div><h4>4. Que révèle « Object ... not found », et comment détecter la panne ?</h4><p>Le service HTTP ne contient pas le modèle : il le confie au serveur H2O, qui le garde seulement en mémoire. Si H2O redémarre, le modèle disparaît, mais le service reste lancé et semble en marche. Pour le détecter, il faut envoyer régulièrement une vraie transaction de test et alerter sur toute erreur, comme le flux 2 de Node-RED au TP 7. Vérifier seulement que le port répond ne suffit pas.</p></div><div><h4>5. Quel modèle déployer, et sur quels critères autres que le F1 ?</h4><p>La forêt du TP 3. Elle a le meilleur F1 (moins de fraudes manquées, et chacune coûte 1 000 MAD d&#x27;après le TP 2), ne demande que Python, survit aux redémarrages et s&#x27;explique bien. Sa latence (77 à 100 ms) convient à la plupart des contrôles. Si la banque exige moins de 50 ms, je prendrais FLAML. Critères : latence, taille, dépendances, robustesse aux pannes, explicabilité.</p></div><div><h4>6. Que faut-il garder pour reconstruire le modèle H2O dans deux ans ?</h4><p>Le script <code>src/h2o_automl.py</code>, les données versionnées par DVC (empreinte cf9f6f86…), le découpage (random_state 42), les réglages (seed 42, max_models 10, sans Deep Learning), la version exacte d&#x27;H2O (3.46.0.12), de Java (17) et des paquets Python. Il faut aussi garder le système : sous Windows XGBoost manque, donc les mêmes réglages ne donnent pas les mêmes modèles que sous Linux.</p></div></div><h3>Code</h3><details><summary>src/h2o_automl.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import h2o, pandas as pd, mlflow, mlflow.h2o
+from h2o.automl import H2OAutoML
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+h2o.init(url=&#x27;http://127.0.0.1:54321&#x27;)                            # la plateforme du terminal 1
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+tr, te = train_test_split(df, test_size=0.25, random_state=42)    # decoupage des TP 1 a 5
+htr = h2o.H2OFrame(tr, destination_frame=&#x27;fraude_train&#x27;)
+hte = h2o.H2OFrame(te, destination_frame=&#x27;fraude_test&#x27;)
+for f in (htr, hte):
+    f[&#x27;fraude&#x27;] = f[&#x27;fraude&#x27;].asfactor()                           # classification, pas regression
+aml = H2OAutoML(max_models=10, seed=42,                            # budget en modeles : reproductible
+                exclude_algos=[&#x27;DeepLearning&#x27;],                    # non reproductible par defaut
+                sort_metric=&#x27;AUC&#x27;)
+aml.train(y=&#x27;fraude&#x27;, training_frame=htr)
+print(&#x27;projet AutoML :&#x27;, aml.project_name)                         # pour le retrouver dans H2O Flow
+lb = aml.leaderboard.as_data_frame()
+print(lb[[&#x27;model_id&#x27;, &#x27;auc&#x27;, &#x27;logloss&#x27;]].head(8).to_string(index=False))
+pred = aml.leader.predict(hte).as_data_frame()[&#x27;predict&#x27;].astype(int)
+f1 = f1_score(te[&#x27;fraude&#x27;], pred)
+print(&#x27;modele retenu :&#x27;, aml.leader.model_id, &#x27;| F1 test =&#x27;, round(f1, 4))
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+mlflow.set_experiment(&#x27;tp6-automl-deploiement&#x27;)
+with mlflow.start_run(run_name=&#x27;h2o-automl-10-modeles&#x27;):
+    mlflow.log_params({&#x27;outil&#x27;: &#x27;h2o&#x27;, &#x27;max_models&#x27;: 10, &#x27;modele&#x27;: aml.leader.model_id})
+    mlflow.log_metric(&#x27;f1&#x27;, f1)
+    mlflow.h2o.log_model(aml.leader, name=&#x27;model&#x27;, input_example=te.drop(columns=&#x27;fraude&#x27;).head(3),
+                         registered_model_name=&#x27;fraude-h2o&#x27;)</code></pre></div></details><details><summary>src/flaml_automl.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import pandas as pd, joblib, mlflow, mlflow.sklearn
+from flaml import AutoML
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+a = AutoML()
+a.fit(Xtr, ytr, task=&#x27;classification&#x27;, metric=&#x27;f1&#x27;, time_budget=-1,
+      max_iter=25, seed=42, verbose=0)                    # budget en essais : reproductible
+f1 = f1_score(yte, a.predict(Xte))
+print(&#x27;modele retenu :&#x27;, a.best_estimator, &#x27;| F1 test =&#x27;, round(f1, 4))
+modele = a.model.estimator                                # le modele sous-jacent (LightGBM, XGBoost...)
+joblib.dump(modele, &#x27;models/model_flaml.pkl&#x27;)
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+mlflow.set_experiment(&#x27;tp6-automl-deploiement&#x27;)
+with mlflow.start_run(run_name=&#x27;flaml-25-essais&#x27;):
+    mlflow.log_params({&#x27;outil&#x27;: &#x27;flaml&#x27;, &#x27;max_iter&#x27;: 25, &#x27;modele&#x27;: a.best_estimator})
+    mlflow.log_metric(&#x27;f1&#x27;, f1)
+    mlflow.sklearn.log_model(modele, name=&#x27;model&#x27;, input_example=Xte[:3],
+                             serialization_format=&#x27;cloudpickle&#x27;,   # voir encadre
+                             registered_model_name=&#x27;fraude-flaml&#x27;)</code></pre></div></details><details><summary>src/promouvoir.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, mlflow
+from mlflow import MlflowClient
+nom = sys.argv[1]                                          # fraude-h2o ou fraude-flaml
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+c = MlflowClient()
+v = max(int(m.version) for m in c.search_model_versions(f&quot;name=&#x27;{nom}&#x27;&quot;))
+c.set_registered_model_alias(nom, &#x27;production&#x27;, v)         # derniere version
+print(&#x27;version&#x27;, v, &#x27;promue&#x27;)</code></pre></div></details><details><summary>src/client.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, time, statistics, requests
+PORT = sys.argv[1] if len(sys.argv) &gt; 1 else &#x27;8100&#x27;       # 8100 : H2O, 8101 : FLAML
+URL = f&#x27;http://127.0.0.1:{PORT}/invocations&#x27;
+CORPS = {&#x27;dataframe_records&#x27;: [{&#x27;montant&#x27;: 8500.0, &#x27;anciennete&#x27;: 3,
+                                &#x27;freq_24h&#x27;: 9, &#x27;nuit&#x27;: 1}]}
+r = requests.post(URL, json=CORPS, timeout=10)
+print(&#x27;reponse :&#x27;, r.status_code, r.json())
+lat = []
+for _ in range(50):                                       # 50 appels pour mesurer
+    t = time.perf_counter()
+    requests.post(URL, json=CORPS, timeout=10)
+    lat.append((time.perf_counter() - t) * 1000)
+lat.sort()
+print(&#x27;mediane&#x27;, round(statistics.median(lat), 1), &#x27;ms&#x27;)
+print(&#x27;p95    &#x27;, round(lat[int(0.95 * len(lat))], 1), &#x27;ms&#x27;)</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp6_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Etape 2 : AutoML H2O (H2O-3 3.46.0.12, Java 17)
+PS&gt; python src/h2o_automl.py
+14:48:19.423: AutoML: XGBoost is not available; skipping it.
+projet AutoML : AutoML_1_20261205_144819
+   StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261205_144819 0.986729 0.093171
+                         GBM_1_AutoML_1_20261205_144819 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261205_144819_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261205_144819_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261205_144819 0.982575 0.110330
+                         GBM_2_AutoML_1_20261205_144819 0.982414 0.110291
+                         GBM_3_AutoML_1_20261205_144819 0.981199 0.114474
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 | F1 test = 0.8613
+Successfully registered model &#x27;fraude-h2o&#x27;.
+Created version &#x27;1&#x27; of model &#x27;fraude-h2o&#x27;.
+##### Etape 3 : lecture dans H2O (classement, journal, GBM_1)
+modeles au classement : 12 (10 modeles de base + 2 ensembles), dont GLM, DRF, XRT
+EVENT: 5-fold cross-validation will be used.
+EVENT: Build control seed: 42
+EVENT: AutoML: XGBoost is not available; skipping it.
+GBM_1 (meilleur modele simple), importance des variables :
+   montant 1.000 | freq_24h 0.399 | anciennete 0.340 | nuit 0.279
+GBM_1, matrice TRAINING         : 410 fraudes reconnues sur 434, 50 fausses alertes sur 3316
+GBM_1, matrice CROSS VALIDATION : 357 fraudes reconnues sur 434, 78 fausses alertes sur 3316
+##### Etape 4
+PS&gt; python src/promouvoir.py fraude-h2o
+version 1 promue
+##### Etapes 5 et 6 : FLAML puis les deux points de terminaison
+PS&gt; python src/flaml_automl.py
+Successfully registered model &#x27;fraude-flaml&#x27;.
+Created version &#x27;1&#x27; of model &#x27;fraude-flaml&#x27;.
+modele retenu : lgbm | F1 test = 0.8359
+PS&gt; python src/promouvoir.py fraude-flaml
+version 1 promue
+PS&gt; python src/client.py 8100   (serie 1)
+reponse : 200 {&#x27;predictions&#x27;: [{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6.510154972994009e-06, &#x27;p1&#x27;: 0.999993489845027}]}
+mediane 381.0 ms
+p95     712.2 ms
+PS&gt; python src/client.py 8101   (serie 1)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 19.8 ms
+p95     32.8 ms
+PS&gt; python src/client.py 8100   (serie 2)
+reponse : 200 {&#x27;predictions&#x27;: [{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6.510154972994009e-06, &#x27;p1&#x27;: 0.999993489845027}]}
+mediane 342.0 ms
+p95     597.5 ms
+PS&gt; python src/client.py 8101   (serie 2)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 17.3 ms
+p95     32.8 ms
+PS&gt; python src/client.py 8100   (serie 3)
+reponse : 200 {&#x27;predictions&#x27;: [{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6.510154972994009e-06, &#x27;p1&#x27;: 0.999993489845027}]}
+mediane 124.8 ms
+p95     350.4 ms
+PS&gt; python src/client.py 8101   (serie 3)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 17.7 ms
+p95     31.4 ms
+##### Etape 7 : panne controlee
+# H2O arrete
+PS&gt; python src/client.py 8101
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 17.6 ms
+p95     33.0 ms
+PS&gt; python src/client.py 8100
+reponse : 400 {&quot;error_code&quot;: &quot;BAD_REQUEST&quot;, &quot;message&quot;: &quot;Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.&quot;, &quot;sqlstate&quot;: &quot;KAM00&quot;, &quot;error_class&quot;: &quot;INVALID_PARAMETER_VALUE&quot;, &quot;stack_trace&quot;: &quot;Traceback (most recent call last):\n  File \&quot;C:\\Users\\adnan\\OneDrive\\Bureau\\tp-mlops\\.venv\\Lib\\site-packages\\urllib3\\con
+# H2O relance, service 8100 pas relance
+PS&gt; python src/client.py 8100
+reponse : 400
+Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.
+
+h2o.exceptions.H2OResponseError: Server error water.exceptions.H2OKeyNotFoundArgumentException:
+  Error: Object &#x27;StackedEnsemble_AllModels_1_AutoML_1_20261205_144819&#x27; not found in function: predict for argument: model
+# service 8100 relance : le modele est recharge dans le nouveau H2O
+PS&gt; python src/client.py 8100
+reponse : 200 {&#x27;predictions&#x27;: [{&#x27;predict&#x27;: 1, &#x27;p0&#x27;: 6.510154972994009e-06, &#x27;p1&#x27;: 0.999993489845027}]}
+mediane 371.6 ms
+p95     600.2 ms
+##### Reproductibilite : meme script relance apres le redemarrage d&#x27;H2O
+PS&gt; python src/h2o_automl.py   (2e lancement)
+projet AutoML : AutoML_1_20261205_145549
+   StackedEnsemble_AllModels_1_AutoML_1_20261205_145549 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261205_145549 0.986729 0.093171
+                         GBM_1_AutoML_1_20261205_145549 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261205_145549_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261205_145549_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261205_145549 0.982575 0.110330
+                         GBM_2_AutoML_1_20261205_145549 0.982414 0.110291
+                         GBM_3_AutoML_1_20261205_145549 0.981199 0.114474
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261205_145549 | F1 test = 0.8613
+Registered model &#x27;fraude-h2o&#x27; already exists. Creating a new version of this model...
+Created version &#x27;2&#x27; of model &#x27;fraude-h2o&#x27;.
+##### Tailles
+modele H2O (dossier MLflow) : 5,2 Mo
+modele FLAML (models/model_flaml.pkl) : 43,1 Ko
+foret du TP 3 (models/model.pkl) : 7,8 Mo
+##### Modele manuel du TP 3 (fraude@production, foret 500 arbres) servi sur le port 8102
+PS&gt; python src/client.py 8102   (serie 1)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 90.6 ms
+p95     237.0 ms
+PS&gt; python src/client.py 8101   (serie 1)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 17.4 ms
+p95     35.3 ms
+PS&gt; python src/client.py 8102   (serie 2)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 76.5 ms
+p95     120.6 ms
+PS&gt; python src/client.py 8101   (serie 2)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 16.4 ms
+p95     32.3 ms
+PS&gt; python src/client.py 8102   (serie 3)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 100.2 ms
+p95     153.7 ms
+PS&gt; python src/client.py 8101   (serie 3)
+reponse : 200 {&#x27;predictions&#x27;: [1]}
+mediane 22.6 ms
+p95     40.3 ms</code></pre></div></details><details><summary>reports/tp6_comparaison.md</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code># TP 6 : comparaison des trois modèles en service
+
+Mesures faites sur mon PC (Windows, 8 Go de mémoire, dont moins de 1 Go libre). La latence est mesurée par `src/client.py` : la médiane de 50 appels HTTP, sur trois séries.
+
+| Critère | Manuel (TP 3) | H2O AutoML | FLAML |
+|---|---|---|---|
+| F1 sur le jeu de test | 0,8669 | 0,8613 | 0,8359 |
+| Modèle retenu | forêt de 500 arbres, profondeur 16 | Stacked Ensemble (10 modèles) | LightGBM |
+| Latence médiane | 77 à 100 ms | 125 à 381 ms | 16 à 23 ms |
+| Latence p95 | 121 à 237 ms | 350 à 712 ms | 31 à 40 ms |
+| Taille du modèle | 22,2 Mo (format skops) | 5,2 Mo (dossier MLflow) | 43 Ko |
+| Dépendances en production | Python | Python, Java 17 et un serveur H2O lancé | Python |
+| Survit au redémarrage d&#x27;un autre service | oui | non : le modèle disparaît avec H2O | oui |
+| Explicabilité | bonne : importance des variables | faible : un méta-modèle au-dessus de 10 modèles | bonne : un seul modèle à arbres |
+
+Les trois modèles donnent la même décision (fraude) pour la transaction test : 8 500 MAD, client récent, la nuit.
+
+Écarts avec le sujet :
+- Sous Windows, H2O n&#x27;a pas XGBoost (« XGBoost is not available; skipping it »). La recherche a donc pris d&#x27;autres modèles GBM : le F1 du Stacked Ensemble vaut 0,8613 au lieu de 0,8464. Le meilleur modèle simple est GBM_1, et non XGBoost_2.
+- Le sujet donne 7,8 Mo pour le modèle manuel : c&#x27;est la forêt de 300 arbres de `models/model.pkl`. Le modèle du TP 3 en production est la forêt de 500 arbres, qui pèse 22,2 Mo.
+
+Commentaire : AutoML n&#x27;a pas battu le réglage manuel, et l&#x27;écart de F1 entre les trois modèles reste petit (0,031). En production, c&#x27;est le reste qui décide. FLAML répond 5 à 20 fois plus vite que les deux autres, pèse 43 Ko et ne dépend d&#x27;aucun serveur. Le modèle H2O est le plus lent, il faut Java et un serveur H2O à côté, et il tombe en panne quand H2O redémarre.</code></pre></div></details></div></div></section>
+<section class="band" id="tp7"><div class="in g"><aside><h2>TP 7<br>Automatiser les workflows</h2><p>Prefect planifie le réentraînement, Node-RED le lance d’un clic et surveille le modèle.</p></aside><div><p>Prefect 3.9.6, Node-RED 4.1.18, MLflow 3.18. Le workflow réutilise le pipeline DVC du TP 4 sans le réécrire.</p><h3>Le workflow et la règle de qualité</h3><div class="scroll"><table class=stack><tr><th>Exécution</th><th>Réglage</th><th>Résultat</th><th>État</th></tr><tr><td data-l="Exécution">idealistic-lobster</td><td data-l="Réglage">profondeur 12</td><td data-l="Résultat">F1 0,8636 accepté, notification envoyée</td><td data-l="État">Completed</td></tr><tr><td data-l="Exécution">petite-guillemot</td><td data-l="Réglage">profondeur 2</td><td data-l="Résultat">F1 0,2013 &lt; 0,82 : modèle refusé à la tâche valider</td><td data-l="État">Failed</td></tr><tr><td data-l="Exécution">magic-inchworm</td><td data-l="Réglage">profondeur 12 remise</td><td data-l="Résultat">« Stage entrainer is cached » : pas de réentraînement, F1 0,8636</td><td data-l="État">Completed</td></tr></table></div><pre tabindex="0"><code>Task run &#x27;valider-818&#x27; - Finished in state Failed(&#x27;Task run encountered an exception ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)
+Flow run &#x27;petite-guillemot&#x27; - Finished in state Failed(&#x27;Flow run encountered an exception: ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)</code></pre><h3>Planification</h3><p>Pool <code>pool-tp</code> créé, déploiement <code>reentrainement-fraude/hebdomadaire</code> avec le cron <code>0 6 * * 1</code> (chaque lundi à 6 h) et un worker lancé. Les prochaines exécutions apparaissent en état Scheduled dans l&#x27;onglet Deployments.</p><h3>Node-RED</h3><p>Flux 1 « Réentraîner d&#x27;un clic » : inject, puis http request vers l&#x27;API de Prefect, change (Résumé), debug. Un clic a créé l&#x27;exécution gleaming-toucan, que le worker a menée jusqu&#x27;au bout :</p><pre tabindex="0"><code>Task run &#x27;valider-349&#x27; - F1 0.8636 &gt;= 0.82 : modele accepte
+Task run &#x27;notifier-df6&#x27; - NOTIFICATION equipe : nouveau modele F1=0.8636
+Flow run &#x27;gleaming-toucan&#x27; - Finished in state Completed()</code></pre><p>Flux 2 « Surveiller le modèle » : toutes les 10 s, une transaction est envoyée au modèle FLAML (port 8101). Le switch teste <code>== 1</code> et <code>== 0</code>, sans « otherwise ». Un catch écrit chaque erreur d&#x27;appel dans <code>reports/alertes.log</code>. Service arrêté : une alerte toutes les 10 s (14 en tout). Service relancé : plus aucune alerte.</p><pre tabindex="0"><code>2026-12-05T15:07:57.435Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:07.433Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:17.440Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101</code></pre><h3>Synthèse</h3><div class="scroll"><table class=stack><tr><th></th><th>Prefect</th><th>Node-RED</th><th>Intégration continue</th></tr><tr><td data-l="">Déclenchement</td><td data-l="Prefect">cron, clic, API</td><td data-l="Node-RED">bouton, minuterie, erreur</td><td data-l="Intégration continue">git push, demande de fusion</td></tr><tr><td data-l="">Qui la modifie</td><td data-l="Prefect">qui écrit du Python</td><td data-l="Node-RED">le métier, à la souris</td><td data-l="Intégration continue">l&#x27;équipe de développement (YAML)</td></tr><tr><td data-l="">En cas d&#x27;échec</td><td data-l="Prefect">réessais, état Failed, journal par tâche</td><td data-l="Node-RED">nœud catch, alerte, journal</td><td data-l="Intégration continue">vérification rouge, pas de fusion</td></tr><tr><td data-l="">Versionnement</td><td data-l="Prefect">flow_mlops.py dans Git</td><td data-l="Node-RED">export flows.json dans Git</td><td data-l="Intégration continue">fichier YAML dans Git</td></tr><tr><td data-l="">Adapté à</td><td data-l="Prefect">traitements récurrents</td><td data-l="Node-RED">événements et surveillance</td><td data-l="Intégration continue">vérifier le code</td></tr></table></div><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Orchestrateur, low-code, intégration continue : quels rôles ?</h4><p>Prefect exécute et surveille des traitements récurrents écrits en Python, avec planification, réessais et journaux. Node-RED branche ces traitements sur des événements (un bouton, une minuterie, une erreur), sans code. L&#x27;intégration continue vérifie le code à chaque modification, avant qu&#x27;il soit fusionné. Les trois se complètent.</p></div><div><h4>2. Le workflow échoue le lundi à 6 h : comment l&#x27;équipe l&#x27;apprend-elle ?</h4><p>Dans mon workflow, personne n&#x27;est prévenu : la tâche notifier ne tourne que si tout réussit. L&#x27;exécution est seulement rouge dans l&#x27;interface. Il faut une alerte sur l&#x27;échec. L&#x27;équipe doit trouver la tâche en échec, son journal (par exemple « F1 0,2013 &lt; seuil 0,82 »), les paramètres et la version des données. Node-RED pourrait interroger l&#x27;API de Prefect toutes les quelques minutes et écrire une alerte pour chaque exécution Failed, comme le flux 2.</p></div><div><h4>3. Pourquoi deux réessais sur le pipeline et aucun sur la validation ?</h4><p>Le pipeline peut échouer pour une cause passagère (fichier verrouillé, manque de mémoire, stockage indisponible) : un nouvel essai peut réussir. La validation donne toujours le même résultat avec les mêmes métriques : la réessayer ferait perdre du temps et retarderait l&#x27;alerte.</p></div><div><h4>4. N&#x27;importe qui peut relancer le réentraînement : quels risques, quelles protections ?</h4><p>Des lancements répétés qui chargent la machine, un réentraînement sur des données non vérifiées, et aucune trace de qui a cliqué. Protections : un mot de passe sur l&#x27;éditeur Node-RED (adminAuth), une seule exécution à la fois (limite sur le pool), un journal des clics, et la règle de validation qui bloque un mauvais modèle. Le bouton ne doit jamais promouvoir un modèle tout seul.</p></div><div><h4>5. L&#x27;incident de la règle « otherwise » : quelle leçon ?</h4><p>Quand le service tombe, le nœud http request transmet aussi un message qui contient l&#x27;erreur. Avec « otherwise », ce message partait dans « Transaction normale » : la panne passait pour un cas normal. Leçon : nommer chaque cas attendu, traiter tout le reste comme une anomalie, et tester le cas de panne. Je l&#x27;ai testé en arrêtant le service : 14 alertes, puis plus rien au retour.</p></div><div><h4>6. Interface graphique ou fichier versionné : avantages, risques ?</h4><p>L&#x27;interface est rapide, visuelle et accessible au métier. Mais une modification peut partir en production sans relecture ni historique. L&#x27;export JSON ne règle pas tout : il faut penser à le refaire, son diff est difficile à lire (positions x et y des nœuds), et il contient des valeurs propres à ma machine. Le mien contient l&#x27;identifiant du déploiement Prefect (712ee40d…) et le chemin complet de <code>alertes.log</code>.</p></div><div><h4>7. Quel autre événement pourrait déclencher le réentraînement ?</h4><p>Un changement dans les données : une nouvelle version (l&#x27;empreinte du fichier <code>.dvc</code> change dans Git), ou une dérive (la distribution des montants s&#x27;éloigne de celle d&#x27;entraînement). On peut aussi réentraîner quand le F1 mesuré sur des fraudes récentes, confirmées par l&#x27;équipe, passe sous le seuil. On compare chaque jour les statistiques des transactions reçues à celles du jeu d&#x27;entraînement, par exemple avec un test de Kolmogorov-Smirnov.</p></div></div><h3>Code</h3><details><summary>flow_mlops.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import json, subprocess, yaml
+from prefect import flow, task, get_run_logger
+@task(retries=2, retry_delay_seconds=10)                  # 2 reessais en cas d&#x27;echec
+def rejouer_pipeline():
+    r = subprocess.run([&#x27;dvc&#x27;, &#x27;repro&#x27;], capture_output=True, text=True)
+    get_run_logger().info(r.stdout[-800:])
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-500:])
+    return &#x27;pipeline rejoue&#x27;
+@task
+def lire_metriques():
+    return json.load(open(&#x27;reports/metrics.json&#x27;))
+@task
+def valider(mets):
+    seuil = yaml.safe_load(open(&#x27;params.yaml&#x27;))[&#x27;validation&#x27;][&#x27;seuil_f1&#x27;]
+    if mets[&#x27;f1&#x27;] &lt; seuil:                                 # regle de qualite
+        raise ValueError(f&quot;F1 {mets[&#x27;f1&#x27;]} &lt; seuil {seuil} : modele refuse&quot;)
+    get_run_logger().info(f&quot;F1 {mets[&#x27;f1&#x27;]} &gt;= {seuil} : modele accepte&quot;)
+    return True
+@task
+def notifier(mets):
+    get_run_logger().info(f&quot;NOTIFICATION equipe : nouveau modele F1={mets[&#x27;f1&#x27;]}&quot;)
+@flow(name=&#x27;reentrainement-fraude&#x27;, log_prints=True)
+def reentrainement():
+    rejouer_pipeline()
+    mets = lire_metriques()
+    valider(mets)
+    notifier(mets)
+if __name__ == &#x27;__main__&#x27;:
+    reentrainement()</code></pre></div></details><details><summary>nodered/flows.json</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>[
+    {
+        &quot;type&quot;: &quot;tab&quot;,
+        &quot;label&quot;: &quot;RÃ©entraÃ®ner d&#x27;un clic&quot;,
+        &quot;id&quot;: &quot;cb514690ba5d677a&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f1a&quot;,
+        &quot;type&quot;: &quot;inject&quot;,
+        &quot;name&quot;: &quot;Lancer le rÃ©entraÃ®nement&quot;,
+        &quot;props&quot;: [
+            {
+                &quot;p&quot;: &quot;payload&quot;
+            }
+        ],
+        &quot;repeat&quot;: &quot;&quot;,
+        &quot;crontab&quot;: &quot;&quot;,
+        &quot;once&quot;: false,
+        &quot;onceDelay&quot;: 0.1,
+        &quot;topic&quot;: &quot;&quot;,
+        &quot;payload&quot;: &quot;{}&quot;,
+        &quot;payloadType&quot;: &quot;json&quot;,
+        &quot;x&quot;: 170,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f1b&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;cb514690ba5d677a&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f1b&quot;,
+        &quot;type&quot;: &quot;http request&quot;,
+        &quot;name&quot;: &quot;Prefect : crÃ©er une exÃ©cution&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;ret&quot;: &quot;obj&quot;,
+        &quot;paytoqs&quot;: &quot;ignore&quot;,
+        &quot;url&quot;: &quot;http://127.0.0.1:4200/api/deployments/712ee40d-8b37-4a36-aac4-b2bb1278b3b5/create_flow_run&quot;,
+        &quot;tls&quot;: &quot;&quot;,
+        &quot;persist&quot;: false,
+        &quot;proxy&quot;: &quot;&quot;,
+        &quot;insecureHTTPParser&quot;: false,
+        &quot;authType&quot;: &quot;&quot;,
+        &quot;senderr&quot;: false,
+        &quot;headers&quot;: [],
+        &quot;x&quot;: 400,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f1c&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;cb514690ba5d677a&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f1c&quot;,
+        &quot;type&quot;: &quot;change&quot;,
+        &quot;name&quot;: &quot;RÃ©sumÃ©&quot;,
+        &quot;rules&quot;: [
+            {
+                &quot;t&quot;: &quot;set&quot;,
+                &quot;p&quot;: &quot;payload&quot;,
+                &quot;pt&quot;: &quot;msg&quot;,
+                &quot;to&quot;: &quot;&#x27;ExÃ©cution &#x27; &amp; payload.name &amp; &#x27; crÃ©Ã©e, Ã©tat : &#x27; &amp; payload.state.name&quot;,
+                &quot;tot&quot;: &quot;jsonata&quot;
+            }
+        ],
+        &quot;x&quot;: 610,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f1d&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;cb514690ba5d677a&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f1d&quot;,
+        &quot;type&quot;: &quot;debug&quot;,
+        &quot;name&quot;: &quot;RÃ©ponse de Prefect&quot;,
+        &quot;active&quot;: true,
+        &quot;tosidebar&quot;: true,
+        &quot;console&quot;: false,
+        &quot;tostatus&quot;: true,
+        &quot;complete&quot;: &quot;payload&quot;,
+        &quot;targetType&quot;: &quot;msg&quot;,
+        &quot;statusVal&quot;: &quot;payload&quot;,
+        &quot;statusType&quot;: &quot;auto&quot;,
+        &quot;x&quot;: 800,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [],
+        &quot;z&quot;: &quot;cb514690ba5d677a&quot;
+    },
+    {
+        &quot;type&quot;: &quot;tab&quot;,
+        &quot;label&quot;: &quot;Surveiller le modÃ¨le&quot;,
+        &quot;id&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2a&quot;,
+        &quot;type&quot;: &quot;inject&quot;,
+        &quot;name&quot;: &quot;Toutes les 10 s&quot;,
+        &quot;props&quot;: [
+            {
+                &quot;p&quot;: &quot;payload&quot;
+            }
+        ],
+        &quot;repeat&quot;: &quot;10&quot;,
+        &quot;crontab&quot;: &quot;&quot;,
+        &quot;once&quot;: false,
+        &quot;onceDelay&quot;: 0.1,
+        &quot;topic&quot;: &quot;&quot;,
+        &quot;payload&quot;: &quot;{\&quot;dataframe_records\&quot;:[{\&quot;montant\&quot;:8500.0,\&quot;anciennete\&quot;:3,\&quot;freq_24h\&quot;:9,\&quot;nuit\&quot;:1}]}&quot;,
+        &quot;payloadType&quot;: &quot;json&quot;,
+        &quot;x&quot;: 150,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f2b&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2b&quot;,
+        &quot;type&quot;: &quot;http request&quot;,
+        &quot;name&quot;: &quot;ModÃ¨le : /invocations&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;ret&quot;: &quot;obj&quot;,
+        &quot;paytoqs&quot;: &quot;ignore&quot;,
+        &quot;url&quot;: &quot;http://127.0.0.1:8101/invocations&quot;,
+        &quot;tls&quot;: &quot;&quot;,
+        &quot;persist&quot;: false,
+        &quot;proxy&quot;: &quot;&quot;,
+        &quot;insecureHTTPParser&quot;: false,
+        &quot;authType&quot;: &quot;&quot;,
+        &quot;senderr&quot;: false,
+        &quot;headers&quot;: [],
+        &quot;x&quot;: 360,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f2c&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2c&quot;,
+        &quot;type&quot;: &quot;switch&quot;,
+        &quot;name&quot;: &quot;Fraude prÃ©dite ?&quot;,
+        &quot;property&quot;: &quot;payload.predictions[0]&quot;,
+        &quot;propertyType&quot;: &quot;msg&quot;,
+        &quot;rules&quot;: [
+            {
+                &quot;t&quot;: &quot;eq&quot;,
+                &quot;v&quot;: &quot;1&quot;,
+                &quot;vt&quot;: &quot;num&quot;
+            },
+            {
+                &quot;t&quot;: &quot;eq&quot;,
+                &quot;v&quot;: &quot;0&quot;,
+                &quot;vt&quot;: &quot;num&quot;
+            }
+        ],
+        &quot;checkall&quot;: &quot;true&quot;,
+        &quot;repair&quot;: false,
+        &quot;outputs&quot;: 2,
+        &quot;x&quot;: 570,
+        &quot;y&quot;: 100,
+        &quot;wires&quot;: [
+            [
+                &quot;f2d&quot;
+            ],
+            [
+                &quot;f2f&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2d&quot;,
+        &quot;type&quot;: &quot;change&quot;,
+        &quot;name&quot;: &quot;Message d&#x27;alerte&quot;,
+        &quot;rules&quot;: [
+            {
+                &quot;t&quot;: &quot;set&quot;,
+                &quot;p&quot;: &quot;payload&quot;,
+                &quot;pt&quot;: &quot;msg&quot;,
+                &quot;to&quot;: &quot;&#x27;Transaction suspecte : 8500 MAD la nuit&#x27;&quot;,
+                &quot;tot&quot;: &quot;jsonata&quot;
+            }
+        ],
+        &quot;x&quot;: 780,
+        &quot;y&quot;: 60,
+        &quot;wires&quot;: [
+            [
+                &quot;f2e&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2e&quot;,
+        &quot;type&quot;: &quot;debug&quot;,
+        &quot;name&quot;: &quot;Alerte fraude&quot;,
+        &quot;active&quot;: true,
+        &quot;tosidebar&quot;: true,
+        &quot;console&quot;: false,
+        &quot;tostatus&quot;: true,
+        &quot;complete&quot;: &quot;payload&quot;,
+        &quot;targetType&quot;: &quot;msg&quot;,
+        &quot;statusVal&quot;: &quot;payload&quot;,
+        &quot;statusType&quot;: &quot;auto&quot;,
+        &quot;x&quot;: 980,
+        &quot;y&quot;: 60,
+        &quot;wires&quot;: [],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2f&quot;,
+        &quot;type&quot;: &quot;debug&quot;,
+        &quot;name&quot;: &quot;Transaction normale&quot;,
+        &quot;active&quot;: true,
+        &quot;tosidebar&quot;: true,
+        &quot;console&quot;: false,
+        &quot;tostatus&quot;: true,
+        &quot;complete&quot;: &quot;payload&quot;,
+        &quot;targetType&quot;: &quot;msg&quot;,
+        &quot;statusVal&quot;: &quot;payload&quot;,
+        &quot;statusType&quot;: &quot;auto&quot;,
+        &quot;x&quot;: 800,
+        &quot;y&quot;: 140,
+        &quot;wires&quot;: [],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2g&quot;,
+        &quot;type&quot;: &quot;catch&quot;,
+        &quot;name&quot;: &quot;Erreur d&#x27;appel&quot;,
+        &quot;scope&quot;: [
+            &quot;f2b&quot;
+        ],
+        &quot;uncaught&quot;: false,
+        &quot;x&quot;: 150,
+        &quot;y&quot;: 240,
+        &quot;wires&quot;: [
+            [
+                &quot;f2h&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2h&quot;,
+        &quot;type&quot;: &quot;change&quot;,
+        &quot;name&quot;: &quot;Horodater l&#x27;incident&quot;,
+        &quot;rules&quot;: [
+            {
+                &quot;t&quot;: &quot;set&quot;,
+                &quot;p&quot;: &quot;payload&quot;,
+                &quot;pt&quot;: &quot;msg&quot;,
+                &quot;to&quot;: &quot;$now() &amp; &#x27; ALERTE service du modele indisponible : &#x27; &amp; error.message&quot;,
+                &quot;tot&quot;: &quot;jsonata&quot;
+            }
+        ],
+        &quot;x&quot;: 370,
+        &quot;y&quot;: 240,
+        &quot;wires&quot;: [
+            [
+                &quot;f2i&quot;,
+                &quot;f2j&quot;
+            ]
+        ],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2i&quot;,
+        &quot;type&quot;: &quot;debug&quot;,
+        &quot;name&quot;: &quot;Alerte service&quot;,
+        &quot;active&quot;: true,
+        &quot;tosidebar&quot;: true,
+        &quot;console&quot;: false,
+        &quot;tostatus&quot;: true,
+        &quot;complete&quot;: &quot;payload&quot;,
+        &quot;targetType&quot;: &quot;msg&quot;,
+        &quot;statusVal&quot;: &quot;payload&quot;,
+        &quot;statusType&quot;: &quot;auto&quot;,
+        &quot;x&quot;: 600,
+        &quot;y&quot;: 220,
+        &quot;wires&quot;: [],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    },
+    {
+        &quot;id&quot;: &quot;f2j&quot;,
+        &quot;type&quot;: &quot;file&quot;,
+        &quot;name&quot;: &quot;reports/alertes.log&quot;,
+        &quot;filename&quot;: &quot;C:\\Users\\adnan\\OneDrive\\Bureau\\tp-mlops\\mlops-adnane\\reports\\alertes.log&quot;,
+        &quot;filenameType&quot;: &quot;str&quot;,
+        &quot;appendNewline&quot;: true,
+        &quot;createDir&quot;: true,
+        &quot;overwriteFile&quot;: &quot;false&quot;,
+        &quot;encoding&quot;: &quot;none&quot;,
+        &quot;x&quot;: 610,
+        &quot;y&quot;: 270,
+        &quot;wires&quot;: [],
+        &quot;z&quot;: &quot;7c6f4ff61275bb59&quot;
+    }
+]</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp7_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Etape 1
+PS&gt; prefect version
+Version:              3.9.6
+PS&gt; node --version
+v20.19.3
+PS&gt; prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api
+Set &#x27;PREFECT_API_URL&#x27; to &#x27;http://127.0.0.1:4200/api&#x27;.
+Updated profile &#x27;ephemeral&#x27;.
+##### Etape 2
+PS&gt; Select-String -Path params.yaml -Pattern &#x27;n_estimators|max_depth&#x27;
+  n_estimators: 300          # nombre d&#x27;arbres
+  max_depth: 12              # profondeur maximale
+PS&gt; python flow_mlops.py
+15:02:05.748 | INFO    | Flow run &#x27;idealistic-lobster&#x27; - Beginning flow run &#x27;idealistic-lobster&#x27; for flow &#x27;reentrainement-fraude&#x27;
+15:02:05.765 | INFO    | Flow run &#x27;idealistic-lobster&#x27; - View at http://127.0.0.1:4200/runs/flow-run/44157814-7636-4d88-bc25-8c24a879edf2
+15:02:12.491 | INFO    | Task run &#x27;rejouer_pipeline-305&#x27; - Finished in state Completed()
+15:02:12.527 | INFO    | Task run &#x27;lire_metriques-87d&#x27; - Finished in state Completed()
+15:02:12.543 | INFO    | Task run &#x27;valider-b66&#x27; - F1 0.8636 &gt;= 0.82 : modele accepte
+15:02:12.550 | INFO    | Task run &#x27;valider-b66&#x27; - Finished in state Completed()
+15:02:12.561 | INFO    | Task run &#x27;notifier-81f&#x27; - NOTIFICATION equipe : nouveau modele F1=0.8636
+15:02:12.569 | INFO    | Task run &#x27;notifier-81f&#x27; - Finished in state Completed()
+15:02:12.640 | INFO    | Flow run &#x27;idealistic-lobster&#x27; - Finished in state Completed()
+##### Etape 3 : max_depth 2
+PS&gt; python flow_mlops.py   # doit echouer
+15:02:19.587 | INFO    | Flow run &#x27;petite-guillemot&#x27; - Beginning flow run &#x27;petite-guillemot&#x27; for flow &#x27;reentrainement-fraude&#x27;
+15:02:19.605 | INFO    | Flow run &#x27;petite-guillemot&#x27; - View at http://127.0.0.1:4200/runs/flow-run/b82cf344-0613-4116-9800-0af42b427743
+15:02:47.605 | INFO    | Task run &#x27;rejouer_pipeline-fd4&#x27; - Finished in state Completed()
+15:02:47.622 | INFO    | Task run &#x27;lire_metriques-6f6&#x27; - Finished in state Completed()
+15:02:47.638 | ERROR   | Task run &#x27;valider-818&#x27; - Task run failed with exception: ValueError(&#x27;F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)
+    raise ValueError(f&quot;F1 {mets[&#x27;f1&#x27;]} &lt; seuil {seuil} : modele refuse&quot;)
+ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse
+15:02:47.657 | ERROR   | Task run &#x27;valider-818&#x27; - Finished in state Failed(&#x27;Task run encountered an exception ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)
+15:02:47.662 | ERROR   | Flow run &#x27;petite-guillemot&#x27; - Encountered exception during execution: ValueError(&#x27;F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)
+    raise ValueError(f&quot;F1 {mets[&#x27;f1&#x27;]} &lt; seuil {seuil} : modele refuse&quot;)
+ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse
+15:02:47.854 | INFO    | Flow run &#x27;petite-guillemot&#x27; - Finished in state Failed(&#x27;Flow run encountered an exception: ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse&#x27;)
+    raise ValueError(f&quot;F1 {mets[&#x27;f1&#x27;]} &lt; seuil {seuil} : modele refuse&quot;)
+ValueError: F1 0.2013 &lt; seuil 0.82 : modele refuse
+PS&gt; python flow_mlops.py   # max_depth remis a 12
+15:02:55.616 | INFO    | Flow run &#x27;magic-inchworm&#x27; - Beginning flow run &#x27;magic-inchworm&#x27; for flow &#x27;reentrainement-fraude&#x27;
+15:02:55.630 | INFO    | Flow run &#x27;magic-inchworm&#x27; - View at http://127.0.0.1:4200/runs/flow-run/d1857665-a581-4feb-bd0f-bd0cf81806d3
+Stage &#x27;entrainer&#x27; is cached - skipping run, checking out outputs
+Stage &#x27;evaluer&#x27; is cached - skipping run, checking out outputs
+15:03:01.011 | INFO    | Task run &#x27;rejouer_pipeline-a1f&#x27; - Finished in state Completed()
+15:03:01.036 | INFO    | Task run &#x27;lire_metriques-b74&#x27; - Finished in state Completed()
+15:03:01.057 | INFO    | Task run &#x27;valider-386&#x27; - F1 0.8636 &gt;= 0.82 : modele accepte
+15:03:01.063 | INFO    | Task run &#x27;valider-386&#x27; - Finished in state Completed()
+15:03:01.075 | INFO    | Task run &#x27;notifier-38c&#x27; - NOTIFICATION equipe : nouveau modele F1=0.8636
+15:03:01.082 | INFO    | Task run &#x27;notifier-38c&#x27; - Finished in state Completed()
+15:03:01.173 | INFO    | Flow run &#x27;magic-inchworm&#x27; - Finished in state Completed()
+##### Etape 4
+PS&gt; prefect work-pool create --type process pool-tp
+Created work pool &#x27;pool-tp&#x27;!
+To start a worker for this work pool, run:
+PS&gt; prefect --no-prompt deploy flow_mlops.py:reentrainement --name hebdomadaire --pool pool-tp --cron &#x27;0 6 * * 1&#x27;
+Unable to read the specified config file. Reason: [Errno 2] No such file or 
+directory: &#x27;prefect.yaml&#x27;. Skipping.
+Your Prefect workers will attempt to load your flow from: 
+C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\flow_mlops.py. To see more
+options for managing your flow&#x27;s code, run:
+        $ prefect init
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Deployment &#x27;reentrainement-fraude/hebdomadaire&#x27; successfully created with   │
+│ id &#x27;712ee40d-8b37-4a36-aac4-b2bb1278b3b5&#x27;.                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+View Deployment in UI: http://127.0.0.1:4200/deployments/deployment/712ee40d-8b37-4a36-aac4-b2bb1278b3b5
+To execute flow runs from these deployments, start a worker in a separate 
+terminal that pulls work from the &#x27;pool-tp&#x27; work pool:
+        $ prefect worker start --pool &#x27;pool-tp&#x27;
+To schedule a run for this deployment, use the following command:
+        $ prefect deployment run &#x27;reentrainement-fraude/hebdomadaire&#x27;
+##### Etape 5 et 7 : execution creee par le bouton Node-RED (flux 1)
+Execution gleaming-toucan creee par l&#x27;API de Prefect (POST /api/deployments/.../create_flow_run)
+worker (terminal 3) :
+Task run &#x27;valider-349&#x27; - F1 0.8636 &gt;= 0.82 : modele accepte
+Task run &#x27;notifier-df6&#x27; - NOTIFICATION equipe : nouveau modele F1=0.8636
+Flow run &#x27;gleaming-toucan&#x27; - Finished in state Completed()
+##### Etape 8 : flux 2, panne du service 8101 (reports/alertes.log)
+2026-12-05T15:07:57.435Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:07.433Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:17.440Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+... 14 alertes en tout, une toutes les 10 s, puis plus aucune apres le retour du service</code></pre></div></details><details><summary>reports/alertes.log</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>2026-12-05T15:07:57.435Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:07.433Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:17.440Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:27.443Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:37.581Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:47.480Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:08:57.652Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:07.544Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:17.526Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:27.597Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:37.583Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:47.568Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:09:58.173Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-05T15:10:07.890Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101</code></pre></div></details><details><summary>reports/tp7_synthese.md</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code># TP 7 : Prefect, Node-RED et intégration continue
+
+| | Prefect (orchestrateur) | Node-RED (low-code) | Chaîne d&#x27;intégration continue (GitHub Actions, GitLab CI) |
+|---|---|---|---|
+| Ce qui déclenche l&#x27;exécution | une planification (cron du lundi 6 h), un clic sur Quick run, un appel à son API | un événement : un bouton, une minuterie (toutes les 10 s), une erreur reçue | un `git push` ou une demande de fusion |
+| Qui peut la modifier | une personne qui écrit du Python (`flow_mlops.py`) | une personne du métier, à la souris dans l&#x27;éditeur | l&#x27;équipe de développement, dans un fichier YAML du dépôt |
+| En cas d&#x27;échec | réessais (2 sur la tâche du pipeline), état Failed en rouge, tâche fautive et journal visibles dans l&#x27;interface | le nœud catch récupère l&#x27;erreur, qui peut déclencher une alerte et un journal (`reports/alertes.log`) | la vérification est en rouge et le code n&#x27;est pas fusionné |
+| Comment on la versionne | le fichier Python dans Git | export `nodered/flows.json` dans Git | le fichier YAML dans Git |
+| Pour quel type de tâche | traitements récurrents et longs : réentraînement, rapports | brancher des traitements sur des événements, surveiller, alerter | vérifier le code à chaque changement : tests, qualité, construction |
+
+Conclusion : Prefect exécute et surveille des traitements récurrents écrits en Python. Node-RED branche ces traitements sur des événements, sans code. Une chaîne d&#x27;intégration continue vérifie le code à chaque modification. Les trois sont complémentaires.
+
+Ce que j&#x27;ai observé : l&#x27;exécution planifiée et l&#x27;exécution lancée par le bouton passent par le même déploiement et le même worker. Si le worker est arrêté, l&#x27;exécution reste « Scheduled » et rien ne s&#x27;affiche en rouge. Il faut donc aussi surveiller que le worker tourne.</code></pre></div></details></div></div></section>
 </main>
 <footer class="band"><div class="in"><p>Adnane Halimi, travaux pratiques MLOps.</p></div></footer>
 <script>{

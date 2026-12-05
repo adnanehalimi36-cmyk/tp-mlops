@@ -1,0 +1,121 @@
+##### Etape 2 : AutoML H2O (H2O-3 3.46.0.12, Java 17)
+PS> python src/h2o_automl.py
+14:48:19.423: AutoML: XGBoost is not available; skipping it.
+projet AutoML : AutoML_1_20261205_144819
+   StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261205_144819 0.986729 0.093171
+                         GBM_1_AutoML_1_20261205_144819 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261205_144819_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261205_144819_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261205_144819 0.982575 0.110330
+                         GBM_2_AutoML_1_20261205_144819 0.982414 0.110291
+                         GBM_3_AutoML_1_20261205_144819 0.981199 0.114474
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261205_144819 | F1 test = 0.8613
+Successfully registered model 'fraude-h2o'.
+Created version '1' of model 'fraude-h2o'.
+##### Etape 3 : lecture dans H2O (classement, journal, GBM_1)
+modeles au classement : 12 (10 modeles de base + 2 ensembles), dont GLM, DRF, XRT
+EVENT: 5-fold cross-validation will be used.
+EVENT: Build control seed: 42
+EVENT: AutoML: XGBoost is not available; skipping it.
+GBM_1 (meilleur modele simple), importance des variables :
+   montant 1.000 | freq_24h 0.399 | anciennete 0.340 | nuit 0.279
+GBM_1, matrice TRAINING         : 410 fraudes reconnues sur 434, 50 fausses alertes sur 3316
+GBM_1, matrice CROSS VALIDATION : 357 fraudes reconnues sur 434, 78 fausses alertes sur 3316
+##### Etape 4
+PS> python src/promouvoir.py fraude-h2o
+version 1 promue
+##### Etapes 5 et 6 : FLAML puis les deux points de terminaison
+PS> python src/flaml_automl.py
+Successfully registered model 'fraude-flaml'.
+Created version '1' of model 'fraude-flaml'.
+modele retenu : lgbm | F1 test = 0.8359
+PS> python src/promouvoir.py fraude-flaml
+version 1 promue
+PS> python src/client.py 8100   (serie 1)
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 381.0 ms
+p95     712.2 ms
+PS> python src/client.py 8101   (serie 1)
+reponse : 200 {'predictions': [1]}
+mediane 19.8 ms
+p95     32.8 ms
+PS> python src/client.py 8100   (serie 2)
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 342.0 ms
+p95     597.5 ms
+PS> python src/client.py 8101   (serie 2)
+reponse : 200 {'predictions': [1]}
+mediane 17.3 ms
+p95     32.8 ms
+PS> python src/client.py 8100   (serie 3)
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 124.8 ms
+p95     350.4 ms
+PS> python src/client.py 8101   (serie 3)
+reponse : 200 {'predictions': [1]}
+mediane 17.7 ms
+p95     31.4 ms
+##### Etape 7 : panne controlee
+# H2O arrete
+PS> python src/client.py 8101
+reponse : 200 {'predictions': [1]}
+mediane 17.6 ms
+p95     33.0 ms
+PS> python src/client.py 8100
+reponse : 400 {"error_code": "BAD_REQUEST", "message": "Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.", "sqlstate": "KAM00", "error_class": "INVALID_PARAMETER_VALUE", "stack_trace": "Traceback (most recent call last):\n  File \"C:\\Users\\adnan\\OneDrive\\Bureau\\tp-mlops\\.venv\\Lib\\site-packages\\urllib3\\con
+# H2O relance, service 8100 pas relance
+PS> python src/client.py 8100
+reponse : 400
+Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.
+
+h2o.exceptions.H2OResponseError: Server error water.exceptions.H2OKeyNotFoundArgumentException:
+  Error: Object 'StackedEnsemble_AllModels_1_AutoML_1_20261205_144819' not found in function: predict for argument: model
+# service 8100 relance : le modele est recharge dans le nouveau H2O
+PS> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 371.6 ms
+p95     600.2 ms
+##### Reproductibilite : meme script relance apres le redemarrage d'H2O
+PS> python src/h2o_automl.py   (2e lancement)
+projet AutoML : AutoML_1_20261205_145549
+   StackedEnsemble_AllModels_1_AutoML_1_20261205_145549 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261205_145549 0.986729 0.093171
+                         GBM_1_AutoML_1_20261205_145549 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261205_145549_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261205_145549_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261205_145549 0.982575 0.110330
+                         GBM_2_AutoML_1_20261205_145549 0.982414 0.110291
+                         GBM_3_AutoML_1_20261205_145549 0.981199 0.114474
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261205_145549 | F1 test = 0.8613
+Registered model 'fraude-h2o' already exists. Creating a new version of this model...
+Created version '2' of model 'fraude-h2o'.
+##### Tailles
+modele H2O (dossier MLflow) : 5,2 Mo
+modele FLAML (models/model_flaml.pkl) : 43,1 Ko
+foret du TP 3 (models/model.pkl) : 7,8 Mo
+##### Modele manuel du TP 3 (fraude@production, foret 500 arbres) servi sur le port 8102
+PS> python src/client.py 8102   (serie 1)
+reponse : 200 {'predictions': [1]}
+mediane 90.6 ms
+p95     237.0 ms
+PS> python src/client.py 8101   (serie 1)
+reponse : 200 {'predictions': [1]}
+mediane 17.4 ms
+p95     35.3 ms
+PS> python src/client.py 8102   (serie 2)
+reponse : 200 {'predictions': [1]}
+mediane 76.5 ms
+p95     120.6 ms
+PS> python src/client.py 8101   (serie 2)
+reponse : 200 {'predictions': [1]}
+mediane 16.4 ms
+p95     32.3 ms
+PS> python src/client.py 8102   (serie 3)
+reponse : 200 {'predictions': [1]}
+mediane 100.2 ms
+p95     153.7 ms
+PS> python src/client.py 8101   (serie 3)
+reponse : 200 {'predictions': [1]}
+mediane 22.6 ms
+p95     40.3 ms
