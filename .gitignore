@@ -10,3 +10,5 @@ mlruns/
 /models/*.pkcls
 /models/*.joblib
 /data/transactions_corrompu.csv
+/fraude-api/*.tar
+/fraude-api/models/

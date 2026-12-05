@@ -1,0 +1,504 @@
+===== Etape 1 : premiers conteneurs =====
+Python 3.12.10
+$ docker run --rm python:3.12-slim python --version
+Unable to find image 'python:3.12-slim' locally
+Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Python 3.12.16
+$ docker run --rm python:3.12-slim python -c "print('Bonjour depuis un conteneur')"
+Bonjour depuis un conteneur
+$ docker run --name essai python:3.12-slim python --version
+Python 3.12.16
+$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker ps -a
+CONTAINER ID   IMAGE              COMMAND              CREATED         STATUS                    PORTS     NAMES
+15036ce21276   python:3.12-slim   "python --version"   3 seconds ago   Exited (0) 1 second ago             essai
+$ docker rm essai
+essai
+$ docker images
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.12-slim   5b5fe805d367        179MB         45.4MB        
+===== Etape 6 : construction =====
+$ docker images fraude-api
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   0c0c8b0cad92        691MB          157MB        
+
+===== Etape 7 : lancer et tester =====
+77c9a1fa57da9ad578bb7f01f6652452da7cc84762dfa6dca57484893d286add
+$ docker ps
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+77c9a1fa57da   fraude-api:1.0   "uvicorn api.main:ap…"   28 seconds ago   Up 25 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   fraude
+$ Invoke-RestMethod http://localhost:8000/health
+
+statut version hote        
+------ ------- ----        
+ok     1.0     77c9a1fa57da
+
+
+
+$ Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -Body $corps
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0.8899 1.0     77c9a1fa57da
+
+
+
+# requete incomplete (sans nuit)
+422
+===== Etape 8 : observer, arreter, nettoyer =====
+$ docker logs fraude
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:53424 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:53432 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:53432 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:53432 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+$ docker exec fraude python -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+$ docker exec fraude ls /app /app/models
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+$ docker stats --no-stream fraude
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O    PIDS
+77c9a1fa57da   fraude    0.24%     141.7MiB / 3.673GiB   3.77%     4.3kB / 2.83kB   0B / 135kB   24
+$ docker stop fraude
+fraude
+$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                       PORTS     NAMES
+77c9a1fa57da   fraude-api:1.0   "uvicorn api.main:ap…"   56 seconds ago   Exited (137) 2 seconds ago             fraude
+$ docker rm fraude
+fraude
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+  open('api/main.py', 'a').write(txt + '\n'); print(f'$ Add-Content api\main.py "{txt}"')
+Exception in thread Thread-4 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\adnan\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\adnan\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\adnan\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "C:\Users\adnan\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 5462: character maps to <undefined>
+===== Etape 9 : ordre des instructions et cache =====
+(fraude-api:mauvais a deja ete construit une premiere fois)
+$ Add-Content api\main.py "# modification 3"
+$ docker build -t fraude-api:1.1 .   (bon ordre, apres modification du code)
+  => DONE 0.2s  [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a
+  => CACHED     [2/6] WORKDIR /app
+  => CACHED     [3/6] COPY requirements.txt .
+  => CACHED     [4/6] RUN pip install --no-cache-dir -r requirements.txt
+  => DONE 0.3s  [5/6] COPY api/ ./api/
+  => DONE 1.5s  [6/6] COPY models/ ./models/
+  duree totale : 10.3 s  (code 0)
+$ Add-Content api\main.py "# modification 4"
+$ docker build -f Dockerfile.mauvais -t fraude-api:mauvais .   (mauvais ordre, apres modification du code)
+  => DONE 0.1s  [1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a
+  => CACHED     [2/4] WORKDIR /app
+  => DONE 0.8s  [3/4] COPY . .
+  => DONE 138.6s [4/4] RUN pip install --no-cache-dir -r requirements.txt
+  duree totale : 264.1 s  (code 0)
+Bilan : bon ordre 10.3 s, mauvais ordre 264.1 s
+===== Etape 10 : transporter l'image sans registre =====
+$ docker images fraude-api:1.0
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   0c0c8b0cad92        691MB          157MB        
+$ docker save -o fraude-api-1.0.tar fraude-api:1.0
+$ (Get-Item fraude-api-1.0.tar).Length / 1MB
+150.0
+$ docker rmi fraude-api:1.0
+Untagged: fraude-api:1.0
+Deleted: sha256:0c0c8b0cad921cb47ce4926ed0a72d5cd6042d016b80c5bee0d39293a5951b86
+(Docker redemarre entre les deux commandes : l image n existe plus nulle part sauf dans le .tar)
+$ docker load -i fraude-api-1.0.tar
+Loaded image: fraude-api:1.0
+$ docker images fraude-api:1.0
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   0c0c8b0cad92        691MB          157MB        
+===== Etape 11 : creer le cluster et lui donner l'image =====
+$ kind create cluster --name tp-mlops
+Creating cluster "tp-mlops" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-tp-mlops"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-tp-mlops
+
+Have a nice day! 👋
+$ kubectl get nodes
+NAME                     STATUS     ROLES           AGE   VERSION
+tp-mlops-control-plane   NotReady   control-plane   45s   v1.37.0
+$ kind load docker-image fraude-api:1.0 --name tp-mlops
+Image: "fraude-api:1.0" with ID "sha256:0c0c8b0cad921cb47ce4926ed0a72d5cd6042d016b80c5bee0d39293a5951b86" not yet present on node "tp-mlops-control-plane", loading...
+$ kubectl get nodes   (30 s plus tard)
+NAME                     STATUS   ROLES           AGE     VERSION
+tp-mlops-control-plane   Ready    control-plane   8m16s   v1.37.0
+
+===== Etapes 12 et 13 : deployer et observer =====
+$ kubectl apply -f k8s/
+deployment.apps/fraude-api created
+service/fraude-api created
+$ kubectl get pods -w
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   0/1     Pending   0          0s
+fraude-api-7b597b698c-t5npf   0/1     Pending   0          0s
+fraude-api-7b597b698c-t5npf   0/1     Pending   0          1s
+fraude-api-7b597b698c-26g4s   0/1     Pending   0          1s
+fraude-api-7b597b698c-t5npf   0/1     ContainerCreating   0          1s
+fraude-api-7b597b698c-26g4s   0/1     ContainerCreating   0          1s
+fraude-api-7b597b698c-t5npf   0/1     ContainerCreating   0          7s
+fraude-api-7b597b698c-26g4s   0/1     ContainerCreating   0          7s
+fraude-api-7b597b698c-26g4s   0/1     Running             0          9s
+fraude-api-7b597b698c-t5npf   0/1     Running             0          9s
+$ kubectl get deployments,services,pods
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   0/2     2            0           63s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.114.253   <none>        80/TCP    63s
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP   9m15s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/fraude-api-7b597b698c-26g4s   0/1     Running   0          62s
+pod/fraude-api-7b597b698c-t5npf   0/1     Running   0          62s
+$ kubectl describe pod fraude-api-7b597b698c-26g4s   (fin : Events)
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  66s               default-scheduler  Successfully assigned default/fraude-api-7b597b698c-26g4s to tp-mlops-control-plane
+  Normal   Pulled     60s               kubelet            Container image "fraude-api:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    60s               kubelet            Container created
+  Normal   Started    58s               kubelet            Container started
+  Warning  Unhealthy  7s (x8 over 58s)  kubelet            Readiness probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+$ kubectl logs fraude-api-7b597b698c-26g4s
+$ kubectl get pods   (quand les pods sont prets)
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          3m20s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          3m20s
+$ kubectl logs fraude-api-7b597b698c-26g4s
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.0.1:59748 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:56576 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:56580 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:34534 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:40298 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:43470 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:35180 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:33626 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:39596 - "GET /health HTTP/1.1" 200 OK
+===== Etape 14 : appeler le service dans le cluster =====
+$ kubectl port-forward service/fraude-api 8080:80   (terminal 1)
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+$ Invoke-RestMethod http://localhost:8080/health   (terminal 2)
+{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-26g4s"}
+$ Invoke-RestMethod -Method Post -Uri http://localhost:8080/predict ... -Body $corps
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-7b597b698c-26g4s"}
+===== Etape 15 : repartition des requetes =====
+$ kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+19:04:00 {} pods: 0 erreurs: 1
+19:04:03 {} pods: 0 erreurs: 1
+19:04:05 {} pods: 0 erreurs: 1
+reponses par pod : {}
+pod "client" deleted from default namespace
+(premier essai ci-dessus : PC sature en memoire, les pods repondaient en plus de 2 s.
+ J ai arrete Prefect, Node-RED et le service FLAML du TP 7, puis relance le client.)
+$ kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+19:14:48 {} pods: 0 erreurs: 1
+19:14:50 {} pods: 0 erreurs: 1
+19:14:52 {} pods: 0 erreurs: 1
+19:14:56 {} pods: 0 erreurs: 2
+reponses par pod : {}
+pod "client" deleted from default namespace
+(deuxieme essai : toujours trop lent. Apres quelques minutes de calme, troisieme essai :)
+$ kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+19:56:05 {'v1.0': 2} pods: 2 erreurs: 0
+19:56:07 {'v1.0': 25} pods: 2 erreurs: 0
+19:56:09 {'v1.0': 19} pods: 2 erreurs: 0
+19:56:13 {'v1.0': 21} pods: 2 erreurs: 1
+reponses par pod : {'fraude-api-7b597b698c-t5npf': 37, 'fraude-api-7b597b698c-26g4s': 30}
+pod "client" deleted from default namespace
+
+===== Etape 16 : evolutivite, 4 pods =====
+$ kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          59m
+fraude-api-7b597b698c-t5npf   1/1     Running   0          59m
+$ kubectl get pods   (plus tard)
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          59m
+fraude-api-7b597b698c-b4c5s   1/1     Running   0          48s
+fraude-api-7b597b698c-p92vg   1/1     Running   0          48s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          59m
+$ kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 6
+19:57:23 {} pods: 0 erreurs: 1
+19:57:25 {'v1.0': 2} pods: 2 erreurs: 0
+19:57:27 {'v1.0': 10} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-26g4s': 3, 'fraude-api-7b597b698c-p92vg': 6, 'fraude-api-7b597b698c-b4c5s': 2, 'fraude-api-7b597b698c-t5npf': 1}
+pod "client" deleted from default namespace
+
+===== Etape 17 : auto-reparation =====
+$ kubectl get pods   (avant)
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          60m
+fraude-api-7b597b698c-b4c5s   1/1     Running   0          74s
+fraude-api-7b597b698c-p92vg   1/1     Running   0          74s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          60m
+$ kubectl delete pod fraude-api-7b597b698c-b4c5s
+pod "fraude-api-7b597b698c-b4c5s" deleted from default namespace
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          60m
+fraude-api-7b597b698c-p92vg   1/1     Running   0          89s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          60m
+fraude-api-7b597b698c-zppp6   0/1     Running   0          14s
+$ kubectl get pods   (quelques secondes plus tard)
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          60m
+fraude-api-7b597b698c-p92vg   1/1     Running   0          109s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          60m
+fraude-api-7b597b698c-zppp6   0/1     Running   0          34s
+$ kubectl get pods   (le nouveau pod est pret)
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-26g4s   1/1     Running   0          60m
+fraude-api-7b597b698c-p92vg   1/1     Running   0          110s
+fraude-api-7b597b698c-t5npf   1/1     Running   0          60m
+fraude-api-7b597b698c-zppp6   1/1     Running   0          35s
+$ kubectl scale deployment fraude-api --replicas=2
+deployment.apps/fraude-api scaled
+
+===== Etape 18 : mise a jour progressive vers 2.0 =====
+$ docker build -t fraude-api:2.0 .  ;  kind load docker-image fraude-api:2.0 --name tp-mlops   (fait)
+--- Terminal 2 :
+$ kubectl set image deployment/fraude-api api=fraude-api:2.0
+deployment.apps/fraude-api image updated
+$ kubectl rollout status deployment/fraude-api
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "fraude-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+$ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+--- Terminal 1 (client, 120 s) :
+20:03:51 {} pods: 0 erreurs: 1
+20:03:54 {'v1.0': 2} pods: 2 erreurs: 0
+20:03:56 {'v1.0': 14} pods: 2 erreurs: 0
+20:03:58 {'v1.0': 23} pods: 2 erreurs: 0
+20:04:01 {'v1.0': 6} pods: 2 erreurs: 1
+20:04:03 {} pods: 0 erreurs: 1
+20:04:05 {} pods: 0 erreurs: 1
+20:04:07 {} pods: 0 erreurs: 1
+20:04:09 {} pods: 0 erreurs: 1
+20:04:12 {'v1.0': 1} pods: 1 erreurs: 1
+20:04:14 {} pods: 0 erreurs: 1
+20:04:16 {'v1.0': 2} pods: 1 erreurs: 1
+20:04:18 {} pods: 0 erreurs: 1
+20:04:21 {'v1.0': 2} pods: 1 erreurs: 1
+20:04:23 {} pods: 0 erreurs: 1
+20:04:26 {'v1.0': 1} pods: 1 erreurs: 1
+20:04:28 {'v1.0': 2} pods: 2 erreurs: 0
+20:04:30 {'v1.0': 21} pods: 2 erreurs: 0
+20:04:32 {'v1.0': 24} pods: 2 erreurs: 0
+20:04:34 {'v1.0': 26} pods: 2 erreurs: 0
+20:04:36 {'v1.0': 19} pods: 2 erreurs: 0
+20:04:38 {'v1.0': 24} pods: 2 erreurs: 0
+20:04:40 {'v1.0': 22} pods: 2 erreurs: 0
+20:04:42 {'v1.0': 23} pods: 2 erreurs: 0
+20:04:44 {'v1.0': 24} pods: 2 erreurs: 0
+20:04:46 {'v1.0': 24} pods: 2 erreurs: 0
+20:04:48 {'v1.0': 27} pods: 2 erreurs: 0
+20:04:50 {'v1.0': 25} pods: 2 erreurs: 0
+20:04:52 {'v1.0': 20} pods: 2 erreurs: 0
+20:04:54 {'v1.0': 26} pods: 2 erreurs: 0
+20:04:56 {'v1.0': 23} pods: 2 erreurs: 0
+20:04:58 {'v1.0': 28} pods: 2 erreurs: 0
+20:05:00 {'v1.0': 24} pods: 2 erreurs: 0
+20:05:03 {'v1.0': 26} pods: 2 erreurs: 0
+20:05:05 {'v1.0': 26} pods: 2 erreurs: 0
+20:05:07 {'v1.0': 27} pods: 2 erreurs: 0
+20:05:09 {'v1.0': 22} pods: 2 erreurs: 0
+20:05:11 {'v1.0': 26} pods: 2 erreurs: 0
+20:05:13 {'v1.0': 23} pods: 2 erreurs: 0
+20:05:15 {'v1.0': 24} pods: 2 erreurs: 0
+20:05:17 {'v1.0': 28} pods: 2 erreurs: 0
+20:05:19 {'v1.0': 23} pods: 2 erreurs: 0
+20:05:21 {'v1.0': 20} pods: 2 erreurs: 0
+20:05:23 {'v2.0': 5, 'v1.0': 8} pods: 2 erreurs: 0
+20:05:25 {'v1.0': 13, 'v2.0': 12} pods: 2 erreurs: 0
+20:05:27 {'v2.0': 14, 'v1.0': 13} pods: 2 erreurs: 0
+20:05:29 {'v2.0': 15, 'v1.0': 11} pods: 2 erreurs: 0
+20:05:31 {'v1.0': 13, 'v2.0': 12} pods: 2 erreurs: 0
+20:05:33 {'v1.0': 14, 'v2.0': 11} pods: 2 erreurs: 0
+20:05:35 {'v2.0': 14, 'v1.0': 8} pods: 2 erreurs: 0
+20:05:38 {'v2.0': 9, 'v1.0': 13} pods: 2 erreurs: 0
+20:05:40 {'v1.0': 3, 'v2.0': 1} pods: 2 erreurs: 1
+20:05:42 {} pods: 0 erreurs: 1
+20:05:44 {'v1.0': 10, 'v2.0': 7} pods: 2 erreurs: 0
+20:05:46 {'v1.0': 9, 'v2.0': 9} pods: 2 erreurs: 0
+20:05:48 {'v1.0': 8, 'v2.0': 8} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-26g4s': 456, 'fraude-api-7b597b698c-t5npf': 345, 'fraude-api-5646748c6d-xrlvt': 117}
+pod "client" deleted from default namespace
+Bilan du client : 918 reponses et 15 erreurs (933 requetes). Les erreurs tombent pendant le demarrage du nouveau pod (le PC sature, les reponses depassent les 2 s du client). Le client (120 s) s est arrete avant la fin de la mise a jour : le 2e pod 2.0 (jrdbx) n a pas ete appele.
+
+===== Etape 19 : version en panne, puis retour arriere =====
+$ docker build -t fraude-api:2.1 .  ;  kind load docker-image fraude-api:2.1 --name tp-mlops   (fait : VERSION 2.1 et models/modele.pkl)
+--- Terminal 2 :
+$ kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+$ kubectl rollout status deployment/fraude-api --timeout=40s
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "fraude-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+client                        1/1     Running   0             96s
+fraude-api-5646748c6d-jrdbx   0/1     Running   0             6m19s
+fraude-api-5646748c6d-xrlvt   1/1     Running   0             7m42s
+fraude-api-5d84bf5589-m7dx5   0/1     Error     1 (30s ago)   73s
+$ kubectl logs fraude-api-5d84bf5589-m7dx5   (le pod 2.1 a ete supprime par le retour arriere ;
+  meme erreur obtenue en lancant l image : docker run --rm fraude-api:2.1)
+  File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+    with open(filename, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'
+$ kubectl rollout undo deployment/fraude-api
+deployment.apps/fraude-api rolled back
+$ kubectl rollout status deployment/fraude-api
+Waiting for deployment spec update to be observed...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+$ kubectl get pods
+NAME                          READY   STATUS        RESTARTS      AGE
+client                        1/1     Running       0             104s
+fraude-api-5646748c6d-jrdbx   1/1     Running       0             6m27s
+fraude-api-5646748c6d-xrlvt   1/1     Running       0             7m50s
+fraude-api-5d84bf5589-m7dx5   0/1     Terminating   2 (16s ago)   81s
+$ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>
+
+--- Terminal 1 (client, 150 s) :
+20:10:20 {} pods: 0 erreurs: 1
+20:10:22 {} pods: 0 erreurs: 1
+20:10:24 {} pods: 0 erreurs: 1
+20:10:26 {} pods: 0 erreurs: 1
+20:10:28 {} pods: 0 erreurs: 1
+20:10:30 {} pods: 0 erreurs: 1
+20:10:32 {} pods: 0 erreurs: 1
+20:10:34 {} pods: 0 erreurs: 1
+20:10:37 {} pods: 0 erreurs: 1
+20:10:39 {'v2.0': 1} pods: 1 erreurs: 1
+20:10:41 {'v2.0': 1} pods: 1 erreurs: 1
+20:10:43 {'v2.0': 1} pods: 1 erreurs: 1
+20:10:46 {'v2.0': 3} pods: 1 erreurs: 1
+20:10:48 {} pods: 0 erreurs: 1
+20:10:50 {'v2.0': 1} pods: 1 erreurs: 1
+20:10:53 {'v2.0': 1} pods: 1 erreurs: 1
+20:10:56 {} pods: 0 erreurs: 1
+20:11:02 {} pods: 0 erreurs: 1
+20:11:04 {'v2.0': 17} pods: 1 erreurs: 0
+20:11:08 {'v2.0': 16} pods: 1 erreurs: 1
+20:11:10 {'v2.0': 20} pods: 1 erreurs: 0
+20:11:13 {'v2.0': 19} pods: 1 erreurs: 0
+20:11:15 {'v2.0': 23} pods: 1 erreurs: 0
+20:11:17 {'v2.0': 21} pods: 1 erreurs: 0
+20:11:19 {'v2.0': 23} pods: 1 erreurs: 0
+20:11:21 {'v2.0': 22} pods: 1 erreurs: 0
+20:11:23 {'v2.0': 12} pods: 1 erreurs: 0
+20:11:25 {'v2.0': 23} pods: 1 erreurs: 0
+20:11:27 {'v2.0': 17} pods: 1 erreurs: 0
+20:11:29 {'v2.0': 10} pods: 1 erreurs: 0
+20:11:31 {'v2.0': 19} pods: 1 erreurs: 0
+20:11:33 {'v2.0': 6} pods: 1 erreurs: 0
+20:11:35 {'v2.0': 24} pods: 1 erreurs: 0
+20:11:37 {'v2.0': 17} pods: 1 erreurs: 0
+20:11:39 {'v2.0': 24} pods: 1 erreurs: 0
+20:11:42 {'v2.0': 16} pods: 1 erreurs: 0
+20:11:44 {'v2.0': 15} pods: 2 erreurs: 0
+20:11:46 {'v2.0': 20} pods: 2 erreurs: 0
+20:11:48 {'v2.0': 23} pods: 2 erreurs: 0
+20:11:50 {'v2.0': 19} pods: 2 erreurs: 0
+20:11:52 {'v2.0': 24} pods: 2 erreurs: 0
+20:11:54 {'v2.0': 21} pods: 2 erreurs: 0
+20:11:56 {'v2.0': 26} pods: 2 erreurs: 0
+20:11:58 {'v2.0': 27} pods: 2 erreurs: 0
+20:12:00 {'v2.0': 23} pods: 2 erreurs: 0
+20:12:02 {'v2.0': 24} pods: 2 erreurs: 0
+20:12:04 {'v2.0': 25} pods: 2 erreurs: 0
+20:12:06 {'v2.0': 21} pods: 2 erreurs: 0
+20:12:08 {'v2.0': 24} pods: 2 erreurs: 0
+20:12:10 {'v2.0': 21} pods: 2 erreurs: 0
+20:12:12 {'v2.0': 25} pods: 2 erreurs: 0
+20:12:14 {'v2.0': 26} pods: 2 erreurs: 0
+20:12:16 {'v2.0': 22} pods: 2 erreurs: 0
+20:12:18 {'v2.0': 27} pods: 2 erreurs: 0
+20:12:20 {'v2.0': 28} pods: 2 erreurs: 0
+20:12:22 {'v2.0': 23} pods: 2 erreurs: 0
+20:12:24 {'v2.0': 26} pods: 2 erreurs: 0
+20:12:26 {'v2.0': 24} pods: 2 erreurs: 0
+20:12:28 {'v2.0': 27} pods: 2 erreurs: 0
+20:12:30 {'v2.0': 28} pods: 2 erreurs: 0
+20:12:32 {'v2.0': 23} pods: 2 erreurs: 0
+20:12:35 {'v2.0': 26} pods: 2 erreurs: 0
+20:12:37 {'v2.0': 28} pods: 2 erreurs: 0
+20:12:39 {'v2.0': 22} pods: 2 erreurs: 0
+20:12:41 {'v2.0': 25} pods: 2 erreurs: 0
+20:12:43 {'v2.0': 17} pods: 2 erreurs: 0
+20:12:45 {'v2.0': 23} pods: 2 erreurs: 0
+20:12:47 {'v2.0': 24} pods: 2 erreurs: 0
+20:12:49 {'v2.0': 11} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-xrlvt': 742, 'fraude-api-5646748c6d-jrdbx': 363}
+pod "client" deleted from default namespace
+Bilan du client : 1105 reponses, toutes en v2.0, aucune v2.1 ; 19 erreurs au debut (demarrage du pod client et PC sature :
+un pod 2.0 est passe a 0/1 pendant ce temps), puis 0 erreur.
