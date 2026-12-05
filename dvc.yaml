@@ -1,7 +1,7 @@
 stages:
   preparer:
     cmd: python src/preparer.py
-    deps: [src/preparer.py, src/commun.py, data/transactions.csv]   # si l'un change, on rejoue
+    deps: [src/preparer.py, data/transactions.csv]   # si l'un change, on rejoue
     params: [preparation.test_size]
     outs: [data/prepare]
   entrainer:

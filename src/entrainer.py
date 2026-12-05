@@ -1,13 +1,9 @@
-"""Etape 2 du pipeline : entraine la foret aleatoire decrite dans params.yaml."""
-import joblib
-import pandas as pd
+import yaml, pandas as pd, joblib
 from sklearn.ensemble import RandomForestClassifier
-
-import commun
-
-reglages = commun.lire_params()['entrainement']
-train = pd.read_csv('data/prepare/train.csv')
-foret = RandomForestClassifier(**reglages, random_state=42)
-foret.fit(train[commun.ENTREES], train[commun.CIBLE])
-joblib.dump(foret, 'models/model.pkl')
-print('entrainement :', reglages)
+p = yaml.safe_load(open('params.yaml'))['entrainement']
+tr = pd.read_csv('data/prepare/train.csv')                # entree : sortie de l'etape 1
+X, y = tr.drop(columns='fraude'), tr['fraude']
+m = RandomForestClassifier(n_estimators=p['n_estimators'],
+                           max_depth=p['max_depth'], random_state=42).fit(X, y)
+joblib.dump(m, 'models/model.pkl')                        # sortie : l'artefact modele
+print('entrainement : modele ecrit dans models/model.pkl')

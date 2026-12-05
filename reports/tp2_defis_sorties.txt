@@ -1,0 +1,66 @@
+
+##### Defi 1
+PS> python src/mesurer.py
+taille : 8.1452 Mo | latence : 33.3 ms pour 1250 lignes
+# latence maximale : 11.1 ms
+PS> python pipeline_defi.py adnane-halimi-base models/model.pkl
+preparation : 3750 lignes train / 1250 lignes test
+taille : 8.1452 Mo | latence : 69.5 ms pour 1250 lignes
+adnane-halimi-base : F1 0.8636 | 8.1452 Mo | 69.5 ms | contraintes NON respectees
+PS> python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 34.7 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 34.7 ms | contraintes NON respectees
+##### Defi 2
+PS> python src/seuil_cout.py
+seuil 0.50 : (20800, 20, 16)
+meilleur seuil 0.06 : 7600 MAD, 2 fraudes manquees, 112 fausses alertes
+economie : 13200 MAD
+##### Defi 3
+PS> python src/valider.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+PS> python src/valider.py data/transactions_corrompu.csv
+VALIDATION ECHOUEE
+ - valeurs manquantes : 25
+ - montants <= 0 : 40 lignes
+ - nuit doit valoir 0 ou 1
+code de sortie : 1
+PS> python pipeline.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {'f1': 0.8636, 'precision': 0.8769, 'recall': 0.8507}
+modele accepte (F1 0.8636 >= 0.82) et enregistre
+##### Defi 1, nouvelle mesure sur un PC moins charge
+PS> python src/mesurer.py
+taille : 8.1452 Mo | latence : 258.2 ms pour 1250 lignes
+# latence maximale : 86.1 ms
+PS> python pipeline_defi.py adnane-halimi models/defi.pkl
+##### Defi 1, mesure refaite une fois le PC au calme
+PS> python src/mesurer.py
+taille : 8.1452 Mo | latence : 190.7 ms pour 1250 lignes
+# latence maximale : 63.6 ms
+PS> python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 65.3 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 65.3 ms | contraintes NON respectees
+##### Defi 1, nouvelle mesure (la premiere a ete faite sur un PC surcharge)
+PS> python src/mesurer.py
+taille : 8.1452 Mo | latence : 157.9 ms pour 1250 lignes
+# latence maximale : 52.6 ms
+PS> python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 11.5 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 11.5 ms | contraintes OK

@@ -9,3 +9,4 @@ mlruns/
 /models/*.pkl
 /models/*.pkcls
 /models/*.joblib
+/data/transactions_corrompu.csv
