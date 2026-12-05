@@ -64,3 +64,10 @@ preparation : 3750 lignes train / 1250 lignes test
 modele retenu : logistique, log10(montant)
 taille : 0.0031 Mo | latence : 11.5 ms pour 1250 lignes
 adnane-halimi : F1 0.8593 | 0.0031 Mo | 11.5 ms | contraintes OK
+##### Defi 1, les deux modeles mesures en alternance (meme charge du PC)
+PS> python src/latence_alternee.py
+latence alternee, mediane de 30 : {'base': 167.2, 'defi': 13.7} ms
+##### Question 6
+PS> python src/stabilite.py
+42 sans (0.8636363636363636, 134) 42 avec (0.7849056603773585, 142)
+stratifie, 10 graines [0.785 0.828 0.838 0.813 0.807 0.85  0.816 0.81  0.806 0.846] 0.7851851851851852 0.8501742160278746 0.8199261512566822

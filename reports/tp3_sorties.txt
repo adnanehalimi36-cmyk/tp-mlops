@@ -1,0 +1,65 @@
+##### Etape 1
+PS> python src/train_complet.py 200 8
+F1 = 0.8549
+PS> python src/train_complet.py 300 12
+F1 = 0.8636
+PS> python src/train_complet.py 500 16
+F1 = 0.8669
+##### Etape 2
+contenu du modele : conda.yaml  input_example.json  MLmodel  model.skops  python_env.yaml  requirements.txt  serving_input_example.json
+artifact_path: file:C:/Users/adnan/OneDrive/Bureau/tp-mlops/mlops-adnane/mlartifacts/3/models/m-bba6779503d1481baee31fe1b400c18c/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-bba6779503d1481baee31fe1b400c18c
+model_size_bytes: 22208223
+model_uuid: m-bba6779503d1481baee31fe1b400c18c
+prompts: null
+run_id: f70f95cf83904cfd9e38f83315faecd3
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "long",
+    "name": "anciennete", "required": true}, {"type": "long", "name": "freq_24h",
+    "required": true}, {"type": "long", "name": "nuit", "required": true}]'
+  outputs: '[{"type": "long", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-05 00:28:41.327177'
+##### Etape 3
+PS> python src/tp3_versions.py
+version 1 - F1 0.8669
+version 2 - F1 0.8636
+version 3 - F1 0.8549
+##### Etape 4
+PS> python src/tp3_alias.py
+staging ->  version 2
+production ->  version 1
+##### Etape 5
+PS> python src/tp3_retour.py
+production = version 2 | servi : [1]
+production = version 1 | servi : [1]
+##### Etape 6
+POST /invocations {"dataframe_records":[{"montant":8500,"nuit":1,"freq_24h":9,"anciennete":3}]}
+HTTP 200 {"predictions": [1]}
+##### Etape 7 (colonnes freq_24h et nuit absentes)
+POST /invocations {"dataframe_records":[{"anciennete":3,"montant":8500}]}
+HTTP 400 {"error_code": "INVALID_PARAMETER_VALUE", "message": "Failed to predict data '   anciennete  montant\n0           3   8500.0'. \nError: Failed to enforce schema of data '   anciennete  montant\n0           3   8500.0' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['freq_24h', 'nuit'].", "sqlstate": "KAM01", "error_class": "SCHEMA_ENFORCEMENT_FAILED"}

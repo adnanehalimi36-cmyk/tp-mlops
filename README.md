@@ -21,32 +21,20 @@ Laisser ce terminal ouvert, puis lancer les commandes ci-dessous dans un second 
 
 ## TP 2 : pipeline automatisé
 
-`python src/tp2_pipeline.py`
+`python pipeline.py` (ou `mlflow run . --env-manager local --experiment-name tp2-pipeline`)
 
-Le pipeline contrôle les données, entraîne une forêt, l'évalue, puis accepte ou refuse le modèle.
-
-| Cas testé | Décision | Code de sortie |
-|---|---|---|
-| Données normales | accepté, F1 0,8636 | 0 |
-| 15 lignes abîmées | données refusées avant l'entraînement | 1 |
-| F1 minimal fixé à 0,95 | modèle refusé | 1 |
+Le pipeline contrôle les données, les découpe, entraîne une forêt et l'évalue. Le modèle est enregistré si son F1 atteint le seuil de `params.yaml` (0,82), sinon il est refusé avec le code de sortie 1. Réponses, captures et défis dans `compte_rendu_tp2.pdf`.
 
 ## TP 3 : registre de modèles
 
 ```powershell
-python src/tp3_registre.py entrainer foret   # ou logistique, boosting
-python src/tp3_registre.py promouvoir
-python src/tp3_registre.py revenir
-python src/tp3_registre.py predire
+python src/train_complet.py 500 16   # arbres, profondeur
+python src/tp3_versions.py           # enregistre les trois meilleures exécutions
+python src/tp3_alias.py              # staging et production
+python src/tp3_retour.py             # promotion puis retour arrière
 ```
 
-Un candidat passe en production seulement si son F1 en validation croisée dépasse celui du modèle en place.
-
-| Version | Modèle | F1 validation croisée | F1 test |
-|---|---|---|---|
-| 1 | logistique | 0,7399 | 0,7407 |
-| 2 | forêt | 0,7940 | 0,8636 |
-| 3 (production) | boosting | 0,8061 | 0,8390 |
+`tp3_versions.py` prend les trois meilleures exécutions : lancer d'abord l'entraînement avec `200 8`, `300 12` et `500 16`. Réponses, captures et appels HTTP dans `compte_rendu_tp3.pdf`.
 
 ## TP 4 : versionner les données avec DVC
 
