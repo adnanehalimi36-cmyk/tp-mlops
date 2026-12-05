@@ -1,0 +1,1365 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TP MLOps Adnane Halimi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+/* VOICE travail d'etudes, clair et exact
+   IDEA un instrument de mesure : chaque TP est une regle graduee sur la meme echelle de F1
+   PICTURE les six regles, un trait par modele, le meilleur en orange
+   COLOUR aluminium, noir, aiguille orange
+   TYPE Geist
+   LAYOUT titre et lecture au-dessus, regles pleine largeur ; puis un TP par section, fichiers a gauche */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e2023);--ink:light-dark(#0d0e10,#f1f2f3);--soft:light-dark(#4b4f55,#b3b7bd);--line:light-dark(#b9bcc1,#43474d);--hot:#ff4f00;--code:light-dark(#f4f5f6,#191b1d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:50px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1,h2{font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(28px,3vw,36px)}
+h3{font-size:21px;font-weight:500;margin:34px 0 10px}
+h4{font-size:17px;font-weight:600;margin:24px 0 6px}
+p,li{max-width:70ch}
+p{margin:0 0 12px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:26px}
+.top p{margin:12px 0 0;color:var(--soft)}
+#lu{margin:0}
+#lu b{display:block;color:var(--ink);font-size:clamp(32px,4.6vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+#lu span{color:var(--soft)}
+.r{display:grid;grid-template-columns:210px minmax(0,1fr) 64px;gap:18px;align-items:center;border-top:1px solid var(--line);min-height:62px}
+.r a{font-weight:500}
+.r>b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.t{position:relative;height:60px;cursor:crosshair;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 4%) 0 100%/100% 9px no-repeat}
+.t i{position:absolute;bottom:0;width:3px;height:34px;margin-left:-1px;background:var(--ink)}
+.t i.m{background:var(--hot);height:48px;width:5px;margin-left:-2px}
+.t i.s{outline:2px solid var(--ink);outline-offset:2px}
+.ax{border-top:1px solid var(--line);min-height:0;padding-top:6px;color:var(--soft);font-size:14px}
+.ax div{position:relative;height:22px}
+.ax div span{position:absolute;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0;max-width:100ch}
+nav{position:sticky;top:0;z-index:2;background:#0d0e10;color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:13px 14px;white-space:nowrap}
+nav a:first-child{margin-left:-14px}
+nav a:hover{background:#303338}
+section{border-top:1px solid var(--line)}
+section:nth-of-type(odd){background:var(--panel)}
+.g{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px 56px}
+.g aside p{margin-top:12px;color:var(--soft)}
+.g>div>h3:first-child{margin-top:4px}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:15px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.n+:not(.n){padding-left:22px}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+pre{background:var(--code);border:1px solid var(--line);padding:14px 16px;margin:8px 0 18px;font:13px/1.5 "Geist Mono",Consolas,monospace;max-height:620px}
+section:nth-of-type(even) pre{background:var(--panel)}
+code{font:.9em "Geist Mono",Consolas,monospace;overflow-wrap:anywhere}
+pre code{font:inherit;overflow-wrap:normal}
+figure{margin:12px 0 22px}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.qs h4{margin:0 0 6px}
+.qs .w{grid-column:1/-1}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:11px 0;min-height:44px;overflow-wrap:anywhere}
+.k{position:relative}
+.k button{position:absolute;right:8px;top:8px;min-height:36px;padding:0 12px;font:500 14px Geist,system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.k pre{padding-top:52px}
+footer{background:#0d0e10;color:#fff}
+footer p{margin:0}
+@media(max-width:860px){.g,.top{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:150px minmax(0,1fr) 56px;gap:12px}}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:13px 9px}nav a:first-child{margin-left:-9px}.stack .n+:not(.n){padding-left:0}.r{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:8px}.r .t,.ax div{grid-column:1/-1;grid-row:2}.t{height:46px}.t i.m{height:38px}.t i{height:28px}
+table{font-size:14px}.stack tr:first-child{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;text-align:left;white-space:normal}.stack td::before{content:attr(data-l);color:var(--soft)}.stack td:empty{display:none}}
+</style></head><body>
+<header class="band"><div class="in"><div class="top"><div><h1>Travaux pratiques MLOps, Adnane Halimi</h1><p>TP 1 à TP 5 : détecter les fraudes parmi 5 000 transactions, du premier modèle à l'AutoML.</p></div>
+<p id="lu" aria-live="polite"><b>0,8669</b><span>Meilleur F1 : forêt de 500 arbres, profondeur 16 (TP 1 et TP 3)</span></p></div>
+<div class="r"><a href="#tp1">TP 1, Boîte à outils</a><div class="t"><i style="left:5.36%" data-v="0,6634" data-n="TP 1, forêt 100 arbres, profondeur 4"></i><i style="left:81.96%" data-v="0,8549" data-n="TP 1, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 300, profondeur 12"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 1, forêt 600, profondeur 24"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 1, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp2">TP 2, Pipeline MLOps</a><div class="t"><i style="left:83.72%" data-v="0,8593" data-n="TP 2, régression logistique, log10(montant)"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 2, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp3">TP 3, Registre de modèles</a><div class="t"><i style="left:81.96%" data-v="0,8549" data-n="TP 3, forêt 200, profondeur 8"></i><i style="left:85.44%" data-v="0,8636" data-n="TP 3, forêt 300, profondeur 12"></i><i class=m style="left:86.76%" data-v="0,8669" data-n="TP 3, forêt 500, profondeur 16"></i></div><b>0,8669</b></div><div class="r"><a href="#tp4">TP 4, Données avec DVC</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4, forêt 300, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4, forêt 600, profondeur 20"></i><i style="left:83.76%" data-v="0,8594" data-n="TP 4, forêt 300, profondeur 8"></i><i style="left:85.04%" data-v="0,8626" data-n="TP 4, forêt 300, profondeur 16"></i><i class=m style="left:85.44%" data-v="0,8636" data-n="TP 4, forêt 300, profondeur 12"></i></div><b>0,8636</b></div><div class="r"><a href="#tp4bis">TP 4 bis, Git</a><div class="t"><i style="left:72.24%" data-v="0,8306" data-n="TP 4 bis, forêt, profondeur 6"></i><i style="left:83.72%" data-v="0,8593" data-n="TP 4 bis, forêt, profondeur 14"></i><i class=m style="left:85.04%" data-v="0,8626" data-n="TP 4 bis, forêt, profondeur 10"></i></div><b>0,8626</b></div><div class="r"><a href="#tp5">TP 5, AutoML et low-code</a><div class="t"><i style="left:36.28%" data-v="0,7407" data-n="TP 5, régression logistique de référence"></i><i style="left:42.40%" data-v="0,756" data-n="TP 5, Orange, arbre"></i><i style="left:44.80%" data-v="0,762" data-n="TP 5, KNIME, régression logistique"></i><i style="left:52.00%" data-v="0,780" data-n="TP 5, Orange, kNN normalisé"></i><i style="left:52.40%" data-v="0,781" data-n="TP 5, Orange, régression logistique"></i><i style="left:59.36%" data-v="0,7984" data-n="TP 5, FLAML, 10 s"></i><i style="left:73.20%" data-v="0,833" data-n="TP 5, Orange, forêt"></i><i style="left:74.36%" data-v="0,8359" data-n="TP 5, FLAML, 60 s"></i><i style="left:74.80%" data-v="0,837" data-n="TP 5, Orange, Gradient Boosting"></i><i style="left:77.60%" data-v="0,844" data-n="TP 5, KNIME, Gradient Boosted Trees"></i><i style="left:80.56%" data-v="0,8514" data-n="TP 5, FLAML, 120 s"></i><i class=m style="left:82.80%" data-v="0,857" data-n="TP 5, KNIME, forêt"></i></div><b>0,857</b></div><div class="r ax"><span>Score F1</span><div><span style="left:0%">0,65</span><span style="left:20%">0,70</span><span style="left:40%">0,75</span><span style="left:60%">0,80</span><span style="left:80%">0,85</span><span style="left:100%">0,90</span></div></div>
+<p class="note">Un trait par modèle, le meilleur de chaque TP en orange. Touchez une règle pour lire un modèle. Orange et KNIME utilisent un autre partage des données, donc leurs scores ne sont pas exactement comparables. Le modèle refusé du TP 2 (0,2013) est hors échelle.</p></div></header>
+<nav aria-label="Les TP"><div class="in"><a href="#tp1">TP 1</a><a href="#tp2">TP 2</a><a href="#tp3">TP 3</a><a href="#tp4">TP 4</a><a href="#tp4bis">TP 4 bis</a><a href="#tp5">TP 5</a></div></nav>
+<main><section class="band" id="tp1"><div class="in g"><aside><h2>TP 1<br>Boîte à outils</h2><p>Entraîner, comparer et enregistrer un premier modèle avec MLflow et DVC.</p></aside><div><h3>Résultats</h3><div class="scroll"><table><tr><th class="n">Arbres</th><th class="n">Profondeur</th><th class="n">F1 sur le test</th></tr><tr><td class="n" data-l="Arbres">100</td><td class="n" data-l="Profondeur">4</td><td class="n" data-l="F1 sur le test">0,6634</td></tr><tr><td class="n" data-l="Arbres">200</td><td class="n" data-l="Profondeur">8</td><td class="n" data-l="F1 sur le test">0,8549</td></tr><tr><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">12</td><td class="n" data-l="F1 sur le test">0,8636</td></tr><tr><td class="n" data-l="Arbres">500</td><td class="n" data-l="Profondeur">16</td><td class="n" data-l="F1 sur le test">0,8669</td></tr><tr><td class="n" data-l="Arbres">600</td><td class="n" data-l="Profondeur">24</td><td class="n" data-l="F1 sur le test">0,8636</td></tr></table></div><p>Le gain devient négligeable après 300 arbres. L&#x27;exécution rf-500-16 a le meilleur F1 : elle est enregistrée sous fraude-tp1, version 1, avec l&#x27;alias production.</p><figure><img src="img/tp1_comparaison.png" width="1240" height="885" loading="lazy" alt="Les cinq exécutions comparées dans MLflow"><figcaption>Les cinq exécutions comparées dans MLflow</figcaption></figure><figure><img src="img/tp1_registre.png" width="908" height="470" loading="lazy" alt="Le modèle fraude-tp1 dans le registre"><figcaption>Le modèle fraude-tp1 dans le registre</figcaption></figure><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Différence entre un paramètre et une métrique ?</h4><p>Un paramètre est un réglage fixé avant l&#x27;entraînement, par exemple n_estimators = 500. Une métrique est un résultat mesuré après l&#x27;entraînement, par exemple f1_test = 0,8669.</p></div><div><h4>2. Deux F1 très proches, des durées très différentes : laquelle promouvoir ?</h4><p>La plus rapide. Entre 300 et 500 arbres, l&#x27;écart de F1 est de 0,003 sur 1 250 transactions de test, trop peu pour prouver une vraie supériorité. Le modèle plus léger coûte moins cher à réentraîner et répond plus vite. Dans ce TP, j&#x27;ai enregistré le meilleur F1 parce que la consigne le demandait.</p></div><div><h4>3. À quoi sert l&#x27;alias production plutôt que le numéro de version ?</h4><p>Le service charge models:/fraude-tp1@production sans connaître la version. Pour déployer un nouveau modèle ou revenir en arrière, on déplace l&#x27;alias dans le registre, sans modifier le code du service.</p></div><div><h4>4. Que contient le fichier .dvc, et pourquoi Git ne doit-il pas suivre le CSV ?</h4><p>Il contient l&#x27;empreinte MD5 du fichier, sa taille, le type d&#x27;empreinte et son chemin, soit environ 100 octets pour un CSV de 86 Ko. Git conserve chaque version dans l&#x27;historique : des données volumineuses alourdiraient le dépôt définitivement. Git suit donc le pointeur, et DVC stocke les données.</p></div><div><h4>5. Deux informations à journaliser en plus pour une exécution reproductible ?</h4><p>Le commit Git du code exécuté et l&#x27;empreinte DVC du jeu de données. La graine du découpage train/test serait aussi utile, car elle est écrite dans le script et non enregistrée comme paramètre.</p></div></div><h3>Code</h3><details><summary>donnees.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import numpy as np, pandas as pd
+rng = np.random.default_rng(7)                      # graine fixe : meme jeu pour toute la promo
+n = 5000                                            # nombre de transactions
+montant = np.round(rng.lognormal(6.2, 1.1, n), 2)   # beaucoup de petits montants
+anciennete = rng.integers(0, 120, n)                # anciennete du client en mois
+freq = rng.poisson(3, n) + 1                        # transactions sur 24 h
+nuit = rng.binomial(1, 0.18, n)                     # paiement entre 0 h et 5 h
+score = 2.2*(np.log10(montant)-3.0) - anciennete/60 + (freq-3)/3 + nuit*1.2
+fraude = ((score + rng.normal(0, 0.35, n)) &gt; 0.6).astype(int)   # etiquette 0 / 1
+pd.DataFrame({&#x27;montant&#x27;: montant, &#x27;anciennete&#x27;: anciennete, &#x27;freq_24h&#x27;: freq,
+              &#x27;nuit&#x27;: nuit, &#x27;fraude&#x27;: fraude}).to_csv(&#x27;data/transactions.csv&#x27;, index=False)
+print(&#x27;data/transactions.csv ecrit :&#x27;, n, &#x27;lignes,&#x27;, fraude.sum(), &#x27;fraudes&#x27;)</code></pre></div></details><details><summary>src/train.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, mlflow, mlflow.sklearn, pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+n_estimators = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 300   # 1er argument
+max_depth    = int(sys.argv[2]) if len(sys.argv) &gt; 2 else 12    # 2e argument
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)   # serveur de l&#x27;etape 2
+mlflow.set_experiment(&#x27;tp1-decouverte&#x27;)            # regroupe les executions
+mlflow.sklearn.autolog()                           # capture automatique
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]     # entrees / cible
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+with mlflow.start_run(run_name=f&#x27;rf-{n_estimators}-{max_depth}&#x27;):
+    m = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth,
+                               random_state=42).fit(Xtr, ytr)
+    f1 = f1_score(yte, m.predict(Xte))
+    mlflow.log_metric(&#x27;f1_test&#x27;, f1)               # metrique de comparaison
+    print(&#x27;F1 =&#x27;, round(f1, 4))</code></pre></div></details><details><summary>src/registre.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import mlflow
+from mlflow import MlflowClient
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+# etape 5 : la meilleure execution entre au registre avec l&#x27;alias production
+best = mlflow.search_runs(experiment_names=[&#x27;tp1-decouverte&#x27;],
+                          filter_string=&quot;attributes.status = &#x27;FINISHED&#x27;&quot;,
+                          order_by=[&#x27;metrics.f1_test DESC&#x27;], max_results=1).iloc[0]
+print(&#x27;meilleure execution :&#x27;, best[&#x27;tags.mlflow.runName&#x27;], &#x27;| F1&#x27;, round(best[&#x27;metrics.f1_test&#x27;], 4))
+mv = mlflow.register_model(f&#x27;runs:/{best.run_id}/model&#x27;, &#x27;fraude-tp1&#x27;)
+MlflowClient().set_registered_model_alias(&#x27;fraude-tp1&#x27;, &#x27;production&#x27;, mv.version)
+print(&#x27;version&#x27;, mv.version, &#x27;promue en production&#x27;)</code></pre></div></details><details><summary>src/predire.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import mlflow, pandas as pd
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+# etape 6 : rechargement par alias, sans chemin de fichier ni numero de version
+m = mlflow.pyfunc.load_model(&#x27;models:/fraude-tp1@production&#x27;)
+# 8500.0 et non 8500 : la signature du modele exige un decimal pour montant
+X = pd.DataFrame([{&#x27;montant&#x27;: 8500.0, &#x27;anciennete&#x27;: 3, &#x27;freq_24h&#x27;: 9, &#x27;nuit&#x27;: 1}])
+print(&#x27;prediction :&#x27;, m.predict(X))</code></pre></div></details><details><summary>run_tp1.ps1</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code># rejoue l&#x27;integralite du TP en une commande
+python donnees.py                       # 1. donnees
+foreach ($p in &#x27;100 4&#x27;, &#x27;200 8&#x27;, &#x27;300 12&#x27;, &#x27;500 16&#x27;, &#x27;600 24&#x27;) {
+    $a = $p -split &#x27; &#x27;
+    python src/train.py $a[0] $a[1]     # 2. serie d&#x27;entrainements
+}
+Write-Host &#x27;TP1 termine - consultez http://127.0.0.1:5000&#x27;</code></pre></div></details></div></div></section>
+<section class="band" id="tp2"><div class="in g"><aside><h2>TP 2<br>Pipeline MLOps</h2><p>Une commande prépare, entraîne, évalue, puis accepte ou refuse le modèle.</p></aside><div><h3>Schéma du pipeline</h3><figure><img src="img/tp2_schema.png" width="2000" height="640" loading="lazy" alt="Une seule commande, python pipeline.py, lance toute la chaîne."><figcaption>Une seule commande, python pipeline.py, lance toute la chaîne.</figcaption></figure><p>Chaque étape est un script qui lit des fichiers et en écrit d’autres. L’étape <code>valider</code> vient du défi 3 : les premières exécutions ont donc trois enfants, et les suivantes quatre.</p><h3>Résultats</h3><div class="scroll"><table class=stack><tr><th>Cas</th><th class="n">F1</th><th class="n">Précision</th><th class="n">Rappel</th><th>Décision</th></tr><tr><td data-l="Cas">Forêt de 300 arbres, profondeur 12</td><td class="n" data-l="F1">0,8636</td><td class="n" data-l="Précision">0,8769</td><td class="n" data-l="Rappel">0,8507</td><td data-l="Décision">accepté, fraude-tp2 v1</td></tr><tr><td data-l="Cas">Même forêt, profondeur 2</td><td class="n" data-l="F1">0,2013</td><td class="n" data-l="Précision">1,0000</td><td class="n" data-l="Rappel">0,1119</td><td data-l="Décision">refusé, code de sortie 1</td></tr><tr><td data-l="Cas">mlflow run . (profondeur 12)</td><td class="n" data-l="F1">0,8636</td><td class="n" data-l="Précision">0,8769</td><td class="n" data-l="Rappel">0,8507</td><td data-l="Décision">accepté, fraude-tp2 v2</td></tr></table></div><figure><img src="img/tp2_mlflow_runs.png" width="1280" height="585" loading="lazy" alt="Exécutions parentes et leurs trois enfants : acceptée (en bas) et refusée (croix rouge)."><figcaption>Exécutions parentes et leurs trois enfants : acceptée (en bas) et refusée (croix rouge).</figcaption></figure><figure><img src="img/tp2_mlflow_refus.png" width="908" height="640" loading="lazy" alt="Exécution refusée : état Failed, tag « statut: refuse », aucun modèle enregistré."><figcaption>Exécution refusée : état Failed, tag « statut: refuse », aucun modèle enregistré.</figcaption></figure><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Pourquoi l’entraînement ne doit-il jamais refaire le découpage ?</h4><p>S’il le refait autrement, des lignes de test peuvent se retrouver dans l’entraînement. Le modèle est alors évalué sur des exemples déjà vus, et le score est trop beau. Avec un découpage fait une seule fois et écrit sur disque, tous les modèles sont aussi comparés sur les mêmes lignes.</p></div><div><h4>2. Quel intérêt à avoir une exécution parente et des enfants ?</h4><p>On voit la durée et l’état de chaque étape, donc on sait tout de suite laquelle a échoué. La parente garde le résultat global (paramètres, métriques, modèle), et la liste reste lisible : une ligne par lancement.</p></div><div><h4>3. Comment choisir le seuil de 0,82 dans un vrai projet ?</h4><p>Je partirais du score du modèle déjà en production et du coût des erreurs pour la banque. Je tiendrais aussi compte de la variation du score : sur dix découpages, le F1 du même modèle va de 0,785 à 0,850 (question 6). Un seuil de 0,82 sur un seul découpage peut donc refuser un bon modèle par malchance. Une validation croisée serait plus sûre.</p></div><div><h4>4. Deux étudiants lancent le pipeline avec des params.yaml différents non versionnés : que se passe-t-il ?</h4><p>Ils obtiennent des résultats différents avec le même code, sans pouvoir dire pourquoi à partir de Git. MLflow garde ici les paramètres du découpage et de la forêt, mais pas le seuil : un même modèle peut être accepté chez l’un et refusé chez l’autre. Il faut versionner <code>params.yaml</code> avec le code.</p></div><div><h4>5. Quelle étape serait la plus coûteuse sur un vrai jeu de données ?</h4><p>En général l’entraînement, surtout si on essaie plusieurs réglages ; la préparation peut aussi peser sur de gros volumes. Il faut donc éviter de relancer ce qui n’a pas changé (c’est ce que fait DVC au TP 4), et contrôler les données avant d’entraîner.</p></div><div><h4>6. Avec stratify, le F1 passe de 0,8636 à 0,7849. Le modèle est-il moins bon ?</h4><p>Non. L’algorithme et les réglages sont les mêmes ; ce sont les lignes d’entraînement et de test qui changent (134 fraudes dans le test sans stratify, 142 avec). J’ai refait le découpage stratifié avec dix graines : le F1 va de 0,785 à 0,850, avec une moyenne de 0,820. Un seul découpage mesure donc le modèle et la chance du tirage. Le 0,8636 était un tirage favorable.</p></div></div><h3>Défis</h3><h4>Défi 1 : modèle léger et rapide</h4><p>Code : <code>src/entrainer_defi.py</code>, <code>src/mesurer.py</code>, <code>pipeline_defi.py</code>. J’ai choisi le modèle par validation croisée sur l’entraînement, sans regarder le test.</p><pre tabindex="0"><code>F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+F1 validation croisee 0.7399  logistique, montant brut
+F1 validation croisee 0.8399  logistique, log10(montant)   &lt;- retenu
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 11.5 ms | contraintes OK</code></pre><div class="scroll"><table class=stack><tr><th>Mesure</th><th class="n">Latence de base</th><th class="n">Limite (base / 3)</th><th class="n">Latence du défi</th><th>Contraintes</th></tr><tr><td data-l="Mesure">1</td><td class="n" data-l="Latence de base">33,3 ms</td><td class="n" data-l="Limite (base / 3)">11,1 ms</td><td class="n" data-l="Latence du défi">34,7 ms</td><td data-l="Contraintes">non respectées</td></tr><tr><td data-l="Mesure">2</td><td class="n" data-l="Latence de base">190,7 ms</td><td class="n" data-l="Limite (base / 3)">63,6 ms</td><td class="n" data-l="Latence du défi">65,3 ms</td><td data-l="Contraintes">non respectées</td></tr><tr><td data-l="Mesure">3</td><td class="n" data-l="Latence de base">157,9 ms</td><td class="n" data-l="Limite (base / 3)">52,6 ms</td><td class="n" data-l="Latence du défi">11,5 ms</td><td data-l="Contraintes">respectées</td></tr><tr><td data-l="Mesure">En alternance</td><td class="n" data-l="Latence de base">167,2 ms</td><td class="n" data-l="Limite (base / 3)">55,7 ms</td><td class="n" data-l="Latence du défi">13,7 ms</td><td data-l="Contraintes">respectées</td></tr></table></div><p>Analyse : passer le montant en log10 permet à un modèle de 3 Ko de presque égaler la forêt de 8 Mo (0,8593 contre 0,8636). La latence était instable, car mon PC était chargé et les deux modèles n’étaient pas mesurés au même moment. En les mesurant en alternance, le modèle du défi est environ 12 fois plus rapide. J’ai utilisé mon serveur MLflow local, pas celui de la salle.</p><h4>Défi 2 : le seuil qui coûte le moins cher</h4><p>Code : <code>src/seuil_cout.py</code>.</p><pre tabindex="0"><code>seuil 0.50 : (20800, 20, 16)
+meilleur seuil 0.06 : 7600 MAD, 2 fraudes manquees, 112 fausses alertes
+economie : 13200 MAD</code></pre><p>Analyse : le seuil de 0,06 économise 13 200 MAD, car une fraude manquée coûte 20 fois plus qu’une fausse alerte. En échange, l’équipe traite 112 fausses alertes au lieu de 16. Le seuil est choisi sur le jeu de test, comme le demande le sujet : l’économie réelle serait sans doute un peu plus faible.</p><h4>Défi 3 : refuser les mauvaises données</h4><p>Code : <code>src/valider.py</code>, première étape de <code>pipeline.py</code>.</p><pre tabindex="0"><code>PS&gt; python src/valider.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+PS&gt; python src/valider.py data/transactions_corrompu.csv
+VALIDATION ECHOUEE
+ - valeurs manquantes : 25
+ - montants &lt;= 0 : 40 lignes
+ - nuit doit valoir 0 ou 1
+code de sortie : 1</code></pre><p>Analyse : les trois défauts sont trouvés en un seul passage. Le code de sortie 1 arrête le pipeline avant la préparation, donc aucun modèle n’est entraîné sur ces données. Ces règles ne voient pas une valeur fausse mais plausible.</p><h4>Défi 4 : reproductibilité croisée</h4><p>Non tenté : il demande une deuxième personne et une deuxième machine, et je n’ai pas de binôme.</p><h3>Code</h3><details><summary>params.yaml</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>preparation:
+  test_size: 0.25            # part des donnees reservee a l&#x27;evaluation
+  random_state: 42           # graine du decoupage
+entrainement:
+  n_estimators: 300          # nombre d&#x27;arbres
+  max_depth: 12              # profondeur maximale
+validation:
+  seuil_f1: 0.82             # sous ce seuil, le modele est refuse
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 52.6     # ma latence de base / 3</code></pre></div></details><details><summary>pipeline.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import subprocess, json, yaml, joblib, mlflow, mlflow.sklearn
+P = yaml.safe_load(open(&#x27;params.yaml&#x27;))
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+mlflow.set_experiment(&#x27;tp2-pipeline&#x27;)
+with mlflow.start_run(run_name=&#x27;pipeline&#x27;):                 # execution parente
+    for etape in [&#x27;valider&#x27;, &#x27;preparer&#x27;, &#x27;entrainer&#x27;, &#x27;evaluer&#x27;]:
+        with mlflow.start_run(run_name=etape, nested=True): # execution enfant
+            subprocess.run([&#x27;python&#x27;, f&#x27;src/{etape}.py&#x27;], check=True)
+    mets = json.load(open(&#x27;reports/metrics.json&#x27;))
+    mlflow.log_params({**P[&#x27;preparation&#x27;], **P[&#x27;entrainement&#x27;]})
+    mlflow.log_metrics(mets)
+    mlflow.log_artifact(&#x27;reports/confusion.png&#x27;)
+    seuil = P[&#x27;validation&#x27;][&#x27;seuil_f1&#x27;]
+    if mets[&#x27;f1&#x27;] &gt;= seuil:                                 # regle de validation
+        mlflow.sklearn.log_model(joblib.load(&#x27;models/model.pkl&#x27;), name=&#x27;model&#x27;,
+                                 registered_model_name=&#x27;fraude-tp2&#x27;,
+                                 skops_trusted_types=[&#x27;sklearn.tree._tree.Tree&#x27;])
+        print(f&quot;modele accepte (F1 {mets[&#x27;f1&#x27;]} &gt;= {seuil}) et enregistre&quot;)
+    else:
+        mlflow.set_tag(&#x27;statut&#x27;, &#x27;refuse&#x27;)
+        raise SystemExit(f&quot;modele refuse : F1 {mets[&#x27;f1&#x27;]} &lt; seuil {seuil}&quot;)</code></pre></div></details><details><summary>MLproject</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>name: tp2-pipeline
+entry_points:
+  main:
+    command: &#x27;python pipeline.py&#x27;</code></pre></div></details><details><summary>src/preparer.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import yaml, os, pandas as pd
+from sklearn.model_selection import train_test_split
+p = yaml.safe_load(open(&#x27;params.yaml&#x27;))[&#x27;preparation&#x27;]    # lit les reglages
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+tr, te = train_test_split(df, test_size=p[&#x27;test_size&#x27;],   # meme decoupage qu&#x27;aux TP 1 et 3
+                          random_state=p[&#x27;random_state&#x27;])
+os.makedirs(&#x27;data/prepare&#x27;, exist_ok=True)
+tr.to_csv(&#x27;data/prepare/train.csv&#x27;, index=False)          # sortie 1
+te.to_csv(&#x27;data/prepare/test.csv&#x27;, index=False)           # sortie 2
+print(&#x27;preparation :&#x27;, len(tr), &#x27;lignes train /&#x27;, len(te), &#x27;lignes test&#x27;)</code></pre></div></details><details><summary>src/entrainer.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import yaml, pandas as pd, joblib
+from sklearn.ensemble import RandomForestClassifier
+p = yaml.safe_load(open(&#x27;params.yaml&#x27;))[&#x27;entrainement&#x27;]
+tr = pd.read_csv(&#x27;data/prepare/train.csv&#x27;)                # entree : sortie de l&#x27;etape 1
+X, y = tr.drop(columns=&#x27;fraude&#x27;), tr[&#x27;fraude&#x27;]
+m = RandomForestClassifier(n_estimators=p[&#x27;n_estimators&#x27;],
+                           max_depth=p[&#x27;max_depth&#x27;], random_state=42).fit(X, y)
+joblib.dump(m, &#x27;models/model.pkl&#x27;)                        # sortie : l&#x27;artefact modele
+print(&#x27;entrainement : modele ecrit dans models/model.pkl&#x27;)</code></pre></div></details><details><summary>src/evaluer.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import json, joblib, pandas as pd
+import matplotlib; matplotlib.use(&#x27;Agg&#x27;)          # pas de fenetre graphique
+import matplotlib.pyplot as plt
+from sklearn.metrics import f1_score, precision_score, recall_score, ConfusionMatrixDisplay
+te = pd.read_csv(&#x27;data/prepare/test.csv&#x27;)
+X, y = te.drop(columns=&#x27;fraude&#x27;), te[&#x27;fraude&#x27;]
+m = joblib.load(&#x27;models/model.pkl&#x27;)
+pred = m.predict(X)
+mets = {&#x27;f1&#x27;: round(f1_score(y, pred), 4),
+        &#x27;precision&#x27;: round(precision_score(y, pred), 4),
+        &#x27;recall&#x27;: round(recall_score(y, pred), 4)}
+json.dump(mets, open(&#x27;reports/metrics.json&#x27;, &#x27;w&#x27;), indent=2)
+ConfusionMatrixDisplay.from_predictions(y, pred)
+plt.savefig(&#x27;reports/confusion.png&#x27;, dpi=110, bbox_inches=&#x27;tight&#x27;)
+print(&#x27;evaluation :&#x27;, mets)</code></pre></div></details><details><summary>src/valider.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, pandas as pd
+fichier = sys.argv[1] if len(sys.argv) &gt; 1 else &#x27;data/transactions.csv&#x27;
+df = pd.read_csv(fichier)
+attendues = [&#x27;montant&#x27;, &#x27;anciennete&#x27;, &#x27;freq_24h&#x27;, &#x27;nuit&#x27;, &#x27;fraude&#x27;]
+absentes = [c for c in attendues if c not in df.columns]
+erreurs = []
+if absentes:                                        # inutile de controler plus loin
+    erreurs.append(f&#x27;colonnes absentes : {absentes}&#x27;)
+else:
+    if df.isna().any().any():
+        erreurs.append(f&#x27;valeurs manquantes : {int(df.isna().sum().sum())}&#x27;)
+    if (df[&#x27;montant&#x27;] &lt;= 0).any():
+        erreurs.append(f&quot;montants &lt;= 0 : {int((df[&#x27;montant&#x27;] &lt;= 0).sum())} lignes&quot;)
+    if not df[&#x27;nuit&#x27;].isin([0, 1]).all():
+        erreurs.append(&#x27;nuit doit valoir 0 ou 1&#x27;)
+    if (df[&#x27;freq_24h&#x27;] &lt; 1).any():
+        erreurs.append(&#x27;freq_24h doit valoir au moins 1&#x27;)
+    if not 0.01 &lt;= df[&#x27;fraude&#x27;].mean() &lt;= 0.50:
+        erreurs.append(f&quot;taux de fraude anormal : {df[&#x27;fraude&#x27;].mean():.1%}&quot;)
+if erreurs:
+    print(&#x27;VALIDATION ECHOUEE&#x27;); [print(&#x27; -&#x27;, e) for e in erreurs]; sys.exit(1)
+print(f&#x27;validation OK : {len(df)} lignes, taux de fraude {df.fraude.mean():.1%}&#x27;)</code></pre></div></details><details><summary>src/mesurer.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import os, sys, json, time, statistics, joblib, pandas as pd
+chemin = sys.argv[1] if len(sys.argv) &gt; 1 else &#x27;models/model.pkl&#x27;
+m = joblib.load(chemin)
+X = pd.read_csv(&#x27;data/prepare/test.csv&#x27;).drop(columns=&#x27;fraude&#x27;)
+taille = os.path.getsize(chemin) / 1e6                      # taille en Mo
+m.predict(X)                                                # premier appel : chauffe
+t = []
+for _ in range(20):                                         # 20 mesures, on garde la mediane
+    d = time.perf_counter(); m.predict(X); t.append((time.perf_counter() - d) * 1000)
+latence = statistics.median(t)                              # ms pour les 1 250 lignes
+json.dump({&#x27;taille_mo&#x27;: round(taille, 4), &#x27;latence_ms&#x27;: round(latence, 1)},
+          open(&#x27;reports/mesures.json&#x27;, &#x27;w&#x27;), indent=2)
+print(f&#x27;taille : {taille:.4f} Mo | latence : {latence:.1f} ms pour {len(X)} lignes&#x27;)</code></pre></div></details><details><summary>src/entrainer_defi.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>&quot;&quot;&quot;Defi 1 : choisit le modele par validation croisee sur le train (jamais sur le test).&quot;&quot;&quot;
+import joblib, numpy as np, pandas as pd
+from sklearn.compose import make_column_transformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
+tr = pd.read_csv(&#x27;data/prepare/train.csv&#x27;)
+X, y = tr.drop(columns=&#x27;fraude&#x27;), tr[&#x27;fraude&#x27;]
+log = make_column_transformer((FunctionTransformer(np.log10), [&#x27;montant&#x27;]), remainder=&#x27;passthrough&#x27;)
+candidats = {
+    &#x27;foret 60 arbres, profondeur 14&#x27;: RandomForestClassifier(60, max_depth=14, random_state=42),
+    &#x27;logistique, montant brut&#x27;: make_pipeline(StandardScaler(), LogisticRegression()),
+    &#x27;logistique, log10(montant)&#x27;: make_pipeline(log, StandardScaler(), LogisticRegression()),
+}
+scores = {nom: cross_val_score(m, X, y, cv=5, scoring=&#x27;f1&#x27;).mean() for nom, m in candidats.items()}
+for nom, f1 in scores.items():
+    print(f&#x27;  F1 validation croisee {f1:.4f}  {nom}&#x27;)
+choix = max(scores, key=scores.get)
+joblib.dump(candidats[choix].fit(X, y), &#x27;models/defi.pkl&#x27;)
+print(&#x27;modele retenu :&#x27;, choix)</code></pre></div></details><details><summary>pipeline_defi.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import subprocess, json, yaml, sys, os, joblib, pandas as pd, mlflow
+from sklearn.metrics import f1_score
+BINOME, MODELE = sys.argv[1], sys.argv[2]          # python pipeline_defi.py adnane-halimi models/defi.pkl
+P = yaml.safe_load(open(&#x27;params.yaml&#x27;))
+# en salle : $env:MLFLOW_TRACKING_URI = &#x27;http://IP_DU_PROF:5000&#x27;
+mlflow.set_tracking_uri(os.environ.get(&#x27;MLFLOW_TRACKING_URI&#x27;, &#x27;http://127.0.0.1:5000&#x27;))
+mlflow.set_experiment(&#x27;defi-tp2&#x27;)
+with mlflow.start_run(run_name=BINOME):
+    subprocess.run([&#x27;python&#x27;, &#x27;src/preparer.py&#x27;], check=True)
+    if MODELE == &#x27;models/defi.pkl&#x27;:
+        subprocess.run([&#x27;python&#x27;, &#x27;src/entrainer_defi.py&#x27;], check=True)
+    subprocess.run([&#x27;python&#x27;, &#x27;src/mesurer.py&#x27;, MODELE], check=True)
+    te = pd.read_csv(&#x27;data/prepare/test.csv&#x27;)
+    f1 = round(f1_score(te[&#x27;fraude&#x27;], joblib.load(MODELE).predict(te.drop(columns=&#x27;fraude&#x27;))), 4)
+    mes = json.load(open(&#x27;reports/mesures.json&#x27;))
+    ok = (mes[&#x27;taille_mo&#x27;] &lt;= P[&#x27;defi&#x27;][&#x27;taille_max_mo&#x27;]
+          and mes[&#x27;latence_ms&#x27;] &lt;= P[&#x27;defi&#x27;][&#x27;latence_max_ms&#x27;])
+    mlflow.log_param(&#x27;modele&#x27;, MODELE)
+    mlflow.log_metrics({&#x27;f1&#x27;: f1, **mes})
+    mlflow.set_tags({&#x27;binome&#x27;: BINOME, &#x27;contraintes&#x27;: &#x27;ok&#x27; if ok else &#x27;hors-contraintes&#x27;})
+    print(f&quot;{BINOME} : F1 {f1} | {mes[&#x27;taille_mo&#x27;]} Mo | {mes[&#x27;latence_ms&#x27;]} ms&quot;
+          f&quot; | contraintes {&#x27;OK&#x27; if ok else &#x27;NON respectees&#x27;}&quot;)</code></pre></div></details><details><summary>src/seuil_cout.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import joblib, numpy as np, pandas as pd
+from sklearn.metrics import confusion_matrix
+COUT_FN, COUT_FP = 1000, 50          # fraude manquee / fausse alerte, en MAD
+te = pd.read_csv(&#x27;data/prepare/test.csv&#x27;)
+m = joblib.load(&#x27;models/model.pkl&#x27;)
+proba = m.predict_proba(te.drop(columns=&#x27;fraude&#x27;))[:, 1]    # probabilite de fraude
+def cout(seuil):
+    tn, fp, fn, tp = confusion_matrix(te[&#x27;fraude&#x27;], (proba &gt;= seuil).astype(int)).ravel()
+    return int(COUT_FN * fn + COUT_FP * fp), int(fn), int(fp)
+print(&#x27;seuil 0.50 :&#x27;, cout(0.50))
+seuils = np.arange(5, 96) / 100                             # 0.05 a 0.95 par pas de 0.01
+meilleur = min(seuils, key=lambda s: cout(s)[0])
+c, fn, fp = cout(meilleur)
+print(f&#x27;meilleur seuil {meilleur:.2f} : {c} MAD, {fn} fraudes manquees, {fp} fausses alertes&#x27;)
+print(&#x27;economie :&#x27;, cout(0.50)[0] - c, &#x27;MAD&#x27;)</code></pre></div></details><details><summary>src/latence_alternee.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import joblib,time,statistics as st,pandas as pd
+X=pd.read_csv(&#x27;data/prepare/test.csv&#x27;).drop(columns=&#x27;fraude&#x27;)
+m={&#x27;base&#x27;:joblib.load(&#x27;models/model.pkl&#x27;),&#x27;defi&#x27;:joblib.load(&#x27;models/defi.pkl&#x27;)}
+t={k:[] for k in m}
+for i in range(31):
+    for k in m:
+        a=time.perf_counter(); m[k].predict(X); t[k].append((time.perf_counter()-a)*1000)
+print(&#x27;latence alternee, mediane de 30 :&#x27;,{k:round(st.median(v[1:]),1) for k,v in t.items()},&#x27;ms&#x27;)</code></pre></div></details><details><summary>src/stabilite.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import pandas as pd, numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import f1_score
+df=pd.read_csv(&#x27;data/transactions.csv&#x27;); X,y=df.drop(columns=&#x27;fraude&#x27;),df[&#x27;fraude&#x27;]
+def f(seed,st):
+    a,b,c,d=train_test_split(X,y,test_size=.25,random_state=seed,stratify=y if st else None)
+    return f1_score(d,RandomForestClassifier(300,max_depth=12,random_state=42).fit(a,c).predict(b)),int(d.sum())
+print(&#x27;42 sans&#x27;,f(42,False),&#x27;42 avec&#x27;,f(42,True))
+r=[f(s,True)[0] for s in range(10)]; print(&#x27;stratifie, 10 graines&#x27;,np.round(r,3),min(r),max(r),np.mean(r))</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp2_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>PS&gt; python src/preparer.py
+preparation : 3750 lignes train / 1250 lignes test
+PS&gt; python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+PS&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;recall&#x27;: 0.8507}
+PS&gt; python pipeline.py
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;recall&#x27;: 0.8507}
+modele accepte (F1 0.8636 &gt;= 0.82) et enregistre
+# params.yaml : max_depth 12 -&gt; 2
+PS&gt; python pipeline.py
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {&#x27;f1&#x27;: 0.2013, &#x27;precision&#x27;: 1.0, &#x27;recall&#x27;: 0.1119}
+modele refuse : F1 0.2013 &lt; seuil 0.82
+code de sortie : 1
+PS&gt; mlflow run . --env-manager local --experiment-name tp2-pipeline
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;recall&#x27;: 0.8507}
+modele accepte (F1 0.8636 &gt;= 0.82) et enregistre</code></pre></div></details><details><summary>reports/tp2_defis_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Defi 1
+PS&gt; python src/mesurer.py
+taille : 8.1452 Mo | latence : 33.3 ms pour 1250 lignes
+# latence maximale : 11.1 ms
+PS&gt; python pipeline_defi.py adnane-halimi-base models/model.pkl
+preparation : 3750 lignes train / 1250 lignes test
+taille : 8.1452 Mo | latence : 69.5 ms pour 1250 lignes
+adnane-halimi-base : F1 0.8636 | 8.1452 Mo | 69.5 ms | contraintes NON respectees
+PS&gt; python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 34.7 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 34.7 ms | contraintes NON respectees
+##### Defi 2
+PS&gt; python src/seuil_cout.py
+seuil 0.50 : (20800, 20, 16)
+meilleur seuil 0.06 : 7600 MAD, 2 fraudes manquees, 112 fausses alertes
+economie : 13200 MAD
+##### Defi 3
+PS&gt; python src/valider.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+PS&gt; python src/valider.py data/transactions_corrompu.csv
+VALIDATION ECHOUEE
+ - valeurs manquantes : 25
+ - montants &lt;= 0 : 40 lignes
+ - nuit doit valoir 0 ou 1
+code de sortie : 1
+PS&gt; python pipeline.py
+validation OK : 5000 lignes, taux de fraude 11.4%
+preparation : 3750 lignes train / 1250 lignes test
+entrainement : modele ecrit dans models/model.pkl
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;recall&#x27;: 0.8507}
+modele accepte (F1 0.8636 &gt;= 0.82) et enregistre
+##### Defi 1, nouvelle mesure sur un PC moins charge
+PS&gt; python src/mesurer.py
+taille : 8.1452 Mo | latence : 258.2 ms pour 1250 lignes
+# latence maximale : 86.1 ms
+PS&gt; python pipeline_defi.py adnane-halimi models/defi.pkl
+##### Defi 1, mesure refaite une fois le PC au calme
+PS&gt; python src/mesurer.py
+taille : 8.1452 Mo | latence : 190.7 ms pour 1250 lignes
+# latence maximale : 63.6 ms
+PS&gt; python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 65.3 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 65.3 ms | contraintes NON respectees
+##### Defi 1, nouvelle mesure (la premiere a ete faite sur un PC surcharge)
+PS&gt; python src/mesurer.py
+taille : 8.1452 Mo | latence : 157.9 ms pour 1250 lignes
+# latence maximale : 52.6 ms
+PS&gt; python pipeline_defi.py adnane-halimi models/defi.pkl
+preparation : 3750 lignes train / 1250 lignes test
+  F1 validation croisee 0.8060  foret 60 arbres, profondeur 14
+  F1 validation croisee 0.7399  logistique, montant brut
+  F1 validation croisee 0.8399  logistique, log10(montant)
+modele retenu : logistique, log10(montant)
+taille : 0.0031 Mo | latence : 11.5 ms pour 1250 lignes
+adnane-halimi : F1 0.8593 | 0.0031 Mo | 11.5 ms | contraintes OK
+##### Defi 1, les deux modeles mesures en alternance (meme charge du PC)
+PS&gt; python src/latence_alternee.py
+latence alternee, mediane de 30 : {&#x27;base&#x27;: 167.2, &#x27;defi&#x27;: 13.7} ms
+##### Question 6
+PS&gt; python src/stabilite.py
+42 sans (0.8636363636363636, 134) 42 avec (0.7849056603773585, 142)
+stratifie, 10 graines [0.785 0.828 0.838 0.813 0.807 0.85  0.816 0.81  0.806 0.846] 0.7851851851851852 0.8501742160278746 0.8199261512566822</code></pre></div></details></div></div></section>
+<section class="band" id="tp3"><div class="in g"><aside><h2>TP 3<br>Registre de modèles</h2><p>Versions, alias, retour arrière et service HTTP avec MLflow.</p></aside><div><h3>Trois exécutions complètes</h3><div class="scroll"><table class=stack><tr><th>Exécution</th><th class="n">Arbres</th><th class="n">Profondeur</th><th class="n">F1</th><th class="n">Version du modèle fraude</th><th>Alias</th></tr><tr><td data-l="Exécution">rf-500-16</td><td class="n" data-l="Arbres">500</td><td class="n" data-l="Profondeur">16</td><td class="n" data-l="F1">0,8669</td><td class="n" data-l="Version du modèle fraude">1</td><td data-l="Alias">production</td></tr><tr><td data-l="Exécution">rf-300-12</td><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">12</td><td class="n" data-l="F1">0,8636</td><td class="n" data-l="Version du modèle fraude">2</td><td data-l="Alias">staging</td></tr><tr><td data-l="Exécution">rf-200-8</td><td class="n" data-l="Arbres">200</td><td class="n" data-l="Profondeur">8</td><td class="n" data-l="F1">0,8549</td><td class="n" data-l="Version du modèle fraude">3</td><td data-l="Alias">aucun</td></tr></table></div><p>Chaque exécution garde ses paramètres, quatre métriques, trois tags (auteur, commit, jeu de données), deux artefacts et le modèle avec sa signature.</p><figure><img src="img/tp3_mlflow_artifacts.png" width="908" height="175" loading="lazy" alt="Onglet Artifacts de rf-500-16 : les deux artefacts."><figcaption>Onglet Artifacts de rf-500-16 : les deux artefacts.</figcaption></figure><figure><img src="img/tp3_mlflow_modele.png" width="908" height="320" loading="lazy" alt="Le modèle de la même exécution. MLflow 3 le range dans sa propre page."><figcaption>Le modèle de la même exécution. MLflow 3 le range dans sa propre page.</figcaption></figure><h3>Registre et alias</h3><figure><img src="img/tp3_mlflow_registre.png" width="908" height="470" loading="lazy" alt="Modèle fraude : trois versions, deux alias."><figcaption>Modèle fraude : trois versions, deux alias.</figcaption></figure><h3>Retour arrière</h3><pre tabindex="0"><code>PS&gt; python src/tp3_retour.py
+production = version 2 | servi : [1]
+production = version 1 | servi : [1]</code></pre><p>Le code qui charge <code>models:/fraude@production</code> ne change pas. Seul l’alias est déplacé.</p><h3>Service HTTP</h3><p>Service lancé avec <code>mlflow models serve -m models:/fraude@production -p 8000 --env-manager local</code>.</p><p>Appel valide :</p><pre tabindex="0"><code>POST /invocations {&quot;dataframe_records&quot;:[{&quot;montant&quot;:8500,&quot;nuit&quot;:1,&quot;freq_24h&quot;:9,&quot;anciennete&quot;:3}]}
+HTTP 200 {&quot;predictions&quot;: [1]}</code></pre><p>Appel invalide. Le sujet répète ici la requête valide ; j’ai donc retiré les colonnes <code>freq_24h</code> et <code>nuit</code> pour provoquer l’erreur (message raccourci) :</p><pre tabindex="0"><code>POST /invocations {&quot;dataframe_records&quot;:[{&quot;anciennete&quot;:3,&quot;montant&quot;:8500}]}
+HTTP 400 &quot;error_code&quot;: &quot;INVALID_PARAMETER_VALUE&quot;
+Failed to enforce schema of data [...] with schema &#x27;[&#x27;montant&#x27;: double (required),
+&#x27;anciennete&#x27;: long (required), &#x27;freq_24h&#x27;: long (required), &#x27;nuit&#x27;: long (required)]&#x27;.
+Error: Model is missing inputs [&#x27;freq_24h&#x27;, &#x27;nuit&#x27;].</code></pre><h3>Réponses aux questions</h3><div class="qs"><div><h4>1. Trois éléments du dossier model en plus du fichier sérialisé</h4><p><code>MLmodel</code> décrit le modèle : comment le charger et quelles colonnes il attend. <code>requirements.txt</code> liste les bibliothèques et leurs versions, pour refaire le même environnement ailleurs. <code>input_example.json</code> donne un exemple d’entrée correcte, utile pour tester.</p></div><div><h4>2. Quelle différence entre une version et un alias ? Pourquoi le service utilise-t-il un alias ?</h4><p>Une version est un numéro fixe, lié à un modèle qui ne change plus. Un alias est une étiquette qu’on peut déplacer d’une version à l’autre. Avec l’alias, on change de modèle ou on revient en arrière sans modifier le code du service. Un service déjà lancé doit seulement recharger le modèle.</p></div><div><h4>3. Expliquer une décision prise il y a six mois : quelles informations utiliser ?</h4><p>D’abord la version qui était en production ce jour-là, puis son exécution MLflow : paramètres, métriques, commit, version des données, importances des variables. Avec le modèle enregistré et la transaction d’origine, je peux refaire la prédiction. Attention : MLflow ne garde ici ni l’historique des alias ni les transactions reçues. Il faudrait les journaliser à part.</p></div><div><h4>4. Pourquoi mettre le commit Git et la version des données en tags ?</h4><p>Un modèle dépend du code et des données. Avec les deux, on peut le refaire et comprendre pourquoi deux scores diffèrent. Il faut valider son code avant de lancer : j’ai lancé ces exécutions avant d’avoir validé <code>train_complet.py</code>, donc leur tag 26d0038 désigne le commit juste avant celui qui contient le script.</p></div><div><h4>5. Quel est l’intérêt de la signature pour l’équipe de l’API (TP 10) ?</h4><p>Elle donne le contrat d’entrée : quatre colonnes, avec leur nom et leur type. L’équipe peut écrire l’API sans lire le code d’entraînement, et une requête incomplète reçoit une erreur claire, comme ci-dessus, au lieu d’une mauvaise prédiction.</p></div></div><h3>Code</h3><details><summary>src/train_complet.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, json, subprocess, mlflow, mlflow.sklearn, pandas as pd
+import matplotlib; matplotlib.use(&#x27;Agg&#x27;)
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import (f1_score, precision_score, recall_score,
+                             roc_auc_score, ConfusionMatrixDisplay)
+n_estimators = int(sys.argv[1]); max_depth = int(sys.argv[2])
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+mlflow.set_experiment(&#x27;tp3-registre&#x27;)
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+with mlflow.start_run(run_name=f&#x27;rf-{n_estimators}-{max_depth}&#x27;):
+    m = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth,
+                               random_state=42).fit(Xtr, ytr)
+    pred = m.predict(Xte); proba = m.predict_proba(Xte)[:, 1]
+    mlflow.log_params({&#x27;n_estimators&#x27;: n_estimators, &#x27;max_depth&#x27;: max_depth})
+    mlflow.log_metrics({&#x27;f1&#x27;: f1_score(yte, pred),
+                        &#x27;precision&#x27;: precision_score(yte, pred),
+                        &#x27;recall&#x27;: recall_score(yte, pred),
+                        &#x27;roc_auc&#x27;: roc_auc_score(yte, proba)})
+    commit = subprocess.getoutput(&#x27;git rev-parse --short HEAD&#x27;)   # tracabilite
+    mlflow.set_tags({&#x27;auteur&#x27;: &#x27;Adnane Halimi&#x27;, &#x27;commit&#x27;: commit,
+                     &#x27;jeu_de_donnees&#x27;: &#x27;transactions v1&#x27;})
+    ConfusionMatrixDisplay.from_predictions(yte, pred)            # artefact 1
+    plt.savefig(&#x27;reports/confusion.png&#x27;, dpi=110, bbox_inches=&#x27;tight&#x27;)
+    mlflow.log_artifact(&#x27;reports/confusion.png&#x27;)
+    imp = dict(zip(X.columns, m.feature_importances_.round(4)))   # artefact 2
+    json.dump(imp, open(&#x27;reports/importances.json&#x27;, &#x27;w&#x27;), indent=2)
+    mlflow.log_artifact(&#x27;reports/importances.json&#x27;)
+    mlflow.sklearn.log_model(m, name=&#x27;model&#x27;, input_example=Xte[:3],  # signature
+                             skops_trusted_types=[&#x27;sklearn.tree._tree.Tree&#x27;])
+    print(&#x27;F1 =&#x27;, round(f1_score(yte, pred), 4))</code></pre></div></details><details><summary>src/tp3_versions.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import mlflow
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+exp = mlflow.get_experiment_by_name(&#x27;tp3-registre&#x27;)
+runs = mlflow.search_runs([exp.experiment_id], order_by=[&#x27;metrics.f1 DESC&#x27;])
+for _, r in runs.head(3).iterrows():                 # les 3 meilleures executions
+    mv = mlflow.register_model(f&quot;runs:/{r.run_id}/model&quot;, &#x27;fraude&#x27;)
+    print(&#x27;version&#x27;, mv.version, &#x27;- F1&#x27;, round(r[&#x27;metrics.f1&#x27;], 4))</code></pre></div></details><details><summary>src/tp3_alias.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>from mlflow import MlflowClient
+import mlflow; mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+c = MlflowClient()
+c.set_registered_model_alias(&#x27;fraude&#x27;, &#x27;staging&#x27;, 2)      # v2 en pre-production
+c.set_registered_model_alias(&#x27;fraude&#x27;, &#x27;production&#x27;, 1)   # v1 en production
+c.update_model_version(&#x27;fraude&#x27;, 1, description=&#x27;meilleur F1 des trois (0.8669), mise en production au TP 3&#x27;)
+c.update_model_version(&#x27;fraude&#x27;, 2, description=&#x27;candidate en pre-production (F1 0.8636)&#x27;)
+for a in [&#x27;staging&#x27;, &#x27;production&#x27;]:
+    v = c.get_model_version_by_alias(&#x27;fraude&#x27;, a)
+    print(a, &#x27;-&gt;  version&#x27;, v.version)</code></pre></div></details><details><summary>src/tp3_retour.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>from mlflow import MlflowClient
+import mlflow, pandas as pd
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+c = MlflowClient()
+X = pd.DataFrame([{&#x27;montant&#x27;: 8500.0, &#x27;anciennete&#x27;: 3, &#x27;freq_24h&#x27;: 9, &#x27;nuit&#x27;: 1}])
+for version in (2, 1):                                    # promotion de la v2, puis retour arriere
+    c.set_registered_model_alias(&#x27;fraude&#x27;, &#x27;production&#x27;, version)
+    v = c.get_model_version_by_alias(&#x27;fraude&#x27;, &#x27;production&#x27;).version
+    print(&#x27;production = version&#x27;, v, &#x27;| servi :&#x27;, mlflow.pyfunc.load_model(&#x27;models:/fraude@production&#x27;).predict(X))</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp3_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Etape 1
+PS&gt; python src/train_complet.py 200 8
+F1 = 0.8549
+PS&gt; python src/train_complet.py 300 12
+F1 = 0.8636
+PS&gt; python src/train_complet.py 500 16
+F1 = 0.8669
+##### Etape 2
+contenu du modele : conda.yaml  input_example.json  MLmodel  model.skops  python_env.yaml  requirements.txt  serving_input_example.json
+artifact_path: file:C:/Users/adnan/OneDrive/Bureau/tp-mlops/mlops-adnane/mlartifacts/3/models/m-bba6779503d1481baee31fe1b400c18c/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-bba6779503d1481baee31fe1b400c18c
+model_size_bytes: 22208223
+model_uuid: m-bba6779503d1481baee31fe1b400c18c
+prompts: null
+run_id: f70f95cf83904cfd9e38f83315faecd3
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: &#x27;[{&quot;type&quot;: &quot;double&quot;, &quot;name&quot;: &quot;montant&quot;, &quot;required&quot;: true}, {&quot;type&quot;: &quot;long&quot;,
+    &quot;name&quot;: &quot;anciennete&quot;, &quot;required&quot;: true}, {&quot;type&quot;: &quot;long&quot;, &quot;name&quot;: &quot;freq_24h&quot;,
+    &quot;required&quot;: true}, {&quot;type&quot;: &quot;long&quot;, &quot;name&quot;: &quot;nuit&quot;, &quot;required&quot;: true}]&#x27;
+  outputs: &#x27;[{&quot;type&quot;: &quot;long&quot;, &quot;required&quot;: true}]&#x27;
+  params: null
+type_hint_from_example: false
+utc_time_created: &#x27;2026-12-05 00:28:41.327177&#x27;
+##### Etape 3
+PS&gt; python src/tp3_versions.py
+version 1 - F1 0.8669
+version 2 - F1 0.8636
+version 3 - F1 0.8549
+##### Etape 4
+PS&gt; python src/tp3_alias.py
+staging -&gt;  version 2
+production -&gt;  version 1
+##### Etape 5
+PS&gt; python src/tp3_retour.py
+production = version 2 | servi : [1]
+production = version 1 | servi : [1]
+##### Etape 6
+POST /invocations {&quot;dataframe_records&quot;:[{&quot;montant&quot;:8500,&quot;nuit&quot;:1,&quot;freq_24h&quot;:9,&quot;anciennete&quot;:3}]}
+HTTP 200 {&quot;predictions&quot;: [1]}
+##### Etape 7 (colonnes freq_24h et nuit absentes)
+POST /invocations {&quot;dataframe_records&quot;:[{&quot;anciennete&quot;:3,&quot;montant&quot;:8500}]}
+HTTP 400 {&quot;error_code&quot;: &quot;INVALID_PARAMETER_VALUE&quot;, &quot;message&quot;: &quot;Failed to predict data &#x27;   anciennete  montant\n0           3   8500.0&#x27;. \nError: Failed to enforce schema of data &#x27;   anciennete  montant\n0           3   8500.0&#x27; with schema &#x27;[&#x27;montant&#x27;: double (required), &#x27;anciennete&#x27;: long (required), &#x27;freq_24h&#x27;: long (required), &#x27;nuit&#x27;: long (required)]&#x27;. Error: Model is missing inputs [&#x27;freq_24h&#x27;, &#x27;nuit&#x27;].&quot;, &quot;sqlstate&quot;: &quot;KAM01&quot;, &quot;error_class&quot;: &quot;SCHEMA_ENFORCEMENT_FAILED&quot;}</code></pre></div></details></div></div></section>
+<section class="band" id="tp4"><div class="in g"><aside><h2>TP 4<br>Données avec DVC</h2><p>Versionner les données et ne relancer que ce qui a changé.</p></aside><div><h3>Résultats</h3><div class="scroll"><table><tr><th>Étape</th><th>Ce qui a été mesuré</th></tr><tr><td data-l="Étape">1. Gros fichier dans Git</td><td data-l="Ce qui a été mesuré">.git passe de 0,4 à 13,7 Mo après le commit d&#x27;un CSV de 32,8 Mo, et reste à 13,7 Mo après sa suppression (essai fait dans une copie du dépôt)</td></tr><tr><td data-l="Étape">2. Pointeur DVC</td><td data-l="Ce qui a été mesuré">102 octets dans Git pour 85 902 octets de données</td></tr><tr><td data-l="Étape">3 et 4. Deux versions</td><td data-l="Ce qui a été mesuré">v1 : première ligne 493.42 ; v2 : 641.45. git checkout puis dvc checkout ramène chaque version</td></tr><tr><td data-l="Étape">5. Pipeline</td><td data-l="Ce qui a été mesuré">preparer, entrainer, evaluer : F1 0,8636 (profondeur 12)</td></tr><tr><td data-l="Étape">8. Copie par un collègue</td><td data-l="Ce qui a été mesuré">clone + dvc pull : MD5 identique des deux côtés</td></tr></table></div><h4>Les deux exécutions de dvc repro</h4><p>Sans aucun changement, rien n&#x27;est relancé. Avec <code>max_depth</code> passé de 12 à 6, seuls l&#x27;entraînement et l&#x27;évaluation repartent.</p><pre tabindex="0"><code>PS&gt; dvc repro
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Stage &#x27;entrainer&#x27; didn&#x27;t change, skipping
+Stage &#x27;evaluer&#x27; didn&#x27;t change, skipping
+Data and pipelines are up to date.
+
+PS&gt; dvc repro        # max_depth 12 -&gt; 6
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Running stage &#x27;entrainer&#x27;:
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 6}
+Running stage &#x27;evaluer&#x27;:
+evaluation : {&#x27;f1&#x27;: 0.8306, &#x27;precision&#x27;: 0.9035, &#x27;rappel&#x27;: 0.7687}</code></pre><h4>Expériences (dvc exp show)</h4><div class="scroll"><table class=stack><tr><th>Expérience</th><th class="n">Arbres</th><th class="n">Profondeur</th><th class="n">F1</th><th class="n">Précision</th><th class="n">Rappel</th></tr><tr><td data-l="Expérience">main</td><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">6</td><td class="n" data-l="F1">0,8306</td><td class="n" data-l="Précision">0,9035</td><td class="n" data-l="Rappel">0,7687</td></tr><tr><td data-l="Expérience">sharp-dops</td><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">8</td><td class="n" data-l="F1">0,8594</td><td class="n" data-l="Précision">0,9016</td><td class="n" data-l="Rappel">0,8209</td></tr><tr><td data-l="Expérience">losel-flip</td><td class="n" data-l="Arbres">300</td><td class="n" data-l="Profondeur">16</td><td class="n" data-l="F1">0,8626</td><td class="n" data-l="Précision">0,8828</td><td class="n" data-l="Rappel">0,8433</td></tr><tr><td data-l="Expérience">ocher-jaws</td><td class="n" data-l="Arbres">600</td><td class="n" data-l="Profondeur">20</td><td class="n" data-l="F1">0,8593</td><td class="n" data-l="Précision">0,8760</td><td class="n" data-l="Rappel">0,8433</td></tr></table></div><h4>Preuve de la reproduction</h4><pre tabindex="0"><code>PS&gt; git clone mlops-adnane collegue-tp4 ; dvc pull
+5 files fetched and 4 files added
+MD5 chez le collègue : 21E203794A21E494F757CE4D886C6265
+MD5 dans le projet   : 21E203794A21E494F757CE4D886C6265</code></pre><p>Après cette étape, les données ont été remises en version v1, car le TP 5 s&#x27;appuie dessus.</p><h3>Questions</h3><div class="qs"><div><h4>1. Pourquoi .git ne rétrécit-il pas après la suppression du gros fichier ?</h4><p>Git garde tout l&#x27;historique. Supprimer le fichier crée un nouveau commit sans lui, mais l&#x27;ancien commit doit rester consultable, donc son contenu reste dans <code>.git</code>. Chaque clone le télécharge. Il faudrait réécrire l&#x27;historique pour l&#x27;enlever vraiment.</p></div><div><h4>2. Que contient le fichier .dvc, et où sont les données ?</h4><p>Il contient l&#x27;empreinte MD5, la taille et le nom du fichier. Les données sont dans le dossier de travail, dans le cache local <code>.dvc/cache</code> et, après <code>dvc push</code>, dans le stockage distant <code>C:\dvcstore</code>.</p></div><div><h4>3. Quel risque à faire git checkout v1 sans dvc checkout ?</h4><p>Le code et le pointeur reviennent à v1, mais le CSV reste en v2. On entraîne alors un modèle sur les mauvaises données, sans message d&#x27;erreur. <code>dvc status</code> permet de voir l&#x27;écart.</p></div><div><h4>4. Pourquoi la préparation n&#x27;est-elle pas relancée quand seul max_depth change ?</h4><p>Dans <code>dvc.yaml</code>, l&#x27;étape preparer dépend de son script, du CSV et de <code>preparation.test_size</code>. <code>max_depth</code> n&#x27;en fait pas partie. DVC compare les empreintes à celles de <code>dvc.lock</code>, les trouve identiques et garde le résultat.</p></div><div><h4>5. DVC et MLflow font-ils double emploi ?</h4><p>En partie seulement : les deux savent comparer des essais. DVC répond à « avec quelles données et quel code ce modèle a-t-il été produit, et comment le refaire ? ». MLflow répond à « quels essais ont été faits, avec quels scores, et quel modèle est en production ? ». Ensemble, ils relient un modèle du registre à la version exacte de ses données.</p></div></div><h3>Code</h3><details><summary>dvc.yaml</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps: [src/preparer.py, data/transactions.csv]   # si l&#x27;un change, on rejoue
+    params: [preparation.test_size]
+    outs: [data/prepare]
+  entrainer:
+    cmd: python src/entrainer.py
+    deps: [src/entrainer.py, data/prepare]
+    params: [entrainement.n_estimators, entrainement.max_depth]
+    outs: [models/model.pkl]
+  evaluer:
+    cmd: python src/evaluer.py
+    deps: [src/evaluer.py, models/model.pkl, data/prepare]
+    metrics:
+      - reports/metrics.json:
+          cache: false                                # suivi par Git, pas par DVC</code></pre></div></details><details><summary>params.yaml</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>preparation:
+  test_size: 0.25            # part des donnees reservee a l&#x27;evaluation
+  random_state: 42           # graine du decoupage
+entrainement:
+  n_estimators: 300          # nombre d&#x27;arbres
+  max_depth: 12              # profondeur maximale
+validation:
+  seuil_f1: 0.82             # sous ce seuil, le modele est refuse
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 52.6     # ma latence de base / 3</code></pre></div></details><details><summary>data/transactions.csv.dvc</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp4_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Installation
+PS&gt; dvc remote add -d local C:\dvcstore
+Setting &#x27;local&#x27; as a default remote.
+PS&gt; git commit -qam &#x27;chore: stockage distant DVC&#x27;
+##### Etape 1 (dans une copie du depot, pour ne pas alourdir le vrai)
+taille de .git avant : 0,4 Mo
+data/gros.csv : 32,8 Mo
+taille de .git apres commit : 13,7 Mo
+gros.csv encore present : False
+taille de .git apres suppression : 13,7 Mo
+##### Etape 2
+PS&gt; dvc add -q data/transactions.csv
+PS&gt; Get-Content data/transactions.csv.dvc
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+PS&gt; (Get-Item data/transactions.csv.dvc).Length
+102
+PS&gt; git tag v1
+PS&gt; dvc push
+1 file pushed
+##### Etape 3
+PS&gt; dvc status
+data\transactions.csv.dvc:
+	changed outs:
+		modified:           data\transactions.csv
+PS&gt; dvc add -q data/transactions.csv
+PS&gt; git commit -q -m &#x27;data: jeu de donnees v2&#x27;
+PS&gt; git tag v2
+PS&gt; dvc push
+1 file pushed
+##### Etape 4
+PS&gt; git checkout -q v1; dvc checkout
+M       data\transactions.csv
+PS&gt; Get-Content data/transactions.csv -TotalCount 2
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+PS&gt; git checkout -q main; dvc checkout
+M       data\transactions.csv
+PS&gt; Get-Content data/transactions.csv -TotalCount 2
+montant,anciennete,freq_24h,nuit,fraude
+641.45,4,3,0,0
+##### Etape 5
+PS&gt; dvc repro
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Running stage &#x27;preparer&#x27;:
+&gt; python src/preparer.py
+preparation : 3750 lignes train, 1250 lignes test
+Generating lock file &#x27;dvc.lock&#x27;
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;entrainer&#x27;:
+&gt; python src/entrainer.py
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 12}
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;evaluer&#x27;:
+&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;rappel&#x27;: 0.8507}
+Updating lock file &#x27;dvc.lock&#x27;
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+PS&gt; dvc dag
+    +---------------------------+
+    | data\transactions.csv.dvc |
+    +---------------------------+
+                  *
+                  *
+                  *
+            +----------+
+            | preparer |
+            +----------+
+           ***         ***
+          *               *
+        **                 ***
++-----------+                 *
+| entrainer |              ***
++-----------+             *
+           ***         ***
+              *       *
+               **   **
+             +---------+
+             | evaluer |
+             +---------+
+##### Etape 6
+PS&gt; dvc repro
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Stage &#x27;entrainer&#x27; didn&#x27;t change, skipping
+Stage &#x27;evaluer&#x27; didn&#x27;t change, skipping
+Data and pipelines are up to date.
+PS&gt; # params.yaml : max_depth 12 -&gt; 6
+PS&gt; dvc repro
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Running stage &#x27;entrainer&#x27;:
+&gt; python src/entrainer.py
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 6}
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;evaluer&#x27;:
+&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8306, &#x27;precision&#x27;: 0.9035, &#x27;rappel&#x27;: 0.7687}
+Updating lock file &#x27;dvc.lock&#x27;
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+PS&gt; dvc metrics show
+Path                  f1      precision    rappel
+reports\metrics.json  0.8306  0.9035       0.7687
+##### Etape 7
+PS&gt; dvc exp run -S entrainement.max_depth=8
+Reproducing experiment &#x27;sharp-dops&#x27;
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Running stage &#x27;entrainer&#x27;:
+&gt; python src/entrainer.py
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 8}
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;evaluer&#x27;:
+&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8594, &#x27;precision&#x27;: 0.9016, &#x27;rappel&#x27;: 0.8209}
+Updating lock file &#x27;dvc.lock&#x27;
+Ran experiment(s): sharp-dops
+Experiment results have been applied to your workspace.
+PS&gt; dvc exp run -S entrainement.max_depth=16
+Reproducing experiment &#x27;losel-flip&#x27;
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Running stage &#x27;entrainer&#x27;:
+&gt; python src/entrainer.py
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 16}
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;evaluer&#x27;:
+&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8626, &#x27;precision&#x27;: 0.8828, &#x27;rappel&#x27;: 0.8433}
+Updating lock file &#x27;dvc.lock&#x27;
+Ran experiment(s): losel-flip
+Experiment results have been applied to your workspace.
+PS&gt; dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+Reproducing experiment &#x27;ocher-jaws&#x27;
+&#x27;data\transactions.csv.dvc&#x27; didn&#x27;t change, skipping
+Stage &#x27;preparer&#x27; didn&#x27;t change, skipping
+Running stage &#x27;entrainer&#x27;:
+&gt; python src/entrainer.py
+entrainement : {&#x27;n_estimators&#x27;: 600, &#x27;max_depth&#x27;: 20}
+Updating lock file &#x27;dvc.lock&#x27;
+Running stage &#x27;evaluer&#x27;:
+&gt; python src/evaluer.py
+evaluation : {&#x27;f1&#x27;: 0.8593, &#x27;precision&#x27;: 0.876, &#x27;rappel&#x27;: 0.8433}
+Updating lock file &#x27;dvc.lock&#x27;
+Ran experiment(s): ocher-jaws
+Experiment results have been applied to your workspace.
+PS&gt; dvc exp show --only-changed --drop Created --md
+| Experiment               | f1     | precision   | rappel   | entrainement.n_estimators   | entrainement.max_depth   | models\model.pkl                 |
+|--------------------------|--------|-------------|----------|-----------------------------|--------------------------|----------------------------------|
+| workspace                | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 7a918c34f06618ec345d3123cc718c36 |
+| main                     | 0.8306 | 0.9035      | 0.7687   | 300                         | 6                        | df11f0c1e361ea4f452a9e2a22877ab2 |
+| ├── d291e78 [ocher-jaws] | 0.8593 | 0.876       | 0.8433   | 600                         | 20                       | 7a918c34f06618ec345d3123cc718c36 |
+| ├── e39db72 [losel-flip] | 0.8626 | 0.8828      | 0.8433   | 300                         | 16                       | 662bd22259b041fab24c8096815f7f21 |
+| └── 5f95c09 [sharp-dops] | 0.8594 | 0.9016      | 0.8209   | 300                         | 8                        | 552c854f5d01fb9c6de4a33db2fd3cf1 |
+PS&gt; dvc metrics diff HEAD
+Path                  Metric     HEAD    workspace    Change
+reports\metrics.json  f1         0.8306  0.8593       0.0287
+reports\metrics.json  precision  0.9035  0.876        -0.0275
+reports\metrics.json  rappel     0.7687  0.8433       0.0746
+PS&gt; git log --oneline -4
+71396f3 TP4 : pipeline DVC (max_depth 6)
+6c89012 data: jeu de donnees v2
+c7f4a15 chore: stockage distant DVC
+16d3ce2 TP4 : scripts preparer, entrainer, evaluer
+PS&gt; git status --short
+ M dvc.lock
+ M params.yaml
+ M reports/metrics.json
+##### Etape 8 (max_depth remis a 12)
+PS&gt; dvc repro -q
+PS&gt; dvc metrics show
+Path                  f1      precision    rappel
+reports\metrics.json  0.8636  0.8769       0.8507
+PS&gt; dvc push
+4 files pushed
+PS&gt; git commit -q -m &#x27;pipeline DVC complet&#x27;
+PS&gt; git tag v3
+PS&gt; git clone -q &#x27;C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane&#x27; collegue-tp4
+PS&gt; (Get-ChildItem data).Name
+transactions.csv.dvc
+PS&gt; dvc pull
+A       data\prepare\
+A       data\transactions.csv
+A       models\model.pkl
+5 files fetched and 4 files added
+PS&gt; (Get-FileHash data/transactions.csv -Algorithm MD5).Hash
+21E203794A21E494F757CE4D886C6265
+PS&gt; (Get-FileHash data/transactions.csv -Algorithm MD5).Hash
+21E203794A21E494F757CE4D886C6265
+##### Retour aux donnees v1 pour le TP 5
+PS&gt; git checkout v1 -- data/transactions.csv.dvc
+PS&gt; dvc checkout data/transactions.csv.dvc
+M       data\transactions.csv
+PS&gt; dvc repro -q
+preparation : 3750 lignes train, 1250 lignes test
+entrainement : {&#x27;n_estimators&#x27;: 300, &#x27;max_depth&#x27;: 12}
+evaluation : {&#x27;f1&#x27;: 0.8636, &#x27;precision&#x27;: 0.8769, &#x27;rappel&#x27;: 0.8507}</code></pre></div></details></div></div></section>
+<section class="band" id="tp4bis"><div class="in g"><aside><h2>TP 4 bis<br>Git</h2><p>Branches, fusion, conflit, retour en arrière et dépôt distant.</p></aside><div><h3>Historique obtenu</h3><pre tabindex="0"><code>* 614db06 (HEAD -&gt; main, origin/main, origin/HEAD) chore: stockage DVC
+* d0017a3 data: transactions sous DVC
+* 4f65036 chore: initialisation DVC
+* 34a5122 docs: auteur
+*   4ab1159 Merge branch &#x27;essai-a&#x27;
+|\  
+| * 22247c3 (essai-a) exp: profondeur 8
+* | 6973cf2 exp: profondeur 12
+|/  
+* ab55ec8 exp: profondeur 14 (F1 0.8593)
+* 0b3bc23 Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+* a4c9d5a (tag: v1) exp: profondeur 10 (F1 0.8626)
+* a1ba0aa feat: generation des donnees et entrainement
+* 72ef79c docs: ajout du README</code></pre><p>F1 mesuré selon la profondeur des arbres : 0,8306 (6), 0,8626 (10), 0,8593 (14).</p><h3>Questions</h3><div class="qs"><div><h4>1. Les quatre zones de Git</h4><p>Le dossier de travail, l&#x27;index (zone de préparation), le dépôt local et le dépôt distant. <code>git add</code> : dossier de travail vers index. <code>git commit</code> : index vers dépôt local. <code>git push</code> : dépôt local vers dépôt distant. <code>git pull</code> : dépôt distant vers dépôt local, puis vers le dossier de travail.</p></div><div><h4>2. Pourquoi data/ disparaît de git status, et pourquoi ne jamais committer le CSV ?</h4><p>La règle <code>data/*.csv</code> du <code>.gitignore</code> demande à Git d&#x27;ignorer ce fichier, et un dossier sans autre fichier n&#x27;est pas affiché. Deux raisons de ne pas le committer : il alourdit l&#x27;historique pour toujours, et des données de transactions peuvent être confidentielles.</p></div><div><h4>3. git diff est vide après git add : où est la modification ?</h4><p>Elle est dans l&#x27;index. <code>git diff</code> compare le dossier de travail à l&#x27;index, qui sont devenus identiques. <code>git diff --staged</code> la montre.</p></div><div><h4>4. restore ou revert ?</h4><p><code>git restore</code> modifie les fichiers du dossier de travail (ou l&#x27;index avec <code>--staged</code>). Il peut faire perdre du travail, car une modification non committée est effacée. <code>git revert</code> ajoute un commit qui annule un commit précédent et ne supprime rien. Sur un commit déjà poussé, il faut utiliser <code>revert</code>.</p></div><div><h4>5. « HEAD detached at v1 »</h4><p>On consulte le commit v1 sans être sur une branche. On en sort avec <code>git switch main</code>. Pour garder des commits faits à cet endroit, on crée une branche avant de partir : <code>git switch -c ma-branche</code>.</p></div><div><h4>6. Pourquoi un fast-forward à l&#x27;étape 7 et un commit à deux parents à l&#x27;étape 8 ?</h4><p>À l&#x27;étape 7, main n&#x27;avait pas bougé depuis 0b3bc23 : Git a simplement avancé main jusqu&#x27;à ab55ec8. À l&#x27;étape 8, les deux branches avaient chacune un commit après ab55ec8 (22247c3 et 6973cf2). Le graphe se sépare, et le commit 4ab1159 réunit les deux parents.</p></div><div><h4>7. « [rejected] (fetch first) »</h4><p>Le dépôt distant contient des commits que je n&#x27;ai pas. Il faut faire <code>git pull</code>, régler les conflits éventuels, puis <code>git push</code>. <code>git push --force</code> remplacerait l&#x27;historique distant et effacerait le travail des autres.</p></div><div><h4>8. Pourquoi data/ est-il incomplet après un clone ?</h4><p>Git ne transporte que le pointeur <code>transactions.csv.dvc</code>. Il faut <code>git pull</code> pour avoir le pointeur à jour, puis <code>dvc pull</code> pour les données. Le même MD5 (cf9f6f86…) des deux côtés prouve que les fichiers sont identiques octet par octet.</p></div><div><h4>9. Il n&#x27;y a pas de « dvc commit » au sens de Git : qui enregistre la version des données ?</h4><p>Git. <code>dvc add</code> met à jour l&#x27;empreinte MD5 dans le petit fichier <code>.dvc</code>, et c&#x27;est le <code>git commit</code> de ce fichier qui enregistre la version. La commande <code>dvc commit</code> existe, mais elle ne fait que mettre à jour le cache DVC, sans créer d&#x27;historique.</p></div><div class=w><h4>10. Tableau Git / DVC</h4></div></div><div class="scroll"><table><tr><th>Git</th><th>Rôle</th><th>Équivalent DVC</th></tr><tr><td data-l="Git">git init</td><td data-l="Rôle">créer le dépôt</td><td data-l="Équivalent DVC">dvc init</td></tr><tr><td data-l="Git">git config</td><td data-l="Rôle">régler l&#x27;outil</td><td data-l="Équivalent DVC">dvc config</td></tr><tr><td data-l="Git">git status</td><td data-l="Rôle">voir ce qui a changé</td><td data-l="Équivalent DVC">dvc status</td></tr><tr><td data-l="Git">git add</td><td data-l="Rôle">préparer un fichier</td><td data-l="Équivalent DVC">dvc add</td></tr><tr><td data-l="Git">git commit</td><td data-l="Rôle">enregistrer une version</td><td data-l="Équivalent DVC">délégué à Git (commit du fichier .dvc)</td></tr><tr><td data-l="Git">git log</td><td data-l="Rôle">lire l&#x27;historique</td><td data-l="Équivalent DVC">délégué à Git</td></tr><tr><td data-l="Git">git diff</td><td data-l="Rôle">comparer</td><td data-l="Équivalent DVC">dvc diff (et dvc metrics diff)</td></tr><tr><td data-l="Git">git restore</td><td data-l="Rôle">remettre un fichier</td><td data-l="Équivalent DVC">dvc checkout</td></tr><tr><td data-l="Git">git switch --detach v1</td><td data-l="Rôle">revenir à une version</td><td data-l="Équivalent DVC">délégué à Git, puis dvc checkout</td></tr><tr><td data-l="Git">git revert</td><td data-l="Rôle">annuler un commit</td><td data-l="Équivalent DVC">délégué à Git, puis dvc checkout</td></tr><tr><td data-l="Git">git tag</td><td data-l="Rôle">nommer une version</td><td data-l="Équivalent DVC">délégué à Git</td></tr><tr><td data-l="Git">git switch -c / git merge</td><td data-l="Rôle">créer, fusionner une branche</td><td data-l="Équivalent DVC">délégué à Git, puis dvc checkout</td></tr><tr><td data-l="Git">git remote add</td><td data-l="Rôle">déclarer le distant</td><td data-l="Équivalent DVC">dvc remote add</td></tr><tr><td data-l="Git">git push</td><td data-l="Rôle">envoyer</td><td data-l="Équivalent DVC">dvc push</td></tr><tr><td data-l="Git">git clone</td><td data-l="Rôle">copier un dépôt</td><td data-l="Équivalent DVC">délégué à Git, puis dvc pull</td></tr><tr><td data-l="Git">git fetch</td><td data-l="Rôle">télécharger sans appliquer</td><td data-l="Équivalent DVC">dvc fetch</td></tr><tr><td data-l="Git">git pull</td><td data-l="Rôle">télécharger et appliquer</td><td data-l="Équivalent DVC">dvc pull</td></tr><tr><td data-l="Git">git rm / git mv</td><td data-l="Rôle">supprimer, déplacer</td><td data-l="Équivalent DVC">dvc remove / dvc move</td></tr></table></div><h3>Annexe : sorties du terminal</h3><details><summary>Afficher toutes les sorties du terminal</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>##### Etape 1
+PS&gt; git --version
+git version 2.56.1.windows.1
+PS&gt; git init
+Initialized empty Git repository in C:/Users/adnan/OneDrive/Bureau/tp-mlops/tp-git/atelier-git/.git/
+PS&gt; git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use &quot;git add&quot; to track)
+##### Etape 2
+PS&gt; git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+PS&gt; git add README.md
+PS&gt; git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+	new file:   README.md
+
+PS&gt; git commit -m &#x27;docs: ajout du README&#x27;
+[main (root-commit) 72ef79c] docs: ajout du README
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+PS&gt; git log --oneline
+72ef79c docs: ajout du README
+##### Etape 3
+PS&gt; python donnees.py
+data/transactions.csv : 5000 lignes, 568 fraudes
+PS&gt; python train.py
+max_depth 6 | F1 = 0.8306
+PS&gt; git status --short
+?? data/
+?? donnees.py
+?? train.py
+PS&gt; git status --short
+?? .gitignore
+?? donnees.py
+?? train.py
+PS&gt; git add .gitignore donnees.py train.py
+PS&gt; git commit -m &#x27;feat: generation des donnees et entrainement&#x27;
+[main a1ba0aa] feat: generation des donnees et entrainement
+ 3 files changed, 30 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 donnees.py
+ create mode 100644 train.py
+PS&gt; git check-ignore -v data/transactions.csv
+.gitignore:1:data/*.csv	data/transactions.csv
+##### Etape 4
+PS&gt; # train.py : &#x27;MAX_DEPTH = 6 &#x27; -&gt; &#x27;MAX_DEPTH = 10&#x27;
+PS&gt; git status --short
+ M train.py
+PS&gt; git diff
+diff --git a/train.py b/train.py
+index ec8bfac..e09bc25 100644
+--- a/train.py
++++ b/train.py
+@@ -2,7 +2,7 @@ import pandas as pd
+ from sklearn.ensemble import RandomForestClassifier
+ from sklearn.model_selection import train_test_split
+ from sklearn.metrics import f1_score
+-MAX_DEPTH = 6                                # profondeur des arbres
++MAX_DEPTH = 10                               # profondeur des arbres
+ df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+ X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+ Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+PS&gt; python train.py
+max_depth 10 | F1 = 0.8626
+PS&gt; git add train.py
+PS&gt; git diff
+PS&gt; git diff --staged --stat
+ train.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS&gt; git commit -m &#x27;exp: profondeur 10 (F1 0.8626)&#x27;
+[main a4c9d5a] exp: profondeur 10 (F1 0.8626)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS&gt; git log --oneline
+a4c9d5a exp: profondeur 10 (F1 0.8626)
+a1ba0aa feat: generation des donnees et entrainement
+72ef79c docs: ajout du README
+##### Etape 5
+PS&gt; git status --short
+ M train.py
+PS&gt; git restore train.py
+PS&gt; git status --short
+PS&gt; git add notes.txt
+PS&gt; git status --short
+A  notes.txt
+PS&gt; git restore --staged notes.txt
+PS&gt; git status --short
+?? notes.txt
+PS&gt; git revert --no-edit HEAD
+[main 0b3bc23] Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+ Date: Thu Dec 3 22:51:47 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS&gt; (Select-String &#x27;^MAX_DEPTH&#x27; train.py).Line
+MAX_DEPTH = 6                                # profondeur des arbres
+##### Etape 6
+PS&gt; git tag v1 HEAD~1
+PS&gt; git log --oneline --decorate
+0b3bc23 (HEAD -&gt; main) Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+a4c9d5a (tag: v1) exp: profondeur 10 (F1 0.8626)
+a1ba0aa feat: generation des donnees et entrainement
+72ef79c docs: ajout du README
+PS&gt; git switch --detach v1
+PS&gt; (Select-String &#x27;^MAX_DEPTH&#x27; train.py).Line
+MAX_DEPTH = 10                               # profondeur des arbres
+PS&gt; git status | Select-Object -First 2
+HEAD detached at v1
+nothing to commit, working tree clean
+PS&gt; git switch main
+PS&gt; (Select-String &#x27;^MAX_DEPTH&#x27; train.py).Line
+MAX_DEPTH = 6                                # profondeur des arbres
+##### Etape 7
+PS&gt; git switch -c essai-profondeur-14
+PS&gt; # train.py : &#x27;MAX_DEPTH = 6 &#x27; -&gt; &#x27;MAX_DEPTH = 14&#x27;
+PS&gt; python train.py
+max_depth 14 | F1 = 0.8593
+PS&gt; git commit -am &#x27;exp: profondeur 14 (F1 0.8593)&#x27;
+[essai-profondeur-14 ab55ec8] exp: profondeur 14 (F1 0.8593)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS&gt; git switch main
+PS&gt; (Select-String &#x27;^MAX_DEPTH&#x27; train.py).Line
+MAX_DEPTH = 6                                # profondeur des arbres
+PS&gt; git merge essai-profondeur-14
+Updating 0b3bc23..ab55ec8
+Fast-forward
+ train.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS&gt; git log --oneline --graph --all --decorate
+* ab55ec8 (HEAD -&gt; main, essai-profondeur-14) exp: profondeur 14 (F1 0.8593)
+* 0b3bc23 Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+* a4c9d5a (tag: v1) exp: profondeur 10 (F1 0.8626)
+* a1ba0aa feat: generation des donnees et entrainement
+* 72ef79c docs: ajout du README
+PS&gt; git branch -d essai-profondeur-14
+Deleted branch essai-profondeur-14 (was ab55ec8).
+##### Etape 8
+PS&gt; git switch -c essai-a
+PS&gt; # train.py : &#x27;MAX_DEPTH = 14&#x27; -&gt; &#x27;MAX_DEPTH = 8 &#x27;
+PS&gt; git commit -qam &#x27;exp: profondeur 8&#x27;
+PS&gt; git switch main
+PS&gt; # train.py : &#x27;MAX_DEPTH = 14&#x27; -&gt; &#x27;MAX_DEPTH = 12&#x27;
+PS&gt; git commit -qam &#x27;exp: profondeur 12&#x27;
+PS&gt; git merge essai-a
+Auto-merging train.py
+CONFLICT (content): Merge conflict in train.py
+Automatic merge failed; fix conflicts and then commit the result.
+PS&gt; git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run &quot;git commit&quot;)
+  (use &quot;git merge --abort&quot; to abort the merge)
+
+Unmerged paths:
+  (use &quot;git add &lt;file&gt;...&quot; to mark resolution)
+	both modified:   train.py
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+PS&gt; Get-Content train.py | Select-Object -Skip 4 -First 5
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+MAX_DEPTH = 12                               # profondeur des arbres
+=======
+MAX_DEPTH = 8                                # profondeur des arbres
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; essai-a
+PS&gt; # conflit resolu : profondeur 12 conservee
+PS&gt; @(Select-String &#x27;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&#x27; train.py).Count
+0
+PS&gt; git add train.py
+PS&gt; git commit --no-edit
+[main 4ab1159] Merge branch &#x27;essai-a&#x27;
+PS&gt; git log --oneline --graph --all --decorate
+*   4ab1159 (HEAD -&gt; main) Merge branch &#x27;essai-a&#x27;
+|\
+| * 22247c3 (essai-a) exp: profondeur 8
+* | 6973cf2 exp: profondeur 12
+|/
+* ab55ec8 exp: profondeur 14 (F1 0.8593)
+* 0b3bc23 Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+* a4c9d5a (tag: v1) exp: profondeur 10 (F1 0.8626)
+* a1ba0aa feat: generation des donnees et entrainement
+* 72ef79c docs: ajout du README
+##### Etape 9
+PS&gt; git init --bare ../serveur.git
+Initialized empty Git repository in C:/Users/adnan/OneDrive/Bureau/tp-mlops/tp-git/serveur.git/
+PS&gt; git remote add origin ../serveur.git
+PS&gt; git remote -v
+origin	../serveur.git (fetch)
+origin	../serveur.git (push)
+PS&gt; git push -u origin main --tags
+branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
+PS&gt; git clone serveur.git collegue
+PS&gt; (Get-ChildItem collegue).Name
+.gitignore
+donnees.py
+README.md
+train.py
+PS&gt; git commit -qam &#x27;docs: auteur&#x27;
+PS&gt; git push
+PS&gt; git status | Select-Object -First 2
+On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+PS&gt; git fetch
+PS&gt; git status | Select-Object -First 3
+On branch main
+Your branch is behind &#x27;origin/main&#x27; by 1 commit, and can be fast-forwarded.
+  (use &quot;git pull&quot; to update your local branch)
+PS&gt; git pull
+Updating 4ab1159..34a5122
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+PS&gt; git log --oneline -3
+34a5122 docs: auteur
+4ab1159 Merge branch &#x27;essai-a&#x27;
+6973cf2 exp: profondeur 12
+PS&gt; Get-Content README.md -Tail 1
+Auteur : Adnane Halimi.
+##### Etape 10
+PS&gt; dvc init -q
+PS&gt; git status --short
+A  .dvc/.gitignore
+A  .dvc/config
+A  .dvcignore
+PS&gt; git commit -qm &#x27;chore: initialisation DVC&#x27;
+PS&gt; dvc add -q data/transactions.csv
+PS&gt; Get-Content data/transactions.csv.dvc
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+PS&gt; git add data/transactions.csv.dvc
+PS&gt; git status --short
+A  data/transactions.csv.dvc
+PS&gt; git commit -qm &#x27;data: transactions sous DVC&#x27;
+PS&gt; dvc remote add -d stockage ../stockage-dvc
+Setting &#x27;stockage&#x27; as a default remote.
+PS&gt; git commit -qam &#x27;chore: stockage DVC&#x27;
+PS&gt; dvc push
+1 file pushed
+PS&gt; git push
+PS&gt; git pull -q
+PS&gt; (Get-ChildItem data).Name
+transactions.csv.dvc
+PS&gt; dvc pull
+A       data\transactions.csv
+1 file fetched and 1 file added
+PS&gt; (Get-FileHash -Algorithm MD5 data\transactions.csv).Hash.ToLower()
+cf9f6f86c141e7df32c61715c493483f
+PS&gt; (Get-FileHash -Algorithm MD5 data\transactions.csv).Hash.ToLower()
+cf9f6f86c141e7df32c61715c493483f
+PS&gt; git status --short
+PS&gt; git bundle create ../atelier.bundle --all
+PS&gt; git bundle verify ../atelier.bundle
+The bundle contains these 6 refs:
+22247c35c05b9bd86c0f6228aa814dbce1ed6880 refs/heads/essai-a
+614db06c92fd57d60e3348665371df15929b6f8a refs/heads/main
+614db06c92fd57d60e3348665371df15929b6f8a refs/remotes/origin/HEAD
+614db06c92fd57d60e3348665371df15929b6f8a refs/remotes/origin/main
+a4c9d5af75f0933ca9e0063228bb4d1cd5033732 refs/tags/v1
+614db06c92fd57d60e3348665371df15929b6f8a HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+PS&gt; Get-Content ..\historique.txt
+* 614db06 (HEAD -&gt; main, origin/main, origin/HEAD) chore: stockage DVC
+* d0017a3 data: transactions sous DVC
+* 4f65036 chore: initialisation DVC
+* 34a5122 docs: auteur
+*   4ab1159 Merge branch &#x27;essai-a&#x27;
+|\
+| * 22247c3 (essai-a) exp: profondeur 8
+* | 6973cf2 exp: profondeur 12
+|/
+* ab55ec8 exp: profondeur 14 (F1 0.8593)
+* 0b3bc23 Revert &quot;exp: profondeur 10 (F1 0.8626)&quot;
+* a4c9d5a (tag: v1) exp: profondeur 10 (F1 0.8626)
+* a1ba0aa feat: generation des donnees et entrainement
+* 72ef79c docs: ajout du README</code></pre></div></details></div></div></section>
+<section class="band" id="tp5"><div class="in g"><aside><h2>TP 5<br>AutoML et low-code</h2><p>Le même problème avec FLAML, Orange et KNIME.</p></aside><div><p>Les parties FLAML, Orange et KNIME (étapes 7 à 9) sont faites. Le composant AutoML de KNIME (étape 10) reste à faire.</p><h3>FLAML</h3><div class="scroll"><table class=stack><tr><th>Budget</th><th>Modèle retenu</th><th class="n">F1 (test)</th><th class="n">Durée</th></tr><tr><td data-l="Budget">Référence (régression logistique)</td><td data-l="Modèle retenu"></td><td class="n" data-l="F1 (test)">0,7407</td><td class="n" data-l="Durée"></td></tr><tr><td data-l="Budget">10 s</td><td data-l="Modèle retenu">lgbm</td><td class="n" data-l="F1 (test)">0,7984</td><td class="n" data-l="Durée">10,1 s</td></tr><tr><td data-l="Budget">60 s</td><td data-l="Modèle retenu">xgboost</td><td class="n" data-l="F1 (test)">0,8359</td><td class="n" data-l="Durée">60,5 s</td></tr><tr><td data-l="Budget">120 s</td><td data-l="Modèle retenu">lgbm</td><td class="n" data-l="F1 (test)">0,8514</td><td class="n" data-l="Durée">121,4 s</td></tr></table></div><p>Le premier passage de 10 à 60 s rapporte 0,038 de F1, le passage de 60 à 120 s seulement 0,016. Les scores sont sous ceux de l&#x27;énoncé, sans doute parce que le PC avait moins de 1 Go de mémoire libre : FLAML a donc fait moins d&#x27;essais dans le même temps.</p><p>Journal de l&#x27;étape 3 : <code>reports/flaml.log</code> contient 5 lignes : 4 essais et un résumé. Par défaut, FLAML n&#x27;y écrit que les essais qui améliorent le meilleur score ; <code>log_type=&#x27;all&#x27;</code> garderait tous les essais.</p><figure><img src="img/mlflow_tp5.png" width="1108" height="400" loading="lazy" alt="Les trois recherches FLAML dans MLflow"><figcaption>Les trois recherches FLAML dans MLflow</figcaption></figure><h3>Orange</h3><p>Le workflow a été construit par le script <code>src/orange_workflow.py</code>, qui pilote les vrais widgets d&#x27;Orange 3.41. Le fichier .ows s&#x27;ouvre ensuite dans l&#x27;interface.</p><div class="scroll"><table class=stack><tr><th>Modèle (1 250 lignes de test)</th><th class="n">CA</th><th class="n">F1 avant</th><th class="n">F1 après</th></tr><tr><td data-l="Modèle (1 250 lignes de test)">Logistic Regression</td><td class="n" data-l="CA">0,952</td><td class="n" data-l="F1 avant">0,781</td><td class="n" data-l="F1 après">0,781</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">kNN (après : normalisé)</td><td class="n" data-l="CA">0,904</td><td class="n" data-l="F1 avant">0,478</td><td class="n" data-l="F1 après">0,780</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">Tree</td><td class="n" data-l="CA">0,950</td><td class="n" data-l="F1 avant">0,756</td><td class="n" data-l="F1 après">0,756</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">Random Forest (10, puis 100 arbres)</td><td class="n" data-l="CA">0,958</td><td class="n" data-l="F1 avant">0,813</td><td class="n" data-l="F1 après">0,833</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">Gradient Boosting</td><td class="n" data-l="CA">0,965</td><td class="n" data-l="F1 avant">0,837</td><td class="n" data-l="F1 après">0,837</td></tr></table></div><p>La colonne CA est celle d&#x27;avant amélioration. Matrice du Gradient Boosting : 113 fraudes détectées sur 142, 29 manquées, 15 fausses alertes.</p><figure><img src="img/orange_workflow.png" width="1150" height="800" loading="lazy" alt="Le workflow Orange complet"><figcaption>Le workflow Orange complet</figcaption></figure><figure><img src="img/orange_test_score_avant.png" width="900" height="760" loading="lazy" alt="Test and Score avant amélioration"><figcaption>Test and Score avant amélioration</figcaption></figure><figure><img src="img/orange_test_score_apres.png" width="900" height="760" loading="lazy" alt="Test and Score après amélioration"><figcaption>Test and Score après amélioration</figcaption></figure><figure><img src="img/orange_matrice.png" width="720" height="420" loading="lazy" alt="Matrice de confusion du Gradient Boosting"><figcaption>Matrice de confusion du Gradient Boosting</figcaption></figure><h3>KNIME</h3><div class="scroll"><table class=stack><tr><th>Modèle (1 250 lignes de test)</th><th class="n">Précision</th><th class="n">Rappel</th><th class="n">F1</th><th class="n">Fraudes manquées</th><th class="n">Fausses alertes</th></tr><tr><td data-l="Modèle (1 250 lignes de test)">Logistic Regression</td><td class="n" data-l="Précision">0,873</td><td class="n" data-l="Rappel">0,676</td><td class="n" data-l="F1">0,762</td><td class="n" data-l="Fraudes manquées">46</td><td class="n" data-l="Fausses alertes">14</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">Random Forest (100 arbres)</td><td class="n" data-l="Précision">0,919</td><td class="n" data-l="Rappel">0,803</td><td class="n" data-l="F1">0,857</td><td class="n" data-l="Fraudes manquées">28</td><td class="n" data-l="Fausses alertes">10</td></tr><tr><td data-l="Modèle (1 250 lignes de test)">Gradient Boosted Trees</td><td class="n" data-l="Précision">0,917</td><td class="n" data-l="Rappel">0,782</td><td class="n" data-l="F1">0,844</td><td class="n" data-l="Fraudes manquées">31</td><td class="n" data-l="Fausses alertes">10</td></tr></table></div><p>Le schéma a été monté dans l&#x27;interface de KNIME 5.12, puis corrigé et rangé directement dans son fichier. Trois réglages par défaut ont dû être changés :</p><ul><li>Random Forest : chaque arbre n&#x27;utilisait que 2 colonnes sur 4, et le F1 tombait à 0,068. Avec un tirage des colonnes à chaque nœud et un tirage des lignes avec remise, il vaut 0,857.</li><li>Gradient Boosted Trees : toutes les colonnes et une profondeur de 4, comme dans l&#x27;énoncé.</li><li>Logistic Regression : solveur « Iteratively reweighted least squares », car les colonnes ne sont pas normalisées.</li></ul><figure><img src="img/knime_scorer_logistique.png" width="1372" height="771" loading="lazy" alt="Scorer de la régression logistique"><figcaption>Scorer de la régression logistique</figcaption></figure><figure><img src="img/knime_scorer_foret.png" width="1367" height="815" loading="lazy" alt="Scorer de la forêt aléatoire"><figcaption>Scorer de la forêt aléatoire</figcaption></figure><h3>Comparaison</h3><div class="scroll"><table class=stack><tr><th>Approche</th><th>F1 cl. 1</th><th>Temps humain</th><th>Temps machine</th><th class="n">Coût</th><th>Explicabilité</th><th>Export</th></tr><tr><td data-l="Approche">Manuel (TP 3)</td><td data-l="F1 cl. 1">0,8669</td><td data-l="Temps humain">~2 h (énoncé)</td><td data-l="Temps machine">5 min (énoncé)</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">totale</td><td data-l="Export">MLflow</td></tr><tr><td data-l="Approche">Manuel (forêt du TP 4)</td><td data-l="F1 cl. 1">0,8636</td><td data-l="Temps humain">non mesuré</td><td data-l="Temps machine">non mesuré</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">bonne</td><td data-l="Export">.pkl</td></tr><tr><td data-l="Approche">FLAML 60 s</td><td data-l="F1 cl. 1">0,8359</td><td data-l="Temps humain">5 min (énoncé)</td><td data-l="Temps machine">1 min</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">bonne</td><td data-l="Export">MLflow</td></tr><tr><td data-l="Approche">Orange, Grad. Boosting</td><td data-l="F1 cl. 1">0,837</td><td data-l="Temps humain">45 min (prévu par l&#x27;énoncé)</td><td data-l="Temps machine">2 s</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">moyenne</td><td data-l="Export">.pkcls</td></tr><tr><td data-l="Approche">KNIME, Random Forest</td><td data-l="F1 cl. 1">0,857</td><td data-l="Temps humain">45 min (prévu par l&#x27;énoncé)</td><td data-l="Temps machine">moins de 1 s</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">moyenne</td><td data-l="Export">.knwf</td></tr><tr><td data-l="Approche">KNIME, composant AutoML</td><td data-l="F1 cl. 1">à faire</td><td data-l="Temps humain">à faire</td><td data-l="Temps machine">à faire</td><td class="n" data-l="Coût">0 MAD</td><td data-l="Explicabilité">à faire</td><td data-l="Export">à faire</td></tr></table></div><p>« Énoncé » signale une valeur reprise du sujet et non mesurée. Le temps machine d&#x27;Orange et de KNIME est celui de l&#x27;entraînement du modèle seul.</p><ul><li>Réglage manuel : quand le modèle est important, doit être expliqué et qu&#x27;on a du temps.</li><li>FLAML : pour obtenir vite un bon point de départ quand on sait coder en Python.</li><li>Orange : pour explorer des données et présenter une démarche à des personnes qui ne codent pas.</li><li>KNIME : pour une équipe métier qui répète un traitement et veut le documenter par un schéma.</li><li>Composant AutoML de KNIME : pour comparer plusieurs modèles sans coder (avis fondé sur l&#x27;énoncé).</li></ul><h3>Questions</h3><div class="qs"><div><h4>1. kNN : CA 0,904 mais F1 0,478</h4><p>Répondre toujours « pas de fraude » donne déjà 0,886 d&#x27;exactitude, car 11 % seulement des transactions sont des fraudes. Le F1 ne regarde que les fraudes, et le kNN en rate six sur dix. Le kNN calcule des distances : sans normalisation, le montant (des centaines) écrase les autres colonnes. Une fois toutes les colonnes à la même échelle, elles comptent toutes et le F1 monte à 0,780.</p></div><div><h4>2. Une forêt non reproductible</h4><p>Si le score change sans que rien n&#x27;ait changé, on ne sait plus si une amélioration vient du modèle ou du hasard, et on ne peut pas refaire à l&#x27;identique un modèle mis en production. Réglage équivalent : « Use static random seed » dans KNIME, <code>random_state</code> dans scikit-learn, <code>seed</code> dans FLAML. Avec FLAML, le budget en secondes ajoute une autre variation : le nombre d&#x27;essais dépend de la machine.</p></div><div><h4>3. 29 fraudes manquées ou 15 fausses alertes</h4><p>En général la fraude manquée coûte plus cher : la banque perd l&#x27;argent, alors qu&#x27;une fausse alerte demande une vérification et gêne un client. On déplace l&#x27;équilibre en abaissant le seuil de décision sous 0,5 : plus de fraudes détectées, mais plus de fausses alertes.</p></div><div><h4>4. Number to String dans KNIME</h4><p>Les nœuds de classification demandent une cible faite de catégories. Une colonne d&#x27;entiers est vue comme une quantité et n&#x27;apparaît pas dans « Target column ». Dans Orange, on met le type de fraude sur categorical et son rôle sur target. Si on l&#x27;oublie, Orange fait de la régression et affiche MSE et RMSE au lieu du F1.</p></div><div><h4>5. AutoML de KNIME et FLAML</h4><p>Les deux essaient plusieurs familles de modèles et règlent leurs paramètres. Le composant KNIME prépare aussi les données et livre un workflow de déploiement (d&#x27;après l&#x27;énoncé, je ne l&#x27;ai pas encore exécuté). Il reste à ma charge la qualité des données, le choix de la cible et de la métrique, le seuil et le suivi en production. FLAML laisse un journal texte et, avec mon script, des runs MLflow. KNIME laisse la vue du composant avec le classement des modèles.</p></div><div><h4>6. Versionner les fichiers, et servir le modèle</h4><p><code>fraude-tp5.ows</code> est un fichier texte XML : Git. <code>tp5-fraude.knwf</code> est une archive binaire : Git si elle reste petite, sinon DVC. <code>fraude-gb.pkcls</code> est un modèle binaire : DVC, et Git garde son pointeur (c&#x27;est fait dans le dépôt). Il manque à Orange et à KNIME Analytics Platform un service REST, la planification et la gestion des versions déployées. KNIME les propose dans Business Hub, payant ; avec Orange, il faut écrire du code Python.</p></div><div><h4>7. Le low-code garde-t-il un intérêt ?</h4><p>Oui. Dans mes mesures, Orange (0,837) fait jeu égal avec FLAML en 60 s (0,836), la forêt de KNIME atteint 0,857, et l&#x27;écart avec le réglage manuel (0,864) reste faible, d&#x27;autant que le partage des données n&#x27;est pas le même. Je le recommanderais à des analystes métier qui ne codent pas, pour explorer des données, faire un prototype ou expliquer une démarche. Pour un modèle en production, réentraîné et surveillé, je garderais du code.</p></div></div><h3>Code</h3><details><summary>src/reference.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+m = LogisticRegression(max_iter=1000).fit(Xtr, ytr)     # modele de reference
+print(&#x27;reference F1 =&#x27;, round(f1_score(yte, m.predict(Xte)), 4))</code></pre></div></details><details><summary>src/automl.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>import sys, time, pandas as pd, mlflow
+from flaml import AutoML
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+budget = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 60       # secondes de calcul
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+t0 = time.time()
+a = AutoML()
+a.fit(Xtr, ytr, task=&#x27;classification&#x27;, metric=&#x27;f1&#x27;,
+      time_budget=budget, verbose=0)                         # la recherche
+duree = round(time.time() - t0, 1)
+f1 = f1_score(yte, a.predict(Xte))
+print(&#x27;budget&#x27;, budget, &#x27;s | modele&#x27;, a.best_estimator, &#x27;| F1&#x27;, round(f1, 4))
+print(&#x27;config :&#x27;, a.best_config)
+mlflow.set_tracking_uri(&#x27;http://127.0.0.1:5000&#x27;)
+mlflow.set_experiment(&#x27;tp5-automl&#x27;)
+with mlflow.start_run(run_name=f&#x27;flaml-{budget}s&#x27;):          # on trace la recherche
+    mlflow.log_params({&#x27;outil&#x27;: &#x27;flaml&#x27;, &#x27;budget_s&#x27;: budget,
+                       &#x27;modele_retenu&#x27;: a.best_estimator})
+    mlflow.log_metrics({&#x27;f1&#x27;: f1, &#x27;duree_s&#x27;: duree})</code></pre></div></details><details><summary>src/automl_journal.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>&quot;&quot;&quot;Etape 3 : recherche de 60 s avec journal de tous les essais.&quot;&quot;&quot;
+import pandas as pd
+from flaml import AutoML
+from sklearn.model_selection import train_test_split
+df = pd.read_csv(&#x27;data/transactions.csv&#x27;)
+X, y = df.drop(columns=&#x27;fraude&#x27;), df[&#x27;fraude&#x27;]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+a = AutoML(); a.fit(Xtr, ytr, task=&#x27;classification&#x27;, metric=&#x27;f1&#x27;,
+                    time_budget=60, verbose=0, log_file_name=&#x27;reports/flaml.log&#x27;)
+print(&#x27;modeles essayes :&#x27;, a.estimator_list)           # familles explorees
+print(&#x27;meilleure config :&#x27;, a.best_config)
+print(&#x27;temps du meilleur essai :&#x27;, round(a.best_config_train_time, 2), &#x27;s&#x27;)</code></pre></div></details><details><summary>src/orange_workflow.py</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>&quot;&quot;&quot;TP 5, partie A : construit le workflow Orange avec les vrais widgets.
+
+A lancer avec l&#x27;environnement d&#x27;Orange, depuis la racine du projet :
+    ~/orange-env/Scripts/python.exe src/orange_workflow.py
+Produit workflows/fraude-tp5.ows, models/fraude-gb.pkcls et les captures
+reports/orange_*.png.
+&quot;&quot;&quot;
+import sys
+import time
+from pathlib import Path
+
+from AnyQt.QtCore import QCoreApplication, Qt
+QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
+from AnyQt.QtWidgets import QApplication, QPushButton
+from orangecanvas.document.schemeedit import SchemeEditWidget
+from orangecanvas.registry import WidgetRegistry
+from orangecanvas.utils import name_lookup as name_to_class
+from orangewidget.workflow.discovery import WidgetDiscovery
+from orangewidget.workflow.widgetsscheme import WidgetsScheme
+import Orange.widgets
+from Orange.widgets.utils.domaineditor import Column
+
+RACINE = Path.cwd()
+CAPTURES = RACINE / &#x27;reports&#x27;
+
+app = QApplication(sys.argv)
+registre = WidgetRegistry()
+Orange.widgets.widget_discovery(WidgetDiscovery(registre))
+types = {d.name: d for d in registre.widgets()}
+schema = WidgetsScheme()
+schema.title = &#x27;fraude-tp5&#x27;
+noeuds = {}
+
+
+def attendre(condition=lambda: True, delai=180, mini=0.5):
+    &quot;&quot;&quot;Laisse Orange travailler jusqu&#x27;a ce que la condition soit vraie.&quot;&quot;&quot;
+    debut = time.time()
+    while time.time() - debut &lt; mini or not condition():
+        app.processEvents()
+        time.sleep(0.01)
+        if time.time() - debut &gt; delai:
+            raise TimeoutError(&#x27;Orange n\&#x27;a pas termine a temps&#x27;)
+
+
+def poser(nom, x, y, **reglages):
+    if reglages:                                     # sinon Orange croit lire un vieux fichier
+        reglages[&#x27;__version__&#x27;] = name_to_class(types[nom].qualified_name).settings_version
+    noeuds[nom] = schema.new_node(types[nom], position=(x, y), properties=reglages or None)
+    return schema.widget_for_node(noeuds[nom])
+
+
+def relier(a, sortie, b, entree):
+    schema.new_link(noeuds[a], sortie, noeuds[b], entree)
+
+
+def capturer(widget, fichier, largeur, hauteur):
+    widget.setAttribute(Qt.WA_DontShowOnScreen)      # dessine sans ouvrir de fenetre
+    widget.resize(largeur, hauteur)
+    widget.show()
+    attendre(mini=1.5)
+    for bouton in widget.findChildren(QPushButton):   # ferme les bandeaux d&#x27;aide
+        if bouton.text() == &#x27;Ok, got it&#x27; and bouton.isVisible():
+            bouton.click()
+    attendre(mini=1)
+    widget.grab().save(str(CAPTURES / fichier))
+    widget.hide()
+
+
+def scores(titre):
+    print(titre)
+    modele = tests.score_table.view.model()
+    vue = tests.score_table.view
+    visibles = [c for c in range(modele.columnCount()) if not vue.isColumnHidden(c)]
+    entetes = [str(modele.headerData(c, Qt.Horizontal)) for c in visibles]
+    print(&#x27;  &#x27; + &#x27; | &#x27;.join(entetes))
+    for ligne in range(modele.rowCount()):
+        valeurs = [modele.index(ligne, c).data() for c in visibles]
+        print(&#x27;  &#x27; + &#x27; | &#x27;.join(f&#x27;{v:.3f}&#x27; if isinstance(v, float) else str(v) for v in valeurs))
+
+
+def tests_finis():
+    return (len(tests.learners) == 5
+            and all(s.results is not None for s in tests.learners.values())
+            and not tests.isBlocking() and not tests.isInvalidated())
+
+
+# --- Etape 4 : donnees et cible -------------------------------------------
+fichier = poser(&#x27;File&#x27;, 60, 250)
+fichier.add_path(str(RACINE / &#x27;data&#x27; / &#x27;transactions.csv&#x27;))
+fichier.source = fichier.LOCAL_FILE
+fichier.load_data()
+table = fichier.domain_editor.model()
+ligne = [v[Column.name] for v in table.variables].index(&#x27;fraude&#x27;)
+table.setData(table.index(ligne, Column.tpe), &#x27;categorical&#x27;)
+table.setData(table.index(ligne, Column.place), &#x27;target&#x27;)
+fichier.apply_domain_edit()
+poser(&#x27;Data Table&#x27;, 60, 420)
+relier(&#x27;File&#x27;, &#x27;Data&#x27;, &#x27;Data Table&#x27;, &#x27;Data&#x27;)
+
+# --- Etape 5 : partage 75/25 et cinq modeles ------------------------------
+poser(&#x27;Data Sampler&#x27;, 230, 250, sampling_type=0, sampleSizePercentage=75,
+      use_seed=True, stratify=True)
+relier(&#x27;File&#x27;, &#x27;Data&#x27;, &#x27;Data Sampler&#x27;, &#x27;Data&#x27;)
+tests = poser(&#x27;Test and Score&#x27;, 620, 250, resampling=5)          # 5 = test on test data
+relier(&#x27;Data Sampler&#x27;, &#x27;Data Sample&#x27;, &#x27;Test and Score&#x27;, &#x27;Data&#x27;)
+relier(&#x27;Data Sampler&#x27;, &#x27;Remaining Data&#x27;, &#x27;Test and Score&#x27;, &#x27;Test Data&#x27;)
+MODELES = [&#x27;Logistic Regression&#x27;, &#x27;kNN&#x27;, &#x27;Tree&#x27;, &#x27;Random Forest&#x27;, &#x27;Gradient Boosting&#x27;]
+for i, nom in enumerate(MODELES):
+    reglages = {&#x27;use_random_state&#x27;: True} if nom == &#x27;Random Forest&#x27; else {}
+    poser(nom, 420, 20 + 110 * i, **reglages)
+    relier(nom, &#x27;Learner&#x27;, &#x27;Test and Score&#x27;, &#x27;Learner&#x27;)
+attendre(tests_finis, mini=3)
+tests.class_selection = &#x27;1&#x27;                                      # la classe fraude
+tests._on_target_class_changed()
+attendre(tests_finis, mini=1)
+capturer(fichier, &#x27;orange_file.png&#x27;, 620, 680)
+scores(&#x27;Etape 5 - avant amelioration&#x27;)
+capturer(tests, &#x27;orange_test_score_avant.png&#x27;, 900, 760)
+
+# --- Etape 6 : normalisation pour kNN, 100 arbres pour la foret -----------
+preproc = poser(&#x27;Preprocess&#x27;, 250, 60, storedsettings={
+    &#x27;name&#x27;: &#x27;&#x27;, &#x27;preprocessors&#x27;: [(&#x27;orange.preprocess.scale&#x27;, {&#x27;method&#x27;: 2})]})
+relier(&#x27;Preprocess&#x27;, &#x27;Preprocessor&#x27;, &#x27;kNN&#x27;, &#x27;Preprocessor&#x27;)
+foret = schema.widget_for_node(noeuds[&#x27;Random Forest&#x27;])
+foret.n_estimators = 100
+foret.settings_changed()
+attendre(tests_finis, mini=5)
+scores(&#x27;Etape 6 - apres amelioration&#x27;)
+capturer(tests, &#x27;orange_test_score_apres.png&#x27;, 900, 760)
+
+matrice = poser(&#x27;Confusion Matrix&#x27;, 800, 180)
+relier(&#x27;Test and Score&#x27;, &#x27;Evaluation Results&#x27;, &#x27;Confusion Matrix&#x27;, &#x27;Evaluation Results&#x27;)
+roc = poser(&#x27;ROC Analysis&#x27;, 800, 340)
+relier(&#x27;Test and Score&#x27;, &#x27;Evaluation Results&#x27;, &#x27;ROC Analysis&#x27;, &#x27;Evaluation Results&#x27;)
+attendre(lambda: matrice.results is not None and roc.results is not None, mini=2)
+matrice.selected_learner = [MODELES.index(&#x27;Gradient Boosting&#x27;)]
+matrice._learner_changed()
+roc.target_index = 1
+roc._on_target_changed()
+capturer(matrice, &#x27;orange_matrice.png&#x27;, 720, 420)
+capturer(roc, &#x27;orange_roc.png&#x27;, 900, 560)
+resultats = matrice.results
+pred = resultats.predicted[MODELES.index(&#x27;Gradient Boosting&#x27;)]
+for reel in (0, 1):
+    print(f&#x27;  reel {reel} :&#x27;, [int(((resultats.actual == reel) &amp; (pred == p)).sum()) for p in (0, 1)])
+
+# --- Modele sur disque, predictions, workflow -----------------------------
+relier(&#x27;Data Sampler&#x27;, &#x27;Data Sample&#x27;, &#x27;Gradient Boosting&#x27;, &#x27;Data&#x27;)
+sauver = poser(&#x27;Save Model&#x27;, 620, 480)
+relier(&#x27;Gradient Boosting&#x27;, &#x27;Model&#x27;, &#x27;Save Model&#x27;, &#x27;Model&#x27;)
+attendre(lambda: sauver.data is not None, mini=2)
+sauver.filename = str(RACINE / &#x27;models&#x27; / &#x27;fraude-gb.pkcls&#x27;)
+sauver.save_file()
+poser(&#x27;Predictions&#x27;, 620, 590)
+relier(&#x27;Gradient Boosting&#x27;, &#x27;Model&#x27;, &#x27;Predictions&#x27;, &#x27;Predictors&#x27;)
+relier(&#x27;Data Sampler&#x27;, &#x27;Remaining Data&#x27;, &#x27;Predictions&#x27;, &#x27;Data&#x27;)
+attendre(mini=3)
+
+(RACINE / &#x27;workflows&#x27;).mkdir(exist_ok=True)
+schema.sync_node_properties()
+with open(RACINE / &#x27;workflows&#x27; / &#x27;fraude-tp5.ows&#x27;, &#x27;wb&#x27;) as f:
+    schema.save_to(f, pretty=True, pickle_fallback=True)
+
+editeur = SchemeEditWidget()
+editeur.setRegistry(registre)
+editeur.setScheme(schema)
+capturer(editeur, &#x27;orange_workflow.png&#x27;, 1150, 800)
+print(&#x27;modele   :&#x27;, (RACINE / &#x27;models&#x27; / &#x27;fraude-gb.pkcls&#x27;).stat().st_size, &#x27;octets&#x27;)
+print(&#x27;workflow :&#x27;, len(schema.nodes), &#x27;widgets,&#x27;, len(schema.links), &#x27;liens&#x27;)
+sys.stdout.flush()
+import os
+os._exit(0)                                                      # fermeture rapide de Qt</code></pre></div></details><h3>Sorties du terminal</h3><details><summary>reports/tp5_flaml_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>PS&gt; python src/reference.py
+reference F1 = 0.7407
+PS&gt; python src/automl.py 10
+budget 10 s | modele lgbm | F1 0.7984
+config : {&#x27;n_estimators&#x27;: 9, &#x27;num_leaves&#x27;: 4, &#x27;min_child_samples&#x27;: 9, &#x27;learning_rate&#x27;: np.float64(0.7260594590615893), &#x27;log_max_bin&#x27;: 9, &#x27;colsample_bytree&#x27;: np.float64(0.9285002286474459), &#x27;reg_alpha&#x27;: np.float64(0.0036840681931986645), &#x27;reg_lambda&#x27;: np.float64(0.7532480505730402)}
+🏃 View run flaml-10s at: http://127.0.0.1:5000/#/experiments/4/runs/ea30b3424bb34850978132132de70127
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS&gt; python src/automl.py 60
+budget 60 s | modele xgboost | F1 0.8359
+config : {&#x27;n_estimators&#x27;: 57, &#x27;max_leaves&#x27;: 6, &#x27;min_child_weight&#x27;: np.float64(2.053824126632482), &#x27;learning_rate&#x27;: np.float64(0.6115291712980646), &#x27;subsample&#x27;: 1.0, &#x27;colsample_bylevel&#x27;: np.float64(0.508550359279992), &#x27;colsample_bytree&#x27;: np.float64(0.7208090706891741), &#x27;reg_alpha&#x27;: np.float64(0.0017607866203119683), &#x27;reg_lambda&#x27;: np.float64(0.5158699674576049)}
+🏃 View run flaml-60s at: http://127.0.0.1:5000/#/experiments/4/runs/753cb6380be94c9682a40d4e336b40bd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS&gt; python src/automl.py 120
+budget 120 s | modele lgbm | F1 0.8514
+config : {&#x27;n_estimators&#x27;: 25, &#x27;num_leaves&#x27;: 4, &#x27;min_child_samples&#x27;: 7, &#x27;learning_rate&#x27;: np.float64(0.40106881032023267), &#x27;log_max_bin&#x27;: 10, &#x27;colsample_bytree&#x27;: np.float64(0.8591464191448509), &#x27;reg_alpha&#x27;: 0.0009765625, &#x27;reg_lambda&#x27;: np.float64(0.1458645420529982)}
+🏃 View run flaml-120s at: http://127.0.0.1:5000/#/experiments/4/runs/c11aeb553b6f4178b9ed49fd0250d1b0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+PS&gt; python src/automl_journal.py
+modeles essayes : [&#x27;lgbm&#x27;, &#x27;rf&#x27;, &#x27;xgboost&#x27;, &#x27;extra_tree&#x27;, &#x27;xgb_limitdepth&#x27;, &#x27;sgd&#x27;, &#x27;lrl1&#x27;]
+meilleure config : {&#x27;n_estimators&#x27;: 25, &#x27;num_leaves&#x27;: 4, &#x27;min_child_samples&#x27;: 7, &#x27;learning_rate&#x27;: np.float64(0.40106881032023267), &#x27;log_max_bin&#x27;: 10, &#x27;colsample_bytree&#x27;: np.float64(0.8591464191448509), &#x27;reg_alpha&#x27;: 0.0009765625, &#x27;reg_lambda&#x27;: np.float64(0.1458645420529982)}
+temps du meilleur essai : 0.4 s
+lignes de reports/flaml.log : 5</code></pre></div></details><details><summary>reports/flaml.log</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>{&quot;record_id&quot;: 0, &quot;iter_per_learner&quot;: 1, &quot;logged_metric&quot;: {&quot;pred_time&quot;: 2.0457712809244793e-05}, &quot;trial_time&quot;: 1.0371410846710205, &quot;wall_clock_time&quot;: 2.1324193477630615, &quot;validation_loss&quot;: 1.0, &quot;config&quot;: {&quot;n_estimators&quot;: 4, &quot;num_leaves&quot;: 4, &quot;min_child_samples&quot;: 20, &quot;learning_rate&quot;: 0.09999999999999995, &quot;log_max_bin&quot;: 8, &quot;colsample_bytree&quot;: 1.0, &quot;reg_alpha&quot;: 0.0009765625, &quot;reg_lambda&quot;: 1.0}, &quot;learner&quot;: &quot;lgbm&quot;, &quot;sample_size&quot;: 3750}
+{&quot;record_id&quot;: 1, &quot;iter_per_learner&quot;: 3, &quot;logged_metric&quot;: {&quot;pred_time&quot;: 2.054754892985026e-05}, &quot;trial_time&quot;: 0.5662326812744141, &quot;wall_clock_time&quot;: 3.402198553085327, &quot;validation_loss&quot;: 0.5868440181558128, &quot;config&quot;: {&quot;n_estimators&quot;: 4, &quot;num_leaves&quot;: 4, &quot;min_child_samples&quot;: 12, &quot;learning_rate&quot;: 0.26770501231052046, &quot;log_max_bin&quot;: 7, &quot;colsample_bytree&quot;: 1.0, &quot;reg_alpha&quot;: 0.001348364934537134, &quot;reg_lambda&quot;: 1.4442580148221913}, &quot;learner&quot;: &quot;lgbm&quot;, &quot;sample_size&quot;: 3750}
+{&quot;record_id&quot;: 2, &quot;iter_per_learner&quot;: 4, &quot;logged_metric&quot;: {&quot;pred_time&quot;: 1.699943542480469e-05}, &quot;trial_time&quot;: 0.5378258228302002, &quot;wall_clock_time&quot;: 5.357940196990967, &quot;validation_loss&quot;: 0.2550692012937582, &quot;config&quot;: {&quot;n_estimators&quot;: 9, &quot;num_leaves&quot;: 4, &quot;min_child_samples&quot;: 9, &quot;learning_rate&quot;: 0.7260594590615893, &quot;log_max_bin&quot;: 9, &quot;colsample_bytree&quot;: 0.9285002286474459, &quot;reg_alpha&quot;: 0.0036840681931986645, &quot;reg_lambda&quot;: 0.7532480505730402}, &quot;learner&quot;: &quot;lgbm&quot;, &quot;sample_size&quot;: 3750}
+{&quot;record_id&quot;: 3, &quot;iter_per_learner&quot;: 9, &quot;logged_metric&quot;: {&quot;pred_time&quot;: 2.4823697408040368e-05}, &quot;trial_time&quot;: 1.5638337135314941, &quot;wall_clock_time&quot;: 17.57407855987549, &quot;validation_loss&quot;: 0.20276872981541336, &quot;config&quot;: {&quot;n_estimators&quot;: 25, &quot;num_leaves&quot;: 4, &quot;min_child_samples&quot;: 7, &quot;learning_rate&quot;: 0.40106881032023267, &quot;log_max_bin&quot;: 10, &quot;colsample_bytree&quot;: 0.8591464191448509, &quot;reg_alpha&quot;: 0.0009765625, &quot;reg_lambda&quot;: 0.1458645420529982}, &quot;learner&quot;: &quot;lgbm&quot;, &quot;sample_size&quot;: 3750}
+{&quot;curr_best_record_id&quot;: 3}</code></pre></div></details><details><summary>reports/tp5_orange_sorties.txt</summary><div class="k"><button type="button">Copier</button><pre tabindex="0"><code>Etape 5 - avant amelioration
+  Model | AUC | CA | F1 | Prec | Recall | MCC
+  Logistic Regression | 0.979 | 0.952 | 0.781 | 0.811 | 0.754 | 0.755
+  kNN | 0.825 | 0.904 | 0.478 | 0.625 | 0.387 | 0.444
+  Tree | 0.845 | 0.950 | 0.756 | 0.857 | 0.676 | 0.735
+  Random Forest | 0.977 | 0.958 | 0.813 | 0.831 | 0.796 | 0.790
+  Gradient Boosting | 0.989 | 0.965 | 0.837 | 0.883 | 0.796 | 0.819
+Etape 6 - apres amelioration
+  Model | AUC | CA | F1 | Prec | Recall | MCC
+  Logistic Regression | 0.979 | 0.952 | 0.781 | 0.811 | 0.754 | 0.755
+  kNN | 0.964 | 0.951 | 0.780 | 0.800 | 0.761 | 0.753
+  Tree | 0.845 | 0.950 | 0.756 | 0.857 | 0.676 | 0.735
+  Random Forest | 0.984 | 0.963 | 0.833 | 0.858 | 0.810 | 0.813
+  Gradient Boosting | 0.989 | 0.965 | 0.837 | 0.883 | 0.796 | 0.819
+  reel 0 : [1093, 15]
+  reel 1 : [29, 113]
+modele   : 321858 octets
+workflow : 14 widgets, 16 liens</code></pre></div></details></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Adnane Halimi, travaux pratiques MLOps.</p></div></footer>
+<script>{
+const lu=document.getElementById('lu');
+document.querySelectorAll('.t').forEach(t=>t.addEventListener('click',e=>{
+  const d=[...t.children].map(i=>[Math.abs(i.getBoundingClientRect().left-e.clientX),i]).sort((a,b)=>a[0]-b[0])[0][1];
+  document.querySelectorAll('.t i.s').forEach(i=>i.classList.remove('s'));d.classList.add('s');
+  lu.children[0].textContent=d.dataset.v;lu.children[1].textContent=d.dataset.n;
+}));
+document.querySelectorAll('.k button').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copié'}catch{b.textContent='Copie refusée'}
+  setTimeout(()=>b.textContent='Copier',1600);
+}));
+}</script></body></html>
