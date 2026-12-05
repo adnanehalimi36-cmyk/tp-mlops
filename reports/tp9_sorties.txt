@@ -502,3 +502,22 @@ reponses par pod : {'fraude-api-5646748c6d-xrlvt': 742, 'fraude-api-5646748c6d-j
 pod "client" deleted from default namespace
 Bilan du client : 1105 reponses, toutes en v2.0, aucune v2.1 ; 19 erreurs au debut (demarrage du pod client et PC sature :
 un pod 2.0 est passe a 0/1 pendant ce temps), puis 0 erreur.
+
+===== Etape 20 : nettoyer =====
+$ kubectl delete -f k8s/
+deployment.apps "fraude-api" deleted from default namespace
+service "fraude-api" deleted from default namespace
+$ kind delete cluster --name tp-mlops
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+$ docker rmi fraude-api:2.0 fraude-api:2.1
+Untagged: fraude-api:2.0
+Deleted: sha256:1cf25877b44d720f1c248f0eed7560ed8a871b678e47a52646fc85280e7612b2
+Untagged: fraude-api:2.1
+Deleted: sha256:7a619d4e49358736b781ccbd65ef298985a86d6129593b9e8c9eb9db9558e4f0
+$ Remove-Item fraude-api-1.0.tar   (deja supprime a l etape 18, faute de place sur le disque)
+$ docker images
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                                                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0                                                                         0c0c8b0cad92        691MB          157MB        
+kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7       1.34GB          388MB        
