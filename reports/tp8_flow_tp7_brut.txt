@@ -1,0 +1,19 @@
+16:13:10.883 | INFO    | Flow run 'smooth-bloodhound' - Beginning flow run 'smooth-bloodhound' for flow 'reentrainement-fraude'
+16:13:10.924 | INFO    | Flow run 'smooth-bloodhound' - View at http://127.0.0.1:4200/runs/flow-run/7d48d4a5-4c59-4f6a-a7d4-d980427a4d77
+16:13:19.040 | INFO    | Task run 'rejouer_pipeline-6da' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+16:13:19.045 | INFO    | Task run 'rejouer_pipeline-6da' - Finished in state Completed()
+16:13:19.061 | INFO    | Task run 'lire_metriques-e4d' - Finished in state Completed()
+16:13:19.074 | INFO    | Task run 'valider-c24' - F1 0.8636 >= 0.82 : modele accepte
+16:13:19.081 | INFO    | Task run 'valider-c24' - Finished in state Completed()
+16:13:19.970 | INFO    | Task run 'expliquer-ea3' - Finished in state Completed()
+16:13:19.981 | INFO    | Task run 'controler-6e0' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:13:19.985 | INFO    | Task run 'controler-6e0' - explications plausibles : montant en tete (44%)
+16:13:19.989 | INFO    | Task run 'controler-6e0' - Finished in state Completed()
+16:13:19.997 | INFO    | Task run 'notifier-3ba' - NOTIFICATION equipe : nouveau modele F1=0.8636
+16:13:20.003 | INFO    | Task run 'notifier-3ba' - Finished in state Completed()
+16:13:20.046 | INFO    | Flow run 'smooth-bloodhound' - Finished in state Completed()

@@ -1,0 +1,118 @@
+===== python src/flow_xai.py =====
+16:12:34.045 | INFO    | Flow run 'berserk-badger' - Beginning flow run 'berserk-badger' for flow 'controle-explicabilite'
+16:12:34.057 | INFO    | Flow run 'berserk-badger' - View at http://127.0.0.1:4200/runs/flow-run/233d76cc-4266-4225-8366-2fbd5d63cb81
+16:12:36.213 | INFO    | Task run 'expliquer-1a0' - Finished in state Completed()
+16:12:36.229 | INFO    | Task run 'controler-de3' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:12:36.233 | INFO    | Task run 'controler-de3' - explications plausibles : montant en tete (44%)
+16:12:36.239 | INFO    | Task run 'controler-de3' - Finished in state Completed()
+16:12:36.292 | INFO    | Flow run 'berserk-badger' - Finished in state Completed()
+===== python src/flow_xai.py models/model_fuite.pkl data/transactions_fuite.csv =====
+16:12:44.922 | INFO    | Flow run 'ruby-cormorant' - Beginning flow run 'ruby-cormorant' for flow 'controle-explicabilite'
+16:12:44.932 | INFO    | Flow run 'ruby-cormorant' - View at http://127.0.0.1:4200/runs/flow-run/cd6abeaa-105a-4042-8939-37c373f6ad3d
+16:12:46.336 | INFO    | Task run 'expliquer-9c7' - Finished in state Completed()
+16:12:46.344 | INFO    | Task run 'controler-c61' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+16:12:46.345 | ERROR   | Task run 'controler-c61' - Task run failed with exception: ValueError("variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+16:12:46.461 | ERROR   | Task run 'controler-c61' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees : ['statut_enquete']")
+16:12:46.463 | ERROR   | Flow run 'ruby-cormorant' - Encountered exception during execution: ValueError("variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1449, in run_context
+    yield self
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
+16:12:46.544 | INFO    | Flow run 'ruby-cormorant' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees : ['statut_enquete']")
+Traceback (most recent call last):
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 28, in <module>
+    controle(*sys.argv[1:])
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1908, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2496, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2339, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 851, in result
+    raise self._raised
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1449, in run_context
+    yield self
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\OneDrive\Bureau\tp-mlops\mlops-adnane\src\flow_xai.py", line 19, in controler
+    raise ValueError(f'variables non autorisees : {sorted(interdites)}')
+ValueError: variables non autorisees : ['statut_enquete']
