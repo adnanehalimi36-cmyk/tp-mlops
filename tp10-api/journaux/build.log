@@ -1,0 +1,59 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 30B 0.1s
+#1 transferring dockerfile: 450B 0.4s done
+#1 DONE 0.5s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 121B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.3s done
+#5 DONE 0.3s
+
+#4 [internal] load build context
+#4 transferring context: 196B 0.0s done
+#4 DONE 0.1s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/7] COPY api/ ./api/
+#9 CACHED
+
+#10 [6/7] COPY models/ ./models/
+#10 CACHED
+
+#11 [7/7] RUN useradd --create-home app
+#11 DONE 8.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.3s done
+#12 exporting manifest sha256:3b14b36a454651b72761beec46c86e2df493f745d0dedcb2d9ce784acf7a5f6c 0.1s done
+#12 exporting config sha256:74cd82f00ed572e1b82378acf814c6d6e1bd3544cfe0ac88c233136616dcfda0
+#12 exporting config sha256:74cd82f00ed572e1b82378acf814c6d6e1bd3544cfe0ac88c233136616dcfda0 0.1s done
+#12 exporting attestation manifest sha256:d3c3f807ef86293aef9e8531a262e1fddea12bbe4809b59b269dad7507907703
+#12 exporting attestation manifest sha256:d3c3f807ef86293aef9e8531a262e1fddea12bbe4809b59b269dad7507907703 0.2s done
+#12 exporting manifest list sha256:35845a48ef1063085ac70159e8228407c7e8e65ed2b7e39e03c91d1895a62454 0.1s done
+#12 naming to docker.io/library/fraude-api:securisee 0.0s done
+#12 unpacking to docker.io/library/fraude-api:securisee
+#12 unpacking to docker.io/library/fraude-api:securisee 0.5s done
+#12 DONE 3.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/o5w4r4sed0uuo7y25jo7lm6tl

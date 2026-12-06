@@ -1,0 +1,57 @@
+
+===== Etape 11 : pratique 3, secrets (code et image Docker) =====
+$ grep -n CLE_API = api/brouillon.py api/main_securisee.py
+api/brouillon.py:13:CLE_API = "admin"                                         # FAILLES 2 et 3 : cle faible, ecrite dans le code
+api/main_securisee.py:15:CLE_API = os.environ["API_KEY"]                       # secret lu dans l'environnement
+(disque C: libre : 0.75 Go)
+$ docker build -f Dockerfile.mauvais -t fraude-api:mauvais . (essai 1)
+#8 105.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 naming to docker.io/library/fraude-api:mauvais 0.1s done
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/53pjepsap9xuzyvbu4c437p19
+(disque C: libre : 0.68 Go)
+$ docker build -t fraude-api:securisee . (essai 1)
+#12 naming to docker.io/library/fraude-api:securisee 0.0s done
+(disque C: libre : 0.68 Go)
+$ docker history --no-trunc fraude-api:mauvais | Select-String API_KEY
+<missing> 5 minutes ago ENV API_KEY=k3y-ex3mple-2026 0B buildkit.dockerfile.v0
+$ docker run --rm fraude-api:mauvais printenv API_KEY
+k3y-ex3mple-2026
+$ docker history --no-trunc fraude-api:securisee | Select-String API_KEY
+(lignes trouvees : 0)
+$ docker run --rm fraude-api:securisee printenv API_KEY
+(code de sortie 1 : aucune cle)
+$ docker images fraude-api
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0         0c0c8b0cad92        691MB          157MB        
+fraude-api:mauvais     407021e2d3ec        691MB          157MB        
+fraude-api:securisee   35845a48ef10        691MB          157MB        
+
+===== Etape 15 : pratique 7, conteneur sans privileges =====
+$ docker run -d --name mauvais -p 8081:8000 fraude-api:mauvais
+5231d658ab87793b5e03357b3480d73ed24550e5347761d215f6dbeb625a40fa
+$ docker run -d --name securisee -p 8082:8000 --env-file .env fraude-api:securisee
+314ca971c9f730c207c3ebdda74004eb8d1ec3ce332c6a195c94c11f6757b24c
+$ python appel.py POST http://127.0.0.1:8082/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"7293d0d1"}
+$ docker exec mauvais whoami
+root
+$ docker exec mauvais touch models/modele_pirate.pkl
+$ docker exec mauvais ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec  5 21:57 model.pkl
+-rw-r--r-- 1 root root       0 Dec  6 00:10 modele_pirate.pkl
+$ docker exec securisee whoami
+app
+$ docker exec securisee touch models/modele_pirate.pkl
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+$ docker exec securisee ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec  5 21:57 model.pkl
+FIN-DOCKER
