@@ -1,0 +1,116 @@
+C:\Users\adnan\orange-env\Lib\site-packages\orangewidget\gui.py:2070: UserWarning: decorate OWRandomForest.apply with @gui.deferred and then explicitly call apply.now or apply.deferred.
+  warnings.warn(
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.utils.filedialogs.RecentPath'> can not be serialized as a python literal
+Using pickle fallback
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 891, in check_relaxed
+    return all(map(check_relaxed, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.settings.Context'> can not be serialized as a python literal
+Using pickle fallback
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 891, in check_relaxed
+    return all(map(check_relaxed, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.settings.Context'> can not be serialized as a python literal
+Using pickle fallback
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 891, in check_relaxed
+    return all(map(check_relaxed, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.settings.Context'> can not be serialized as a python literal
+Using pickle fallback
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.utils.filedialogs.RecentPath'> can not be serialized as a python literal
+Using pickle fallback
+Could not serialize to a literal string
+Traceback (most recent call last):
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 762, in dumps
+    return (literal_dumps(obj, indent=1 if prettyprint else None),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 908, in literal_dumps
+    check_relaxed(obj)
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 893, in check_relaxed
+    return all(map(check_relaxed, chain(obj.keys(), obj.values())))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 891, in check_relaxed
+    return all(map(check_relaxed, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adnan\orange-env\Lib\site-packages\orangecanvas\scheme\readwrite.py", line 904, in check_relaxed
+    raise TypeError("{0} can not be serialized as a python "
+TypeError: <class 'orangewidget.settings.Context'> can not be serialized as a python literal
+Using pickle fallback
+Explain Prediction (Mme Benali), classe 1
+  prediction    : 0.91
+  valeur de base: 0.11
+  montant     : +0.38
+  nuit=0      : +0.18
+  nuit=1      : +0.17
+  anciennete  : +0.09
+  freq_24h    : -0.03
+Feature Importance ( AUC , 5 permutations )
+  montant      0.275
+  nuit         0.094
+  freq_24h     0.083
+  anciennete   0.058
+workflow : 8 widgets, 11 liens
+
+real	0m49.684s
+user	0m0.046s
+sys	0m0.015s

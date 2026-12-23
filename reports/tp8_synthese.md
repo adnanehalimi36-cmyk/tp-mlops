@@ -62,3 +62,17 @@ Contrefactuel proposé : « payez en journée » (P passe de 0,89 à 0,098). Une
 
 - H2O : XGBoost n'existe pas sous Windows. `get_best_model(algorithm='xgboost')` renvoie None, donc le script explique le meilleur GBM (GBM_1). Résultats : P = 0,968, et −5,846 + 4,407 + 1,327 − 0,128 + 3,648 = 3,408, puis 1 / (1 + e^−3,408) = 0,968.
 - Le garde-fou a aussi été ajouté au flux `reentrainement-fraude` du TP 7 (`flow_mlops.py`), entre la validation et la notification (run smooth-bloodhound, Completed).
+
+## Arbre de profondeur 3 réécrit en règles (étape 9)
+
+Sortie de `src/lisibles.py` (F1 0,5737, 8 feuilles). Trois feuilles prédisent la fraude :
+
+- **Règle 1 :** SI montant > 1 505,7 MAD ET nuit = 0 ET ancienneté ≤ 69,5 mois ALORS fraude.
+- **Règle 2 :** SI montant > 1 505,7 MAD ET nuit = 1 ET ancienneté ≤ 64 mois ALORS fraude.
+- **Règle 3 :** SI montant > 1 505,7 MAD ET nuit = 1 ET ancienneté > 64 mois ALORS fraude.
+
+Les règles 2 et 3 se résument à « SI montant > 1 505,7 ET nuit = 1 ALORS fraude ». Sous 1 505,7 MAD, l'arbre ne prédit jamais la fraude, d'où son F1 bas. Mme Benali : 1 800 > 1 505,7, nuit = 1, ancienneté 30 ≤ 64, donc feuille 13, règle 2, P = 0,983.
+
+## Sortie brute de `src/orange_xai.py` (étape 12)
+
+Relancé le 23/12/2026 avec l'environnement Orange (50 s). Fichier complet : `reports/tp8_orange_xai_brut.txt`. Valeurs : prédiction 0,91, valeur de base 0,11 ; montant +0,38, nuit=0 +0,18, nuit=1 +0,17, anciennete +0,09, freq_24h −0,03. Feature Importance : montant 0,275 > nuit 0,094 > freq_24h 0,083 > anciennete 0,058.

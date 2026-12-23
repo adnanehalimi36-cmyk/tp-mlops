@@ -12,3 +12,5 @@ mlruns/
 /data/transactions_corrompu.csv
 /fraude-api/*.tar
 /fraude-api/models/
+# recree par src/fuite.py (TP 8)
+/data/transactions_fuite.csv
