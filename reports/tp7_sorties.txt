@@ -80,3 +80,33 @@ Flow run 'gleaming-toucan' - Finished in state Completed()
 2026-12-05T15:08:07.433Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
 2026-12-05T15:08:17.440Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
 ... 14 alertes en tout, une toutes les 10 s, puis plus aucune apres le retour du service
+
+##### 23/12/2026 : captures refaites et Quick run depuis l'interface
+Worker lance avec : prefect worker start --pool pool-tp --limit 1
+Au demarrage, le worker a execute les 3 executions planifiees du lundi restees en retard (maroon-bee, valiant-oxpecker, small-kangaroo) :
+13:49:04.811 | INFO    | Task run 'valider-23b' - F1 0.8636 >= 0.82 : modele accepte
+13:49:04.816 | INFO    | Task run 'valider-23b' - Finished in state Completed()
+13:49:07.003 | INFO    | Flow run 'maroon-bee' - Finished in state Completed()
+13:51:18.613 | INFO    | Flow run 'valiant-oxpecker' - Finished in state Completed()
+13:52:04.825 | INFO    | Flow run 'small-kangaroo' - Finished in state Completed()
+
+Etape 5 : Deployments > hebdomadaire > Run > Quick run (clic dans l'interface web de Prefect, navigateur Edge automatise)
+14:06:37.640 | INFO    | Flow run 'nocturnal-jacamar' - Beginning flow run 'nocturnal-jacamar' for flow 'reentrainement-fraude'
+14:06:50.798 | INFO    | Task run 'valider-07a' - F1 0.8636 >= 0.82 : modele accepte
+14:06:55.452 | INFO    | Task run 'notifier-03a' - NOTIFICATION equipe : nouveau modele F1=0.8636
+14:06:55.463 | INFO    | Task run 'notifier-03a' - Finished in state Completed()
+14:06:55.630 | INFO    | Flow run 'nocturnal-jacamar' - Finished in state Completed()
+
+Etape 7 : clic sur le bouton du noeud inject "Lancer le reentrainement" (flux 1 de Node-RED, meme navigateur automatise)
+14:12:53.118 | INFO    | Flow run 'colorful-caiman' - Beginning flow run 'colorful-caiman' for flow 'reentrainement-fraude'
+14:13:01.483 | INFO    | Flow run 'colorful-caiman' - Finished in state Completed()
+(Un premier clic, interrompu avant la capture, avait cree holistic-dormouse, Completed.)
+
+Etape 8 : service 8101 arrete a 14:13:36 (heure du PC), nouvelles alertes dans reports/alertes_2026-12-23.log
+(la ligne de 14:10:03 date du demarrage de Node-RED, avant que le service 8101 soit pret)
+2026-12-23T14:10:03.698Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-23T14:13:43.860Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-23T14:13:53.863Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-23T14:14:03.865Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-23T14:14:13.871Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+2026-12-23T14:14:23.871Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
