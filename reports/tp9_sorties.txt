@@ -521,3 +521,10 @@ WARNING: This output is designed for human readability. For machine-readable out
 IMAGE                                                                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
 fraude-api:1.0                                                                         0c0c8b0cad92        691MB          157MB        
 kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7       1.34GB          388MB        
+
+===== 23/12/2026 : captures refaites =====
+Image fraude-api:1.0 (0c0c8b0cad92) : docker run -d --name fraude -p 8000:8000 fraude-api:1.0, Mme Benali -> 0.8899 (reports/tp9_docker_08899.png)
+kind create cluster --name tp-mlops (20 min 17 s sur ce PC), kind load docker-image fraude-api:1.0, kubectl apply -f k8s/
+port-forward 8080:80 -> Mme Benali 0.8899, hote fraude-api-7b597b698c-h292t (reports/tp9_kubernetes_08899.png)
+kubectl delete pod fraude-api-7b597b698c-h292t -> fraude-api-7b597b698c-hs5p5 recree, 1/1 apres 38 s (reports/tp9_kubectl_get_pods_suppression.png)
+kind delete cluster --name tp-mlops

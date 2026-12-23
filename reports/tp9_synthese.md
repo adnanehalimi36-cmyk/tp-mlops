@@ -19,17 +19,17 @@ Machine : Windows 11, 8 Go de mémoire, Docker Desktop 29.4.3 (WSL 2), kubectl 1
 | Mme Benali dans Docker (étape 7) | 0,8899 | 0,8899 |
 | Mme Benali dans Kubernetes (étape 14) | 0,8899 | 0,8899 |
 | Requête sans « nuit » | 422 | 422 |
-| Première construction de l'image | 46,5 s | 53 s (dont pip install 52,8 s) |
+| Première construction de l'image | 46,5 s | environ 108 s : pip install 52,8 s, puis export de l'image 53,1 s (tp9_build_10.txt) |
 | Taille de l'image | 918 Mo / 229 Mo | 691 Mo / 157 Mo |
 | Mémoire du conteneur | 138,9 Mo | 141,7 Mo |
-| Reconstruction, bon ordre, après modification du code | 0,6 s | 10,3 s (pip install repris du cache) |
+| Reconstruction, bon ordre, après modification du code | 0,6 s | 10,3 s (pip install repris du cache) ; refaite le 05/12 avec le cache rempli : 59,2 s, dont 42,7 s d'export (tp9_docker_refait.txt) |
 | Reconstruction, mauvais ordre, après modification du code | 50,3 s | 264,1 s (pip install refait : 138,6 s) |
 | Fichier .tar de l'image | 219 Mo | 150 Mo, même identifiant 0c0c8b0cad92 après rechargement |
 | Répartition sur 2 pods (étape 15) | 67 / 67 | 37 / 30 |
 | 4 pods (étape 16) | 4 pods répondent | 4 pods répondent (3, 6, 2, 1 réponses) |
 | Auto-réparation (étape 17) | un pod recréé | b4c5s supprimé, zppp6 recréé tout seul |
 | Mise à jour 2.0 (étape 18) | 0 erreur sur 538 | 15 erreurs sur 933, pendant le démarrage du nouveau pod (PC saturé) |
-| Version 2.1 en panne (étape 19) | aucune requête vers 2.1 | aucune réponse v2.1 sur 1 105 ; pod en Error puis redémarré ; FileNotFoundError models/modele.pkl |
+| Version 2.1 en panne (étape 19) | aucune requête vers 2.1 | aucune réponse v2.1 sur 1 105 ; 19 erreurs du client au début (démarrage du pod client, PC saturé), puis 0 ; pod en Error puis redémarré ; FileNotFoundError models/modele.pkl |
 | Retour arrière | révisions 1, 3, 4 | révisions 1, 3, 4 |
 
 ## Réponses aux questions
@@ -38,7 +38,7 @@ Machine : Windows 11, 8 Go de mémoire, Docker Desktop 29.4.3 (WSL 2), kubectl 1
 
 **2. Pourquoi `==` ?** Pour que l'image installe toujours exactement les mêmes versions, aujourd'hui comme dans un an. Le modèle a été enregistré (pickle) avec scikit-learn 1.9.1. Sans version figée, pip installerait la dernière version. Le chargement pourrait alors échouer (classes internes modifiées), afficher un avertissement de version, ou donner des probabilités légèrement différentes. On n'aurait plus 0,8899.
 
-**3. Durées de l'étape 9 : 10,3 s contre 264,1 s.** Chaque instruction du Dockerfile crée une couche, et Docker réutilise une couche tant que ce qu'elle reçoit n'a pas changé. Dans le bon ordre, `requirements.txt` est copié seul et n'a pas changé : la couche `pip install` est reprise du cache (« CACHED »), et seules les petites couches de code sont refaites. Dans le mauvais ordre, `COPY . .` copie aussi `main.py` : modifier le code invalide cette couche et toutes celles d'après, donc pip réinstalle tout (138,6 s).
+**3. Durées de l'étape 9 : 10,3 s contre 264,1 s.** Chaque instruction du Dockerfile crée une couche, et Docker réutilise une couche tant que ce qu'elle reçoit n'a pas changé. Dans le bon ordre, `requirements.txt` est copié seul et n'a pas changé : la couche `pip install` est reprise du cache (« CACHED »), et seules les petites couches de code sont refaites. Dans le mauvais ordre, `COPY . .` copie aussi `main.py` : modifier le code invalide cette couche et toutes celles d'après, donc pip réinstalle tout (138,6 s). Partie Docker refaite le 05/12 : première construction 141,6 s, puis reconstruction avec le cache rempli 59,2 s, dont 42,7 s pour exporter l'image (tp9_docker_refait.txt). Sur mon PC, l'export de l'image pèse autant que pip install.
 
 **4. RUN, CMD, 0.0.0.0, EXPOSE.**
 - `RUN` s'exécute une seule fois, pendant la construction de l'image (installer les bibliothèques).
