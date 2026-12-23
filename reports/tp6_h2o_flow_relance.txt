@@ -1,0 +1,50 @@
+Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+Please download and install the latest version from: https://h2o-release.s3.amazonaws.com/h2o/latest_stable.html
+--------------------------  -----------------------------
+H2O_cluster_uptime:         22 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    4 months and 11 days
+H2O_cluster_name:           adnan
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    1 Gb
+H2O_cluster_total_cores:    12
+H2O_cluster_allowed_cores:  12
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.12.10 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+12:38:53.59: AutoML: XGBoost is not available; skipping it.
+###############################################################] (done) 100%
+duree recherche (s) : 26.5
+                                               model_id      auc  logloss
+   StackedEnsemble_AllModels_1_AutoML_1_20261223_123853 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261223_123853 0.986729 0.093171
+                         GBM_1_AutoML_1_20261223_123853 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261223_123853_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261223_123853_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261223_123853 0.982575 0.110330
+                         GBM_2_AutoML_1_20261223_123853 0.982414 0.110291
+                         GBM_3_AutoML_1_20261223_123853 0.981199 0.114474
+                         GBM_4_AutoML_1_20261223_123853 0.980609 0.114834
+                         GLM_1_AutoML_1_20261223_123853 0.978213 0.126460
+                         XRT_1_AutoML_1_20261223_123853 0.977619 0.123987
+                         DRF_1_AutoML_1_20261223_123853 0.976782 0.162971
+###########################################] (done) 100%
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261223_123853 | F1 test = 0.8613
+Closing connection _sid_8dab at exit
+H2O session _sid_8dab closed.
