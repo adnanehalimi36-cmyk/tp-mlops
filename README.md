@@ -51,7 +51,7 @@ python src/reference.py
 python src/automl.py 60        # budget en secondes
 ```
 
-Le workflow Orange est `workflows/fraude-tp5.ows`. Réponses et résultats dans `compte_rendu_tp5.pdf`, tableau dans `reports/comparatif.md`. Le schéma KNIME est `workflows/tp5-fraude.knwf`. Le composant AutoML de KNIME reste à faire.
+Le workflow Orange est `workflows/fraude-tp5.ows`. Réponses et résultats dans `compte_rendu_tp5.pdf`, tableau dans `reports/comparatif.md`. Le schéma KNIME est `workflows/tp5-fraude.knwf`.
 
 ## TP 6 : déployer un modèle AutoML
 
@@ -77,3 +77,34 @@ Sorties : `reports/tp6_sorties.txt`, comparaison : `reports/tp6_comparaison.md`.
 ## TP 7 : automatiser les workflows
 
 `prefect server start`, `python flow_mlops.py`, puis le déploiement `reentrainement-fraude/hebdomadaire` (cron `0 6 * * 1`) et `prefect worker start --pool pool-tp`. Les flux Node-RED sont dans `nodered/flows.json` (menu Import de Node-RED). Sorties : `reports/tp7_sorties.txt`, `reports/alertes.log`, `reports/tp7_synthese.md`.
+
+## TP 8 : expliquer les décisions du modèle (XAI)
+
+Scripts dans `src/` : `xai_global.py`, `xai_local.py` (SHAP), `xai_lime.py`, `stabilite.py`, `ebm_monotonie.py`, `lisibles.py` (arbre de profondeur 3 et règles), `contrefactuel.py`, `equite.py`, `h2o_xai.py` (H2O doit tourner), `orange_xai.py` et `flow_xai.py` (garde-fou Prefect). Le workflow Orange est `workflows/explication-tp8.ows`. Sorties : `reports/tp8_sorties.txt`, `reports/tp8_h2o_brut.txt`, `reports/tp8_prefect_brut.txt`, `reports/tp8_orange_xai_brut.txt` ; synthèse et réponses : `reports/tp8_synthese.md` et `compte_rendu_tp8.pdf`.
+
+## TP 9 : conteneur Docker et Kubernetes
+
+Tout est dans `fraude-api/` : `Dockerfile`, `api/`, et `k8s/` (`deployment.yaml`, `service.yaml`).
+
+```powershell
+cd fraude-api
+docker build -t fraude-api:1.0 .
+docker run -d --name fraude -p 8000:8000 fraude-api:1.0
+kind create cluster --name tp9
+kind load docker-image fraude-api:1.0 --name tp9
+kubectl apply -f k8s/
+```
+
+`refaire_docker.ps1` rejoue la partie Docker et écrit `reports/tp9_docker_refait.txt`. Sorties : `reports/tp9_sorties.txt`, synthèse : `reports/tp9_synthese.md`, compte rendu : `compte_rendu_tp9.pdf`.
+
+## TP 10 : API REST sécurisée
+
+Dossier `tp10-api/` : `flask_app.py`, `fastapi_app.py`, `Dockerfile` (version sécurisée) et `Dockerfile.mauvais` (brouillon), tests dans `tests/` (`pytest tests`), attaques dans `attaques/`. Le fichier `.env` (clé) et le dossier `certs/` (certificats créés avec trustme) restent sur le poste : ils ne sont pas dans Git. Bilan : `tp10-api/bilan-tp10.md`, synthèse : `reports/tp10_synthese.md`, compte rendu : `compte_rendu_tp10.pdf`.
+
+## TP 11 : applications web et mobile
+
+Dossier `tp11-projet/` : l'API (`api/`), le site Flask (`web_flask/`), le site Django (`web_django/`) et l'application React Native / Expo (`app_mobile/`). Les étapes pour tout lancer sont dans `tp11-projet/README.md` ; le fichier `api/.env` est à recréer à partir de ce README. Résultats : `tp11-projet/bilan-tp11.md`, captures dans `tp11-projet/captures/`, journaux dans `tp11-projet/journaux/`, synthèse : `reports/tp11_synthese.md`, compte rendu : `compte_rendu_tp11.pdf`.
+
+## Site de présentation
+
+`python serveur_site.py`, puis ouvrir http://127.0.0.1:8080 : une page par TP avec le code et les sorties.

@@ -1,3 +1,4 @@
+# TP 1 a TP 7
 dvc==3.67.1
 joblib==1.6.0
 matplotlib==3.11.2
@@ -7,3 +8,19 @@ flaml[automl]==2.8.0
 pandas==3.1.1
 PyYAML==6.0.4
 scikit-learn==1.9.1
+h2o==3.46.0.12
+prefect==3.9.6
+requests==2.34.2
+# TP 8 : explications
+shap==0.54.1
+lime==0.2.0.1
+interpret==0.7.8
+fairlearn==0.15.0
+# TP 9 et TP 10 : API
+fastapi==0.165.0
+uvicorn==0.54.0
+Flask==3.1.3
+python-dotenv==1.2.4
+pytest==9.2.0
+trustme==1.2.1
+# Django (TP 11) a ses propres fichiers : tp11-projet/api/requirements.txt et tp11-projet/requirements-web.txt
