@@ -6,10 +6,10 @@ P = yaml.safe_load(open('params.yaml'))
 mlflow.set_tracking_uri(os.environ.get('MLFLOW_TRACKING_URI', 'http://127.0.0.1:5000'))
 mlflow.set_experiment('defi-tp2')
 with mlflow.start_run(run_name=BINOME):
-    subprocess.run(['python', 'src/preparer.py'], check=True)
+    subprocess.run([sys.executable, 'src/preparer.py'], check=True)
     if MODELE == 'models/defi.pkl':
-        subprocess.run(['python', 'src/entrainer_defi.py'], check=True)
-    subprocess.run(['python', 'src/mesurer.py', MODELE], check=True)
+        subprocess.run([sys.executable, 'src/entrainer_defi.py'], check=True)
+    subprocess.run([sys.executable, 'src/mesurer.py', MODELE], check=True)
     te = pd.read_csv('data/prepare/test.csv')
     f1 = round(f1_score(te['fraude'], joblib.load(MODELE).predict(te.drop(columns='fraude'))), 4)
     mes = json.load(open('reports/mesures.json'))

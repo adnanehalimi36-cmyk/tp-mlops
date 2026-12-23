@@ -1,11 +1,11 @@
-import subprocess, json, yaml, joblib, mlflow, mlflow.sklearn
+import subprocess, sys, json, yaml, joblib, mlflow, mlflow.sklearn
 P = yaml.safe_load(open('params.yaml'))
 mlflow.set_tracking_uri('http://127.0.0.1:5000')
 mlflow.set_experiment('tp2-pipeline')
 with mlflow.start_run(run_name='pipeline'):                 # execution parente
     for etape in ['valider', 'preparer', 'entrainer', 'evaluer']:
         with mlflow.start_run(run_name=etape, nested=True): # execution enfant
-            subprocess.run(['python', f'src/{etape}.py'], check=True)
+            subprocess.run([sys.executable, f'src/{etape}.py'], check=True)
     mets = json.load(open('reports/metrics.json'))
     mlflow.log_params({**P['preparation'], **P['entrainement']})
     mlflow.log_metrics(mets)
