@@ -1,0 +1,24 @@
+INFO:     Loading environment from '.env'
+2026-12-23 15:53:10,370 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [18892]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56101 - "GET /health HTTP/1.1" 200 OK
+2026-12-23 15:55:35,445 INFO prediction id=1d7e2e77 version=1.0.0 proba=0.8899 duree_ms=437.7
+INFO:     127.0.0.1:49303 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 15:55:53,449 INFO prediction id=3c4b3700 version=1.0.0 proba=0.0000 duree_ms=34.8
+INFO:     127.0.0.1:64171 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 15:55:59,619 INFO prediction id=9068ee43 version=1.0.0 proba=1.0000 duree_ms=25.5
+INFO:     127.0.0.1:51590 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     Loading environment from '.env'
+2026-12-23 15:56:40,506 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [25108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55554 - "GET /health HTTP/1.1" 200 OK
+2026-12-23 15:56:41,669 INFO prediction id=e215864f version=1.0.0 proba=0.8899 duree_ms=139.8
+INFO:     127.0.0.1:55556 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55558 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:55556 - "POST /v1/predict HTTP/1.1" 401 Unauthorized

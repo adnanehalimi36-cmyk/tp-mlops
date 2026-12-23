@@ -1,0 +1,18 @@
+### PC Windows 11, 23/12/2026 15:59, application en version web (Expo, Edge 390 x 700), API dans le conteneur fraude-tp11
+etat 1 (repos) : formulaire affiche, aucun resultat
+1 mobile Benali : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. f99fbb2e  (324 ms)
+2 montant -5 : Donnees saisies invalides.
+   puis 1800 : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. 620bb847
+4 conteneur arrete, mobile : Pas de connexion au service.
+6 sans CORS (navigateur neuf) : Pas de connexion au service.
+   docker logs : INFO:     172.17.0.1:39878 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+   retour a la normale : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. 94cc74f7
+4 conteneur arrete, Django : Service de prediction indisponible, reessayez plus tard.
+trace application : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. dd34944d
+trace Django : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference d12065c8
+8 mode avion : a jouer sur le telephone (voir A_FAIRE_MOI_MEME.md)
+3 mauvaise cle (config.js : cle 'cle-perdue', verifie dans le bundle : True) : Application non autorisee.
+5 API muette (config.js : localhost:8998, verifie dans le bundle : True) : Le service ne repond pas, reessayez. (apres 8.0 s)
+   bouton pendant l appel : aria-disabled = true
+   configuration d'origine remise et Expo relance (localhost:8000 dans le bundle : True)
+7 Django -5 : Assurez-vous que cette valeur est supérieure ou égale à 0.01. ; lignes prediction dans le journal du conteneur avant/apres : 5/5

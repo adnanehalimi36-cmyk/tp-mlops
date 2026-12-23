@@ -1,0 +1,17 @@
+Flask v1 | benali | Fraude probable : probabilite 0.8899
+Flask v1 | moins5 | Transaction normale : probabilite 0.0011
+Flask v1 | abc | Tous les champs doivent etre des nombres.
+Flask v2 | benali | Fraude probable : probabilite 0.8899
+Flask v2 | moins5 | Valeur hors bornes : montant
+Flask v2 | abc | Tous les champs doivent etre des nombres.
+Flask v2 | jour | Transaction normale : probabilite 0.0981
+valeur affichee apres envoi "non" : 0
+Django | benali | Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 768d9ca4
+Django | moins5_navigateur | (navigateur) Value must be greater than or equal to 0.01.
+Django | moins5_serveur | Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+Django | normale | Transaction normale : probabilite 0,0 - modele 1.0.0, reference 2cd046ee
+Django | fraude | Fraude probable : probabilite 1,0 - modele 1.0.0, reference b90fa900
+Django | api_arretee | Service de prediction indisponible, reessayez plus tard.
+Admin |  | 23 décembre 2026 12:08 | 12000,0 | 2 | 15 |  | 1,0 |  | b90fa900
+Admin |  | 23 décembre 2026 12:08 | 250,0 | 84 | 1 |  | 0,0 |  | 2cd046ee
+Admin |  | 23 décembre 2026 12:08 | 1800,0 | 30 | 4 |  | 0,8899 |  | 768d9ca4

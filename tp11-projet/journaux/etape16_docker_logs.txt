@@ -1,0 +1,14 @@
+INFO:     172.17.0.1:36060 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36072 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36072 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:36072 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36072 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     172.17.0.1:49450 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-23 12:11:24,669 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-23 12:11:29,880 INFO prediction id=c3cc199f version=1.0.0 proba=0.8899 duree_ms=56.0
+2026-12-23 12:11:30,257 INFO prediction id=d6033745 version=1.0.0 proba=0.8899 duree_ms=19.8
+2026-12-23 12:11:44,194 INFO prediction id=934e28aa version=1.0.0 proba=0.8899 duree_ms=13.0

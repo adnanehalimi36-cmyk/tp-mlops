@@ -1,0 +1,23 @@
+### PC Windows 11, Docker 29.10.1, 23/12/2026 15:56
+> docker build -t fraude-api:tp11 api
+code 0, duree de la construction : 6.9 s
+#4 DONE 0.1s
+#5 DONE 0.4s
+#9 DONE 0.1s
+#10 DONE 0.2s
+#11 DONE 1.4s
+#12 exporting layers 0.5s done
+#12 naming to docker.io/library/fraude-api:tp11 0.0s done
+#12 DONE 1.3s
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:tp11   892835a62a22        691MB          157MB        
+(etapes 2 a 4, dont pip install, reprises du cache de Docker : meme image de base et meme requirements.txt que l'image du TP 10)
+736b934ea80d556046f48b894c1d1e6fd07a987bdcc07e81ad0f2fbc2359efd6
+> docker ps
+NAMES         IMAGE             STATUS         PORTS
+fraude-tp11   fraude-api:tp11   Up 7 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+> python api/appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"81c7023f"}
+> docker exec fraude-tp11 whoami
+app

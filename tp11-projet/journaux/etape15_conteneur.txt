@@ -1,0 +1,5 @@
+fraude-tp11 Up 5 seconds 0.0.0.0:8000->8000/tcp
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"4bfe7df3"}
+whoami : app
+cle dans l'image : 0 ligne(s)

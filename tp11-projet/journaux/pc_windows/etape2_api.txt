@@ -1,0 +1,27 @@
+### PC Windows 11, 23/12/2026 15:49, Python 3.12.10
+### API lancee sans ORIGINES_WEB (seulement API_KEY dans l'environnement)
+http://localhost:8081    -> 400 REFUSEE
+http://localhost:8082    -> 400 REFUSEE
+http://localhost:9999    -> 400 REFUSEE
+2026-12-23 15:52:52,738 INFO origines web autorisees (CORS) : AUCUNE
+### API lancee avec --env-file .env
+INFO:     Loading environment from '.env'
+2026-12-23 15:52:09,964 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+> python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+> python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"47c61783"}
+> python appel.py POST http://localhost:8000/v1/predict --cle mauvaise
+401 Unauthorized
+{"detail":"cle d'API absente ou invalide"}
+> python appel.py POST http://localhost:8000/v1/predict montant=-5 --cle cle-app-mobile-tp11
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}
+http://localhost:8081    -> 200 autorisee
+http://localhost:8082    -> 200 autorisee
+http://localhost:9999    -> 400 REFUSEE
+> adresse du poste 172.22.50.56
+200 OK
+{"statut":"ok","modele_charge":true}

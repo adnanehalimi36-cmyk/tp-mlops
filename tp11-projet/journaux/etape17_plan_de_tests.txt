@@ -1,0 +1,20 @@
+1 mobile Benali : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. c3cc199f
+2 montant -5 : Donnees saisies invalides.
+   puis 1800 : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. d6033745
+3 mauvaise cle : Application non autorisee.
+trace Django : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 934e28aa
+trace journal conteneur :
+   2026-12-23 12:11:29,880 INFO prediction id=c3cc199f version=1.0.0 proba=0.8899 duree_ms=56.0
+   2026-12-23 12:11:44,194 INFO prediction id=934e28aa version=1.0.0 proba=0.8899 duree_ms=13.0
+4 conteneur arrete, mobile : Pas de connexion au service.
+  Django : Service de prediction indisponible, reessayez plus tard.
+   bouton pendant l appel : aria-disabled = true
+5 API muette : Le service ne repond pas, reessayez. (apres 8.6 s)
+   console : Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+6 sans CORS (navigateur neuf) : Pas de connexion au service.
+   docker logs : 2026-12-23 12:12:28,381 INFO origines web autorisees (CORS) : AUCUNE
+   docker logs : INFO:     172.17.0.1:39192 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+   retour a la normale : Fraude probable / Probabilite : 0.8899 / modele 1.0.0 - ref. e7a0ef75
+7 Django -5 : Assurez-vous que cette valeur est supérieure ou égale à 0.01. ; lignes prediction dans le journal avant/apres : 1/1
+8 mode avion : NON JOUE (demande un telephone reel)
+erreurs de page : []

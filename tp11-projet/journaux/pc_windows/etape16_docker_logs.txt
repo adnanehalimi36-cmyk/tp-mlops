@@ -1,0 +1,8 @@
+### PC Windows 11, 23/12/2026 16:08 : docker logs fraude-tp11 (lignes prediction)
+2026-12-23 16:01:30,385 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+2026-12-23 16:01:42,288 INFO prediction id=94cc74f7 version=1.0.0 proba=0.8899 duree_ms=71.5
+2026-12-23 16:03:41,534 INFO prediction id=c36ac912 version=1.0.0 proba=0.8899 duree_ms=79.8
+2026-12-23 16:04:50,736 INFO prediction id=b5e78bbf version=1.0.0 proba=0.8899 duree_ms=20.5
+2026-12-23 16:06:16,864 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+2026-12-23 16:06:25,805 INFO prediction id=dd34944d version=1.0.0 proba=0.8899 duree_ms=73.1
+2026-12-23 16:06:29,050 INFO prediction id=d12065c8 version=1.0.0 proba=0.8899 duree_ms=17.3
