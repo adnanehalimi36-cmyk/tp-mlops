@@ -18,7 +18,7 @@ Machine : Windows 11, 8 Go de mémoire (moins de 1 Go libre pendant le TP), Pyth
 |---|---|---|
 | 2. Flask, montant=abc | 500, page HTML | 500, page HTML |
 | 2. FastAPI, montant=abc | 422, champ `montant` | 422, champ `montant` |
-| 4. Codes HTTP | 200, 200, 200 (0,8899), 422, 422, 405, 404 | identiques ; montant=0 dans /docs : 422 |
+| 4. Codes HTTP | 200, 200, 200 (0,8899), 422, 422, 405, 404 | identiques ; montant=0 : 422, d'abord avec appel.py (06/12), puis dans /docs (23/12, capture tp10_docs_montant0.png) |
 | 5. Tests | 5 passed | 5 passed |
 | 6. Médiane chargé une fois / rechargé | 21,5 / 82,1 ms (× 3,8) | 115,7 / 613,1 ms (× 5,3) |
 | 7. Débit 1 / 2 processus, 20 clients | 27 / 83 req/s | 5 / 8 req/s (médiane 3 678 / 2 158 ms) |
