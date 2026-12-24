@@ -76,3 +76,13 @@ Les règles 2 et 3 se résument à « SI montant > 1 505,7 ET nuit = 1 ALORS fra
 ## Sortie brute de `src/orange_xai.py` (étape 12)
 
 Relancé le 23/12/2026 avec l'environnement Orange (50 s). Fichier complet : `reports/tp8_orange_xai_brut.txt`. Valeurs : prédiction 0,91, valeur de base 0,11 ; montant +0,38, nuit=0 +0,18, nuit=1 +0,17, anciennete +0,09, freq_24h −0,03. Feature Importance : montant 0,275 > nuit 0,094 > freq_24h 0,083 > anciennete 0,058.
+
+## Orange : captures de l'interface (24/12/2026)
+
+Workflow ouvert dans Orange, classe cible 1. Valeurs affichées identiques à la sortie du script.
+
+- `reports/orange_tp8_workflow.png` : workflow complet (8 widgets)
+- `reports/orange_explain_prediction.png` : Mme Benali, prédiction 0,91, base 0,11
+- `reports/orange_explain_model.png` : nuage SHAP, classe 1
+- `reports/orange_ice.png` : ICE sur le montant, centré
+- `reports/orange_feature_importance.png` : montant > nuit > freq_24h > anciennete

@@ -80,7 +80,7 @@ Sorties : `reports/tp6_sorties.txt`, comparaison : `reports/tp6_comparaison.md`.
 
 ## TP 8 : expliquer les décisions du modèle (XAI)
 
-Scripts dans `src/` : `xai_global.py`, `xai_local.py` (SHAP), `xai_lime.py`, `stabilite.py`, `ebm_monotonie.py`, `lisibles.py` (arbre de profondeur 3 et règles), `contrefactuel.py`, `equite.py`, `h2o_xai.py` (H2O doit tourner), `orange_xai.py` et `flow_xai.py` (garde-fou Prefect). Le workflow Orange est `workflows/explication-tp8.ows`. Sorties : `reports/tp8_sorties.txt`, `reports/tp8_h2o_brut.txt`, `reports/tp8_prefect_brut.txt`, `reports/tp8_orange_xai_brut.txt` ; synthèse et réponses : `reports/tp8_synthese.md` et `compte_rendu_tp8.pdf`.
+Scripts dans `src/` : `xai_global.py`, `xai_local.py` (SHAP), `xai_lime.py`, `stabilite.py`, `ebm_monotonie.py`, `lisibles.py` (arbre de profondeur 3 et règles), `contrefactuel.py`, `equite.py`, `h2o_xai.py` (H2O doit tourner), `orange_xai.py` et `flow_xai.py` (garde-fou Prefect). Le workflow Orange est `workflows/explication-tp8.ows`. Captures de l'interface d'Orange : `reports/orange_tp8_workflow.png`, `reports/orange_explain_prediction.png`, `reports/orange_explain_model.png`, `reports/orange_ice.png` et `reports/orange_feature_importance.png`. Sorties : `reports/tp8_sorties.txt`, `reports/tp8_h2o_brut.txt`, `reports/tp8_prefect_brut.txt`, `reports/tp8_orange_xai_brut.txt` ; synthèse et réponses : `reports/tp8_synthese.md` et `compte_rendu_tp8.pdf`.
 
 ## TP 9 : conteneur Docker et Kubernetes
 
