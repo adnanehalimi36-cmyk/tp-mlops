@@ -7,7 +7,7 @@
 | FLAML 60 s | 0,8359 | 5 min (énoncé) | 1 min | 0 MAD | bonne | MLflow |
 | Orange, Grad. Boosting | 0,837 | 45 min (prévu par l'énoncé) | 2 s | 0 MAD | moyenne | .pkcls |
 | KNIME, Random Forest | 0,857 | 45 min (prévu par l'énoncé) | moins de 1 s | 0 MAD | moyenne | .knwf |
-| KNIME, composant AutoML | à faire | à faire | à faire | 0 MAD | à faire | à faire |
+| KNIME, composant AutoML | non réalisé | non réalisé | non réalisé | 0 MAD | non réalisé | non réalisé |
 
 « Énoncé » signale une valeur reprise du sujet et non mesurée. Le temps machine d'Orange et de KNIME est celui de l'entraînement du modèle seul.
 

@@ -51,7 +51,7 @@ python src/reference.py
 python src/automl.py 60        # budget en secondes
 ```
 
-Le workflow Orange est `workflows/fraude-tp5.ows`. Réponses et résultats dans `compte_rendu_tp5.pdf`, tableau dans `reports/comparatif.md`. Le schéma KNIME est `workflows/tp5-fraude.knwf`.
+Le workflow Orange est `workflows/fraude-tp5.ows`. Réponses et résultats dans `compte_rendu_tp5.pdf`, tableau dans `reports/comparatif.md`. Le schéma KNIME est `workflows/tp5-fraude.knwf` (capture : `reports/knime_workflow_complet.png`). Le composant AutoML de KNIME : non réalisé.
 
 ## TP 6 : déployer un modèle AutoML
 
